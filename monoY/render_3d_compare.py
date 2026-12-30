@@ -47,9 +47,12 @@ print("Using font:", FONT_PATH)
 def get_font(size):
     if FONT_PATH:
         try:
-            return ImageFont.truetype(FONT_PATH, size)
+            return ImageFont.truetype(FONT_PATH, size, index=2)
         except Exception:
-            pass
+            try:
+                return ImageFont.truetype(FONT_PATH, size)
+            except Exception:
+                pass
     return ImageFont.load_default()
 
 
@@ -380,7 +383,7 @@ def make_composite(scheme, stage, out_name):
         draw.text((sx0 + 8, y2 + 5), "机身前视视角（未配置）", fill=(148, 163, 184), font=f_sub)
         if stage == "push":
             draw.text((sx0 + 24, y2 + 62), "无前视相机监控门洞", fill=(248, 113, 113), font=f_badge)
-            draw.text((sx0 + 24, y2 + 92), "• 上方腕部画面被门板完全填满", fill=(203, 213, 225), font=f_sub)
+            draw.text((sx0 + 24, y2 + 92), "• 腕部画面大部分被门板遮挡且视角偏斜", fill=(203, 213, 225), font=f_sub)
             draw.text((sx0 + 24, y2 + 116), "• 无法确认门扇是否推足开度", fill=(203, 213, 225), font=f_sub)
             draw.text((sx0 + 24, y2 + 140), "• 无法看见门后行人或障碍物", fill=(203, 213, 225), font=f_sub)
         else:
