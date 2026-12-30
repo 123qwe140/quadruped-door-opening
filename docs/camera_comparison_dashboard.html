@@ -131,19 +131,20 @@
 
       <!-- Schematic + Radar Grid -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <!-- Camera Geometry & FOV Schematic -->
+        <!-- Camera Geometry & FOV Schematic (Real 3D MuJoCo Renders) -->
         <div class="lg:col-span-7 rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3 min-w-0">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 class="text-sm font-semibold">相机布设与视场（FOV）构型示意（点击上方卡片切换高亮）</h2>
-              <p class="text-xs text-[var(--muted-foreground)]">直观对比三种方案在“巡检视野、近距抓握、过门防撞”三阶段的物理盲区</p>
+              <h2 class="text-sm font-semibold">三维实景相机布设与视场（FOV）对比（MuJoCo 真实渲染）</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">左侧为 B2-W + PiPER-L 真实 3D 场景与精确三维视锥，右侧为该时刻机器人真实第一视角画面</p>
             </div>
-            <div class="flex items-center gap-1.5">
+            <div class="flex flex-wrap items-center gap-1.5">
               <button class="pill-btn px-2.5 py-1 rounded-md border border-[var(--border)] text-xs cursor-pointer" data-phase="patrol" data-active="true">巡检寻门阶段</button>
               <button class="pill-btn px-2.5 py-1 rounded-md border border-[var(--border)] text-xs cursor-pointer" data-phase="push" data-active="false">推门过门阶段</button>
+              <button class="pill-btn px-2.5 py-1 rounded-md border border-[var(--border)] text-xs cursor-pointer" data-phase="both" data-active="false">两阶段同屏</button>
             </div>
           </div>
-          <div id="schematic-box" class="w-full overflow-x-auto"></div>
+          <div id="schematic-box" class="w-full overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--background)]"></div>
           <div id="schematic-caption" class="text-xs text-[var(--muted-foreground)] bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 leading-relaxed"></div>
         </div>
 
@@ -354,124 +355,51 @@
     function renderSchematic() {
       const box = document.getElementById('schematic-box');
       const cap = document.getElementById('schematic-caption');
-      const isPush = selectedPhase === 'push';
 
       const meta = {
         t3r: {
+          imgKey: 'mono',
           title: '原版 monoY（单腕部竖屏，无在线自标定）',
-          color: 'var(--error)',
-          armPatrol: 'M 155 150 L 185 95 L 228 88',
-          camPatrol: [232, 86],
-          conePatrol: 'M 232 86 L 470 25 L 470 155 Z',
-          armPush: 'M 155 150 L 218 112 L 295 102',
-          camPush: [298, 98],
-          conePush: 'M 298 98 L 352 72 L 352 135 Z',
-          bodyCam: false,
           notePatrol: '巡检态：竖屏 93° 腕部相机需原地停 6.65 s 摆臂扫 5 个角度；视野窄，无法同时看邻门与地面，且未估计墙向角，易受标定偏差影响（34 mm 误差）。',
           notePush: '推门态：腕部镜头贴在门板上，完全看不见门扇开度、车轮间隙与门后行人；无力控柔顺下易撞出 >120 N 过载或蹭卡失稳。'
         },
         mv2: {
+          imgKey: 'mono',
           title: '方案 1：单腕部竖屏补强（mono_v2）',
-          color: 'var(--chart-2)',
-          armPatrol: 'M 155 150 L 185 95 L 228 88',
-          camPatrol: [232, 86],
-          conePatrol: 'M 232 86 L 470 22 L 470 160 Z',
-          armPush: 'M 155 150 L 218 112 L 295 102',
-          camPush: [298, 98],
-          conePush: 'M 298 98 L 352 72 L 352 135 Z',
-          bodyCam: false,
           notePatrol: '巡检态：加入单目墙向估计 + 主动视差在线自标定后，握点误差压回 ~6.6 mm（58/60 通关）；但仍需走廊 6.65 s 摆臂，且单门视野分不清 15° 半开门与斜墙。',
           notePush: '推门态：依然存在腕部贴门板后的“过门盲区”——无法判断门扇是否开足，60 场景中出现 2 次左前轮撞半开门板（12005、12022）。'
         },
         pf: {
+          imgKey: 'fold',
           title: '方案 2：单腕部折叠前视 → 到门展开（patrol_fold）',
-          color: 'var(--chart-3)',
-          armPatrol: 'M 155 150 L 165 112 L 200 120',
-          camPatrol: [204, 118],
-          conePatrol: 'M 204 118 L 470 52 L 470 225 Z',
-          armPush: 'M 155 150 L 218 112 L 295 102',
-          camPush: [298, 98],
-          conePush: 'M 298 98 L 352 72 L 352 135 Z',
-          bodyCam: false,
           notePatrol: '巡检态：机械臂折叠锁在 Q_PATROL（120.7° 横屏、-6° 下倾），零摆臂 1 帧看全 3 扇门与地面（快 8 秒、5/5 半开门全拦）；但靠门时高处门顶易被裁切且叠加 6 关节偏置。',
           notePush: '推门态：到门展开后，相机同样被机械臂带去紧贴门板，过门阶段依然失去全局防撞和门后避障视野（12078 后轮蹭门板）。'
         },
         dc: {
+          imgKey: 'dual',
           title: '方案 3：双摄像头（机身固定前视 120.7° + 腕部手眼 93°）★',
-          color: 'var(--chart-1)',
-          armPatrol: 'M 155 150 L 185 98 L 226 92',
-          camPatrol: [230, 90],
-          conePatrol: 'M 230 90 L 470 30 L 470 150 Z',
-          armPush: 'M 155 150 L 218 112 L 295 102',
-          camPush: [298, 98],
-          conePush: 'M 298 98 L 352 72 L 352 135 Z',
-          bodyCam: true,
-          notePatrol: '巡检态：机身前额刚性相机（[0.34,0,0.16]，+6°、120.7° 横屏）无 6 轴关节误差，零摆臂单帧看全 3 门与地面，二段复核实现 5/5 半开门精准拦截，且全程不裁切把手。',
+          notePatrol: '巡检态：机身前额刚性相机（+6° 仰角、120.7° 横屏）无 6 轴关节误差，零摆臂单帧看全 3 门与地面，二段复核实现 5/5 半开门精准拦截，且全程不裁切把手。',
           notePush: '推门态：双摄真正协同！腕部专注抓握解锁，机身前视穿透门洞实时监控净空（门未开足→坚决推门；门已全开→柔顺退让），实现 60 场景 0 碰撞且支持门后动态避障。'
         }
       }[selectedScheme];
 
-      const armPath = isPush ? meta.armPush : meta.armPatrol;
-      const camPt = isPush ? meta.camPush : meta.camPatrol;
-      const wristCone = isPush ? meta.conePush : meta.conePatrol;
-      const doorLine = isPush
-        ? '<line x1="365" y1="26" x2="435" y2="95" stroke="var(--chart-4)" stroke-width="6" stroke-linecap="round"/><text x="415" y="45" fill="var(--muted-foreground)" font-size="12">门扇推开中</text>'
-        : '<line x1="468" y1="24" x2="468" y2="225" stroke="var(--chart-4)" stroke-width="6" stroke-linecap="round"/><circle cx="462" cy="115" r="5" fill="var(--warning)"/><text x="416" y="110" fill="var(--muted-foreground)" font-size="12">把手</text>';
-
-      const frontCone = meta.bodyCam
-        ? (isPush
-            ? '<path d="M 224 146 L 478 40 L 478 228 Z" fill="var(--chart-1)" fill-opacity="0.16" stroke="var(--chart-1)" stroke-width="1.5" stroke-dasharray="5 3"/>'
-            : '<path d="M 224 146 L 478 26 L 478 228 Z" fill="var(--chart-1)" fill-opacity="0.18" stroke="var(--chart-1)" stroke-width="1.5"/>')
-        : '';
-
-      const frontDot = meta.bodyCam
-        ? '<rect x="216" y="139" width="12" height="12" rx="2" fill="var(--chart-1)"/><text x="234" y="168" fill="var(--chart-1)" font-size="12" font-weight="600">机身前视 (120.7° 刚性)</text>'
-        : '';
-
-      const blindLabel = !meta.bodyCam && isPush
-        ? '<rect x="378" y="145" width="108" height="44" rx="6" fill="var(--background)" stroke="var(--error)" stroke-dasharray="4 2"/><text x="432" y="164" text-anchor="middle" fill="var(--error)" font-size="12" font-weight="600">门洞/门后盲区</text><text x="432" y="180" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">看不见车轮与门板</text>'
-        : (meta.bodyCam && isPush
-            ? '<rect x="370" y="150" width="118" height="44" rx="6" fill="var(--background)" stroke="var(--success)"/><text x="429" y="169" text-anchor="middle" fill="var(--success)" font-size="12" font-weight="600">前视实时监控净空</text><text x="429" y="185" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">0 碰撞 + 门后可见</text>'
-            : '');
-
-      box.innerHTML = `
-        <svg viewBox="0 0 520 250" class="w-full h-auto max-w-[580px] mx-auto block">
-          <!-- Floor -->
-          <line x1="20" y1="226" x2="500" y2="226" stroke="var(--border)" stroke-width="2"/>
-          <text x="26" y="243" fill="var(--muted-foreground)" font-size="12">地面 / 走廊</text>
-          <text x="26" y="22" fill="var(--foreground)" font-size="12" font-weight="600">${meta.title}</text>
-
-          <!-- Front Camera Cone -->
-          ${frontCone}
-
-          <!-- Wrist Camera Cone -->
-          <path d="${wristCone}" fill="${meta.color}" fill-opacity="${meta.bodyCam && !isPush ? '0.07' : '0.18'}" stroke="${meta.color}" stroke-width="1.5" ${meta.bodyCam && !isPush ? 'stroke-dasharray="4 3"' : ''}/>
-
-          <!-- B2-W Chassis -->
-          <rect x="85" y="148" width="135" height="34" rx="8" fill="var(--background)" stroke="var(--foreground)" stroke-width="2"/>
-          <text x="152" y="170" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="600">B2-W 底盘</text>
-          <!-- Legs & Wheels -->
-          <line x1="108" y1="182" x2="100" y2="212" stroke="var(--foreground)" stroke-width="3"/>
-          <line x1="198" y1="182" x2="206" y2="212" stroke="var(--foreground)" stroke-width="3"/>
-          <circle cx="100" cy="214" r="12" fill="var(--card)" stroke="var(--foreground)" stroke-width="2.5"/>
-          <circle cx="206" cy="214" r="12" fill="var(--card)" stroke="var(--foreground)" stroke-width="2.5"/>
-
-          <!-- PiPER-L Arm -->
-          <path d="${armPath}" fill="none" stroke="var(--foreground)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="155" cy="150" r="5" fill="var(--foreground)"/>
-          <!-- Wrist Camera -->
-          <circle cx="${camPt[0]}" cy="${camPt[1]}" r="6" fill="${meta.color}"/>
-          <text x="${camPt[0] - 58}" y="${camPt[1] - 12}" fill="${meta.color}" font-size="12" font-weight="600">腕部相机</text>
-
-          <!-- Body-Front Camera -->
-          ${frontDot}
-
-          <!-- Door -->
-          ${doorLine}
-          ${blindLabel}
-        </svg>
-      `;
-      cap.textContent = isPush ? meta.notePush : meta.notePatrol;
+      if (selectedPhase === 'both') {
+        box.innerHTML = `
+          <div class="grid grid-cols-1 gap-2 p-2">
+            <figure class="space-y-1">
+              <img src="./images/3d_${meta.imgKey}_patrol.jpg" alt="${meta.title} - 巡检寻门阶段" class="w-full h-auto rounded-md block" />
+            </figure>
+            <figure class="space-y-1">
+              <img src="./images/3d_${meta.imgKey}_push.jpg" alt="${meta.title} - 推门过门阶段" class="w-full h-auto rounded-md block" />
+            </figure>
+          </div>`;
+        cap.innerHTML = `<div class="space-y-1"><div><strong class="text-[var(--foreground)]">巡检寻门：</strong>${meta.notePatrol}</div><div><strong class="text-[var(--foreground)]">推门过门：</strong>${meta.notePush}</div></div>`;
+      } else {
+        const isPush = selectedPhase === 'push';
+        const stageTag = isPush ? 'push' : 'patrol';
+        box.innerHTML = `<img src="./images/3d_${meta.imgKey}_${stageTag}.jpg" alt="${meta.title}" class="w-full h-auto block" />`;
+        cap.textContent = isPush ? meta.notePush : meta.notePatrol;
+      }
     }
 
     function renderRadar() {
