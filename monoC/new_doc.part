@@ -1,0 +1,15 @@
+## 最终版
+
+使用同一颗固定腕部相机的较大成像范围。单帧输入 1200 × 720 RGB，旋正后增加上下视野。找门与定位使用中央区域，近接触阶段使用完整图像。既有模型和焦距不变。没有增加深度或第二个视角。单时刻双指接触检查改为观察持续夹持、实际解锁、丢失接触的最长时间（不超过 20 ms）。保持接触力保护。下压阶段四帧中至少两帧能看见把手特征。
+
+```sh
+cd /home/admin/haomeng/IADC-Dog
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MUJOCO_GL=egl PYTHONPATH=. PYTHONDONTWRITEBYTECODE=1
+export RESULTS_DIR=monoC/replay_wide
+.venv/bin/python -u monoC/wide.py 100 6 3000 > monoC/replay_wide.log 2>&1
+.venv/bin/python monoC/wide_report.py
+```
+
+最终独立测试记录位于 wide100/summary.json，编号 3000 至 3099。optics/ 保存了上一轮四次中止的复测。原来三次下压后把手在画面下缘消失，一次在检查时刻丢失了瞬时接触。改变可见范围和夹持判断后，四次均已通过。不同批次使用不同随机种子，不能把批次间差异解释为只改变镜头产生的提升。未对真实镜头的畸变、运动模糊或曝光做验收。
+
+## 早期版本和场景说明

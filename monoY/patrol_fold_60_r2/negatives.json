@@ -1,0 +1,92 @@
+[
+  {
+    "seed": 12000,
+    "slot": -1,
+    "far": false,
+    "open_deg": 15.0,
+    "case": "normal",
+    "patrol_points": 3,
+    "patrol_ajar": {
+      "psi_diff_deg": 8.7,
+      "recess_R": 0.522,
+      "proj_width": 0.77
+    },
+    "status": "门已处于开启或虚掩状态，已停止",
+    "trace": [
+      "  File \"/home/admin/haomeng/IADC-Dog/monoY/patrol_fold_eval.py\", line 420, in patrol_detect",
+      "    raise ValueError(\"门已处于开启或虚掩状态，已停止\")",
+      "ValueError: 门已处于开启或虚掩状态，已停止"
+    ]
+  },
+  {
+    "seed": 12001,
+    "slot": 1,
+    "far": true,
+    "open_deg": 15.0,
+    "case": "normal",
+    "patrol_points": 3,
+    "patrol_ajar": {
+      "psi_diff_deg": 18.52,
+      "recess_R": 0.338,
+      "proj_width": 0.899
+    },
+    "status": "门已处于开启或虚掩状态，已停止",
+    "trace": [
+      "  File \"/home/admin/haomeng/IADC-Dog/monoY/patrol_fold_eval.py\", line 420, in patrol_detect",
+      "    raise ValueError(\"门已处于开启或虚掩状态，已停止\")",
+      "ValueError: 门已处于开启或虚掩状态，已停止"
+    ]
+  },
+  {
+    "seed": 12000,
+    "slot": -1,
+    "far": false,
+    "open_deg": 35.0,
+    "case": "normal",
+    "patrol_points": 3,
+    "patrol_ajar": {
+      "psi_diff_deg": 28.95,
+      "recess_R": 0.742,
+      "proj_width": 0.679
+    },
+    "status": "门已处于开启或虚掩状态，已停止",
+    "trace": [
+      "  File \"/home/admin/haomeng/IADC-Dog/monoY/patrol_fold_eval.py\", line 420, in patrol_detect",
+      "    raise ValueError(\"门已处于开启或虚掩状态，已停止\")",
+      "ValueError: 门已处于开启或虚掩状态，已停止"
+    ]
+  },
+  {
+    "seed": 12001,
+    "slot": 1,
+    "far": true,
+    "open_deg": 35.0,
+    "case": "normal",
+    "patrol_points": 3,
+    "patrol_ajar": {
+      "psi_diff_deg": 38.66,
+      "recess_R": 0.566,
+      "proj_width": 0.825
+    },
+    "status": "门已处于开启或虚掩状态，已停止",
+    "trace": [
+      "  File \"/home/admin/haomeng/IADC-Dog/monoY/patrol_fold_eval.py\", line 420, in patrol_detect",
+      "    raise ValueError(\"门已处于开启或虚掩状态，已停止\")",
+      "ValueError: 门已处于开启或虚掩状态，已停止"
+    ]
+  },
+  {
+    "seed": 12000,
+    "slot": -1,
+    "far": false,
+    "open_deg": 0.0,
+    "case": "absent",
+    "patrol_points": 0,
+    "status": "no reliable YOLO lever",
+    "trace": [
+      "  File \"/home/admin/haomeng/IADC-Dog/monoY/patrol_fold_eval.py\", line 407, in patrol_detect",
+      "    raise ValueError(\"no reliable YOLO lever\")",
+      "ValueError: no reliable YOLO lever"
+    ]
+  }
+]

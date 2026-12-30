@@ -1,0 +1,10 @@
+﻿right_mm,down_mm,forward_mm,mode,profile,seed,yaw_deg,side_m,outcome,time_s,sent,lost,late,max_age_ms,moving_pairs,wrong_pose_rms_mm,capture_pose_rms_mm,park_yaw_deg,park_side_mm,park_range_mm,point_error_mm,fresh_after_stop,tcp_error_mm,contact_ms,arm_peak_deg,base_during_reach_m_s,stages
+0,0,0,hold,混合,42,30,-0.15,通过,19.582,740,79,64,120,286,19.977212,5.226856,0.034098,-2.71576,2.093011,0.967643,12,0.983644,523,0.178546,0.001072,turn/slide/drive/settle/turn/slide/settle/reach/hold
+10,0,0,hold,混合,42,30,-0.15,误差超标,16.742,598,66,57,120,260,24.405154,11.052733,-0.043991,-14.556334,3.189535,9.736706,12,9.741271,521,0.170773,0.00101,turn/slide/drive/settle/reach/hold
+-10,0,0,hold,混合,42,30,-0.15,误差超标,16.442,583,66,56,120,247,21.957404,11.536586,-0.180834,2.209515,2.670036,8.489771,12,8.441019,524,0.179567,0.001009,turn/slide/drive/settle/reach/hold
+0,10,0,hold,混合,42,30,-0.15,误差超标,19.582,740,79,64,120,286,22.205403,11.426692,0.034212,-2.715056,2.095021,10.126968,12,3.311946,556,0.178545,0.001135,turn/slide/drive/settle/turn/slide/settle/reach/hold
+0,-10,0,stop,混合,42,30,-0.15,未稳定接触，请复位,19.582,740,79,64,120,286,22.474195,11.138706,0.034106,-2.714946,2.093244,9.9658,12,,0,0.178547,0.003098,turn/slide/drive/settle/turn/slide/settle/reach/stop
+0,0,10,hold,混合,42,30,-0.15,误差超标,19.582,740,79,64,120,288,23.686409,11.274436,0.03046,-2.7444,-8.601527,10.254732,12,10.263608,512,0.178549,0.001074,turn/slide/drive/settle/turn/slide/settle/reach/hold
+0,0,-10,hold,混合,42,30,-0.15,误差超标,19.182,720,79,63,120,279,21.045165,11.299978,-0.020767,-3.723466,12.697781,9.56789,12,9.568204,531,0.178544,0.001036,turn/slide/drive/settle/turn/slide/drive/settle/reach/hold
+0,20,0,hold,混合,42,30,-0.15,误差超标,19.582,740,79,64,120,286,28.054914,20.828311,0.033435,-2.723988,2.082791,20.104095,12,5.639576,596,0.178544,0.028334,turn/slide/drive/settle/turn/slide/settle/reach/hold
+0,-20,0,stop,混合,42,30,-0.15,未稳定接触，请复位,19.582,740,79,64,120,286,28.479767,20.513935,0.034812,-2.706308,2.108627,19.942367,12,,0,0.178548,0.002524,turn/slide/drive/settle/turn/slide/settle/reach/stop

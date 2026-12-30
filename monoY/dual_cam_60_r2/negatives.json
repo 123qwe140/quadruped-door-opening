@@ -1,0 +1,92 @@
+[
+  {
+    "seed": 12000,
+    "slot": -1,
+    "far": false,
+    "open_deg": 15.0,
+    "case": "normal",
+    "front_ajar": {
+      "psi_diff_deg": 15.53,
+      "recess_R": 0.39,
+      "proj_width": 0.798,
+      "dist": 3.89
+    },
+    "psi_front_deg": 0.0,
+    "status": "门已处于开启或虚掩状态，已停止",
+    "trace": [
+      "  File \"/home/admin/haomeng/IADC-Dog/monoY/dual_cam_eval.py\", line 310, in steer_front",
+      "    raise ValueError(\"门已处于开启或虚掩状态，已停止\")",
+      "ValueError: 门已处于开启或虚掩状态，已停止"
+    ]
+  },
+  {
+    "seed": 12001,
+    "slot": 1,
+    "far": true,
+    "open_deg": 15.0,
+    "case": "normal",
+    "front_ajar": {
+      "psi_diff_deg": 24.03,
+      "recess_R": 0.315,
+      "proj_width": 0.929,
+      "dist": 4.98
+    },
+    "status": "门已处于开启或虚掩状态，已停止",
+    "trace": [
+      "  File \"/home/admin/haomeng/IADC-Dog/monoY/dual_cam_eval.py\", line 265, in front_detect",
+      "    raise ValueError(\"门已处于开启或虚掩状态，已停止\")",
+      "ValueError: 门已处于开启或虚掩状态，已停止"
+    ]
+  },
+  {
+    "seed": 12000,
+    "slot": -1,
+    "far": false,
+    "open_deg": 35.0,
+    "case": "normal",
+    "front_ajar": {
+      "psi_diff_deg": 30.16,
+      "recess_R": 0.637,
+      "proj_width": 0.693,
+      "dist": 4.3
+    },
+    "status": "门已处于开启或虚掩状态，已停止",
+    "trace": [
+      "  File \"/home/admin/haomeng/IADC-Dog/monoY/dual_cam_eval.py\", line 265, in front_detect",
+      "    raise ValueError(\"门已处于开启或虚掩状态，已停止\")",
+      "ValueError: 门已处于开启或虚掩状态，已停止"
+    ]
+  },
+  {
+    "seed": 12001,
+    "slot": 1,
+    "far": true,
+    "open_deg": 35.0,
+    "case": "normal",
+    "front_ajar": {
+      "psi_diff_deg": 41.86,
+      "recess_R": 0.573,
+      "proj_width": 0.846,
+      "dist": 4.96
+    },
+    "status": "门已处于开启或虚掩状态，已停止",
+    "trace": [
+      "  File \"/home/admin/haomeng/IADC-Dog/monoY/dual_cam_eval.py\", line 265, in front_detect",
+      "    raise ValueError(\"门已处于开启或虚掩状态，已停止\")",
+      "ValueError: 门已处于开启或虚掩状态，已停止"
+    ]
+  },
+  {
+    "seed": 12000,
+    "slot": -1,
+    "far": false,
+    "open_deg": 0.0,
+    "case": "absent",
+    "status": "no reliable YOLO lever",
+    "trace": [
+      "  File \"/home/admin/haomeng/IADC-Dog/monoY/dual_cam_eval.py\", line 249, in front_detect",
+      "    raise ValueError(\"no reliable YOLO lever\")",
+      "ValueError: no reliable YOLO lever"
+    ]
+  }
+]

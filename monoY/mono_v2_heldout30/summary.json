@@ -1,0 +1,36 @@
+{
+  "n": 30,
+  "passed": 30,
+  "selected_ok": 30,
+  "locked": 30,
+  "unlocked": 30,
+  "cleared_tail": 30,
+  "collisions": 0,
+  "psi_err_deg": [
+    1.31,
+    0.86,
+    3.77
+  ],
+  "initial_mm": [
+    5.9,
+    5.55,
+    12.42
+  ],
+  "after_mm": [
+    6.91,
+    7.37,
+    15.92
+  ],
+  "max_force_N": [
+    45.58,
+    42.75,
+    72.9
+  ],
+  "odom_arrive_cm": [
+    10.64,
+    9.45,
+    21.99
+  ],
+  "reasons": {},
+  "elapsed_s": 38.0
+}

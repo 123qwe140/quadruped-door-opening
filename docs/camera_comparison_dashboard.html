@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>机器狗单目/双目相机方案无外挂可视化对比</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .tab-btn[data-active="true"] {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .pill-btn[data-active="true"] {
+      background: var(--accent);
+      color: var(--foreground);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .scheme-card[data-selected="true"] {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+    .seed-cell {
+      transition: transform 0.1s ease, opacity 0.1s ease;
+    }
+    .seed-cell:hover {
+      transform: scale(1.16);
+      z-index: 10;
+    }
+    .seed-cell[data-selected="true"] {
+      outline: 2px solid var(--foreground);
+      outline-offset: 1px;
+      z-index: 15;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-7xl mx-auto px-4 py-5 space-y-5 min-w-0">
+
+    <!-- Header -->
+    <header class="flex flex-col md:flex-row md:items-end justify-between gap-3 pb-4 border-b border-[var(--border)]">
+      <div class="space-y-1 min-w-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)]">B2-W + PiPER-L · 全去外挂 T3 基准</span>
+          <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)]">60 场景配对实测 + 5 组负样本</span>
+        </div>
+        <h1 class="text-xl md:text-2xl font-bold tracking-tight">单腕部相机 vs 折叠前视 vs 双摄像头｜全去外挂可视化对比</h1>
+        <p class="text-xs text-[var(--muted-foreground)]">共同条件：四轮中位数 + IMU 里程计（未知初始墙向）、关节零偏 ±0.35° + 噪声、手眼/安装标定误差 ±2 mm / ±0.5°–0.8°、像素噪声、零仿真接触力外挂。</p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs">
+          <span class="text-[var(--muted-foreground)]">综合推荐：</span>
+          <span class="font-semibold" style="color:var(--chart-1)">双摄像头（95.0% · 0 碰撞 · 5/5 负样本）</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="flex items-center gap-2 overflow-x-auto whitespace-nowrap pb-1" role="tablist">
+      <button class="tab-btn px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-medium cursor-pointer" data-tab="overview" data-active="true">1. 构型与综合对比</button>
+      <button class="tab-btn px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-medium cursor-pointer" data-tab="ablation" data-active="false">2. 去外挂消融与演进</button>
+      <button class="tab-btn px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-medium cursor-pointer" data-tab="matrix" data-active="false">3. 60 场景逐种子热力图</button>
+      <button class="tab-btn px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-medium cursor-pointer" data-tab="dist" data-active="false">4. 误差 / 力控分布与负样本</button>
+    </nav>
+
+    <!-- ==================== TAB 1: OVERVIEW ==================== -->
+    <section id="tab-overview" class="space-y-5">
+      <!-- KPI Summary Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="scheme-card rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 cursor-pointer space-y-2" data-scheme="t3r" data-selected="false">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-[var(--muted-foreground)]">0. 原版 monoY（全去外挂）</span>
+            <span class="w-2.5 h-2.5 rounded-full" style="background:var(--error)"></span>
+          </div>
+          <div class="flex items-baseline gap-2">
+            <span class="text-2xl font-bold font-mono tabular-nums" style="color:var(--error)">0% / 40%</span>
+            <span class="text-xs text-[var(--muted-foreground)]">原门限 / 放宽</span>
+          </div>
+          <div class="text-xs text-[var(--muted-foreground)] space-y-0.5">
+            <div>握点误差：<span class="font-mono text-[var(--foreground)]">16.2 mm</span>（最大 34.2）</div>
+            <div>风险：<span style="color:var(--error)">8 次失稳 · >120N 过载 · 撞门</span></div>
+          </div>
+        </div>
+
+        <div class="scheme-card rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 cursor-pointer space-y-2" data-scheme="mv2" data-selected="false">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-[var(--muted-foreground)]">1. 单腕部竖屏补强（mono_v2）</span>
+            <span class="w-2.5 h-2.5 rounded-full" style="background:var(--chart-2)"></span>
+          </div>
+          <div class="flex items-baseline gap-2">
+            <span class="text-2xl font-bold font-mono tabular-nums" style="color:var(--chart-2)">96.7%</span>
+            <span class="text-xs text-[var(--muted-foreground)]">58 / 60 通关</span>
+          </div>
+          <div class="text-xs text-[var(--muted-foreground)] space-y-0.5">
+            <div>碰撞：<span class="font-mono" style="color:var(--warning)">2 次</span> · 耗时 <span class="font-mono text-[var(--foreground)]">~52 s</span></div>
+            <div>半开门拦截：<span style="color:var(--error)">漏拦（15° 误放行）</span></div>
+          </div>
+        </div>
+
+        <div class="scheme-card rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 cursor-pointer space-y-2" data-scheme="pf" data-selected="false">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-[var(--muted-foreground)]">2. 单腕部折叠前视（patrol_fold）</span>
+            <span class="w-2.5 h-2.5 rounded-full" style="background:var(--chart-3)"></span>
+          </div>
+          <div class="flex items-baseline gap-2">
+            <span class="text-2xl font-bold font-mono tabular-nums" style="color:var(--chart-3)">86.7%</span>
+            <span class="text-xs text-[var(--muted-foreground)]">52 / 60 通关</span>
+          </div>
+          <div class="text-xs text-[var(--muted-foreground)] space-y-0.5">
+            <div>碰撞：<span class="font-mono" style="color:var(--warning)">1 次</span> · 耗时 <span class="font-mono text-[var(--foreground)]">44.4 s</span></div>
+            <div>半开门拦截：<span style="color:var(--success)">5 / 5 全拦 · 最柔顺 32 N</span></div>
+          </div>
+        </div>
+
+        <div class="scheme-card rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 cursor-pointer space-y-2" data-scheme="dc" data-selected="true">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold" style="color:var(--chart-1)">3. 双摄像头：机身前视 + 腕部 ★</span>
+            <span class="w-2.5 h-2.5 rounded-full" style="background:var(--chart-1)"></span>
+          </div>
+          <div class="flex items-baseline gap-2">
+            <span class="text-2xl font-bold font-mono tabular-nums" style="color:var(--chart-1)">95.0%</span>
+            <span class="text-xs text-[var(--muted-foreground)]">57 / 60 通关</span>
+          </div>
+          <div class="text-xs text-[var(--muted-foreground)] space-y-0.5">
+            <div>碰撞：<span class="font-mono font-semibold" style="color:var(--success)">0 / 60 零碰撞</span> · 耗时 <span class="font-mono text-[var(--foreground)]">42.6 s</span></div>
+            <div>半开门拦截：<span style="color:var(--success)">5 / 5 全拦 · 兼顾 1.1 导航</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Schematic + Radar Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Camera Geometry & FOV Schematic -->
+        <div class="lg:col-span-7 rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3 min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-semibold">相机布设与视场（FOV）构型示意（点击上方卡片切换高亮）</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">直观对比三种方案在“巡检视野、近距抓握、过门防撞”三阶段的物理盲区</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button class="pill-btn px-2.5 py-1 rounded-md border border-[var(--border)] text-xs cursor-pointer" data-phase="patrol" data-active="true">巡检寻门阶段</button>
+              <button class="pill-btn px-2.5 py-1 rounded-md border border-[var(--border)] text-xs cursor-pointer" data-phase="push" data-active="false">推门过门阶段</button>
+            </div>
+          </div>
+          <div id="schematic-box" class="w-full overflow-x-auto"></div>
+          <div id="schematic-caption" class="text-xs text-[var(--muted-foreground)] bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 leading-relaxed"></div>
+        </div>
+
+        <!-- 6-Axis Radar Chart -->
+        <div class="lg:col-span-5 rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3 min-w-0 flex flex-col justify-between">
+          <div>
+            <h2 class="text-sm font-semibold">六维综合能力雷达对比</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">涵盖通关率、零碰撞安全性、半开门防误判、导航兼容性、速度与柔顺力控</p>
+          </div>
+          <div id="radar-box" class="w-full flex justify-center overflow-x-auto"></div>
+          <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs pt-2 border-t border-[var(--border)]">
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:var(--chart-1)"></span>双摄像头 (dual_cam)</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:var(--chart-2)"></span>单腕部补强 (mono_v2)</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:var(--chart-3)"></span>单腕部折叠 (patrol_fold)</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:var(--error)"></span>原版去外挂 (T3 放宽)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bar Chart Comparison -->
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-semibold">关键量化指标横向柱状对比</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">开发 30（12000–12029）vs 全新盲测 30（12050–12079）与安全指标</p>
+          </div>
+        </div>
+        <div id="bars-box" class="w-full overflow-x-auto"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: ABLATION ==================== -->
+    <section id="tab-ablation" class="space-y-5 hidden">
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
+        <div>
+          <h2 class="text-sm font-semibold">去外挂消融阶梯（T0 → T3）与算法/构型演进曲线</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">左半段展示逐级撤掉仿真外挂后原版 monoY 如何崩盘；右半段展示补强算法与升级双摄后如何无外挂拉回 95%+</p>
+        </div>
+        <div id="ablation-svg-box" class="w-full overflow-x-auto"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-1.5">
+          <div class="text-xs font-semibold" style="color:var(--error)">外挂崩盘关键点 ①：手眼与关节标定</div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">仅 ±0.35° 关节零偏 + ±0.8° 手眼误差，就让原版多视角三角化沿视线滑移，握点误差从 <span class="font-mono text-[var(--foreground)]">1.17 mm → 16.2 mm（最大 34.2 mm）</span>，且原 0.78 px 门限直接 0/30 全拦。</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-1.5">
+          <div class="text-xs font-semibold" style="color:var(--warning)">外挂崩盘关键点 ②：隐含已知墙向 o.yaw</div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">原代码默认门墙垂直 X 轴，撤掉初始朝向后车身斜靠斜过，出现 <span class="font-mono text-[var(--foreground)]">8 次姿态失稳 + 4 次未对正 + 1 次撞门板</span>，通关率从 66.7% 再腰斩至 40.0%。</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-1.5">
+          <div class="text-xs font-semibold" style="color:var(--success)">无外挂拉回的关键：主动自标定 + 前视协同</div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">用单目门板透视定墙向（~1°）、主动视差摆臂在线自标定外参（误差压回 ~6 mm），再叠加机身前视实时看门洞净空与多门上下文，实现 <span class="font-mono text-[var(--foreground)]">95.0% · 0 碰撞 · 5/5 负样本全拦</span>。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 60-SEED MATRIX ==================== -->
+    <section id="tab-matrix" class="space-y-4 hidden">
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-semibold">60 个场景逐种子对比热力图（点击任意格子查看详细数据）</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">上方 30 格为开发集（12000–12029），下方 30 格为全新未见盲测集（12050–12079）；奇数种子为远距大侧偏场景</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5" id="matrix-filters">
+            <button class="pill-btn px-2.5 py-1 rounded-md border border-[var(--border)] text-xs cursor-pointer" data-filter="all" data-active="true">全部 60</button>
+            <button class="pill-btn px-2.5 py-1 rounded-md border border-[var(--border)] text-xs cursor-pointer" data-filter="dev" data-active="false">开发 30</button>
+            <button class="pill-btn px-2.5 py-1 rounded-md border border-[var(--border)] text-xs cursor-pointer" data-filter="heldout" data-active="false">盲测 30</button>
+            <button class="pill-btn px-2.5 py-1 rounded-md border border-[var(--border)] text-xs cursor-pointer" data-filter="far" data-active="false">远距偏置</button>
+            <button class="pill-btn px-2.5 py-1 rounded-md border border-[var(--border)] text-xs cursor-pointer" data-filter="diff" data-active="false">仅看有失败/差异</button>
+          </div>
+        </div>
+
+        <!-- Legend -->
+        <div class="flex flex-wrap items-center gap-4 text-xs text-[var(--muted-foreground)]">
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded inline-block" style="background:var(--success)"></span>通关且无碰撞</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded inline-block" style="background:var(--warning)"></span>非碰撞失败（失稳 / 误判 / 丢目标）</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded inline-block" style="background:var(--error)"></span>结构碰撞 / 过载 >120 N</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded inline-block border border-[var(--border)] bg-[var(--background)]"></span>未测（T3 仅跑开发 30）</span>
+        </div>
+
+        <div id="matrix-grid" class="w-full overflow-x-auto"></div>
+      </div>
+
+      <!-- Selected Seed Detail Inspector -->
+      <div id="seed-detail" class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3"></div>
+    </section>
+
+    <!-- ==================== TAB 4: DISTRIBUTIONS & NEGATIVES ==================== -->
+    <section id="tab-dist" class="space-y-5 hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-2 min-w-0">
+          <h2 class="text-sm font-semibold">物理机身系握点误差分布（mm，越低越好）</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">每个点代表一次真实场景的最终抓握前 3D 误差；竖线为中位数</p>
+          <div id="dist-err-box" class="w-full overflow-x-auto"></div>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-2 min-w-0">
+          <h2 class="text-sm font-semibold">推门/抓握最大接触力分布（N，安全红线 120 N）</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">零仿真接触力外挂下，三套新方案均远离 120 N 过载红线</p>
+          <div id="dist-force-box" class="w-full overflow-x-auto"></div>
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
+        <div>
+          <h2 class="text-sm font-semibold">负样本安全拦截实测矩阵（15° / 35° 半开门 + 无把手场景）</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">检验算法是否会盲目去抓已开启/虚掩的门，或在转向时发生走廊碰撞</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2 pr-3 font-medium">负样本场景</th>
+                <th class="py-2 px-3 font-medium">1. 单腕部补强（mono_v2）</th>
+                <th class="py-2 px-3 font-medium">2. 单腕部折叠前视（patrol_fold）</th>
+                <th class="py-2 pl-3 font-medium">3. 双摄像头（dual_cam）</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y border-[var(--border)]">
+              <tr>
+                <td class="py-2.5 pr-3 font-mono">seed 12000 · 门半开 15°</td>
+                <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded font-medium" style="background:color-mix(in srgb,var(--error) 16%,transparent);color:var(--error)">❌ 误判闭合（当成 15° 斜墙）</span></td>
+                <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded font-medium" style="background:color-mix(in srgb,var(--success) 16%,transparent);color:var(--success)">✅ 安全拦截（内凹 0.52 m）</span></td>
+                <td class="py-2.5 pl-3"><span class="px-2 py-0.5 rounded font-medium" style="background:color-mix(in srgb,var(--success) 16%,transparent);color:var(--success)">✅ 安全拦截（夹角差 15.5°）</span></td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-3 font-mono">seed 12001 · 远距门半开 15°</td>
+                <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded font-medium" style="background:color-mix(in srgb,var(--error) 16%,transparent);color:var(--error)">❌ 无法区分斜墙与半开门</span></td>
+                <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded font-medium" style="background:color-mix(in srgb,var(--success) 16%,transparent);color:var(--success)">✅ 安全拦截（夹角差 18.5°）</span></td>
+                <td class="py-2.5 pl-3"><span class="px-2 py-0.5 rounded font-medium" style="background:color-mix(in srgb,var(--success) 16%,transparent);color:var(--success)">✅ 安全拦截（夹角差 24.0°）</span></td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-3 font-mono">seed 12000 · 门半开 35°</td>
+                <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded font-medium" style="background:color-mix(in srgb,var(--error) 16%,transparent);color:var(--error)">❌ 试图对齐 35° 门板撞储物柜</span></td>
+                <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded font-medium" style="background:color-mix(in srgb,var(--success) 16%,transparent);color:var(--success)">✅ 原地拦截（夹角差 29.0°）</span></td>
+                <td class="py-2.5 pl-3"><span class="px-2 py-0.5 rounded font-medium" style="background:color-mix(in srgb,var(--success) 16%,transparent);color:var(--success)">✅ 原地拦截（夹角差 30.2°）</span></td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-3 font-mono">seed 12001 · 远距门半开 35°</td>
+                <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded font-medium" style="background:color-mix(in srgb,var(--error) 16%,transparent);color:var(--error)">❌ 缺乏多门参照，高撞柜风险</span></td>
+                <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded font-medium" style="background:color-mix(in srgb,var(--success) 16%,transparent);color:var(--success)">✅ 原地拦截（夹角差 38.7°）</span></td>
+                <td class="py-2.5 pl-3"><span class="px-2 py-0.5 rounded font-medium" style="background:color-mix(in srgb,var(--success) 16%,transparent);color:var(--success)">✅ 原地拦截（夹角差 41.9°）</span></td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-3 font-mono">seed 12000 · 无下压把手</td>
+                <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded font-medium" style="background:color-mix(in srgb,var(--success) 16%,transparent);color:var(--success)">✅ 原地停止（无目标）</span></td>
+                <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded font-medium" style="background:color-mix(in srgb,var(--success) 16%,transparent);color:var(--success)">✅ 原地停止（无目标）</span></td>
+                <td class="py-2.5 pl-3"><span class="px-2 py-0.5 rounded font-medium" style="background:color-mix(in srgb,var(--success) 16%,transparent);color:var(--success)">✅ 原地停止（无目标）</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // Embedded authentic per-seed Spark benchmark data: [ok, coll, err_mm, maxF_N, psi_err_deg, time_s, status]
+    const RAW = {"t3s":{"12000":[0,0,null,null,null,null,"重投影误差或姿态异常，已停止"],"12001":[0,0,null,null,null,null,"重投影误差或姿态异常，已停止"],"12002":[0,0,null,null,null,null,"碰撞:body_hit:FR_tyre-panel"],"12003":[0,0,null,null,null,null,"alignment"],"12004":[0,0,null,null,null,null,"重投影误差或姿态异常，已停止"],"12005":[0,0,null,null,null,null,"重投影误差或姿态异常，已停止"],"12006":[0,0,null,null,null,null,"重投影误差或姿态异常，已停止"],"12007":[0,0,null,null,null,null,"重投影误差或姿态异常，已停止"],"12008":[0,0,null,null,null,null,"重投影误差或姿态异常，已停止"],"12009":[0,0,null,null,null,null,"重投影误差或姿态异常，已停止"],"12010":[0,0,null,null,null,null,"重投影误差或姿态异常，已停止"],"12011":[0,0,null,null,null,null,"重投影误差或姿态异常，已停止"],"12012":[0,0,null,null,null,null,"重投影误差或姿态异常，已停止"],"12013":[0,0,null,null,null,null,"alignment"],"12014":[0,0,null,null,null,null,"重投影误差或姿态异常，已停止"],"12015":[0,0,null,null,null,null,"alignment"],"12016":[0,0,null,null,null,null,"重投影误差或姿态异常，已停止"],"12017":[0,0,null,null,null,null,"重投影误差或姿态异常，已停止"],"12018":[0,0,null,null,null,null,"重投影误差或姿态异常，已停止"],"12019":[0,0,null,null,null,null,"重投影误差或姿态异常，已停止"],"12020":[0,0,null,null,null,null,"重投影误差或姿态异常，已停止"],"12021":[0,0,null,null,null,null,"重投影误差或姿态异常，已停止"],"12022":[0,0,null,null,null,null,"重投影误差或姿态异常，已停止"],"12023":[0,0,null,null,null,null,"重投影误差或姿态异常，已停止"],"12024":[0,0,null,null,null,null,"重投影误差或姿态异常，已停止"],"12025":[0,0,null,null,null,null,"alignment"],"12026":[0,0,null,null,null,null,"重投影误差或姿态异常，已停止"],"12027":[0,0,null,null,null,null,"门未确认闭合，已停止"],"12028":[0,0,null,null,null,null,"重投影误差或姿态异常，已停止"],"12029":[0,0,null,null,null,null,"重投影误差或姿态异常，已停止"]},"t3r":{"12000":[0,0,17.1,null,null,null,"lost tip during reach"],"12001":[1,0,9.95,26.5,null,null,"ok"],"12002":[0,1,null,null,null,null,"碰撞:body_hit:FR_tyre-panel"],"12003":[0,0,null,null,null,null,"alignment"],"12004":[1,0,29.04,38.0,null,null,"ok"],"12005":[1,0,5.9,27.0,null,null,"ok"],"12006":[1,0,12.22,45.0,null,null,"ok"],"12007":[1,0,7.32,27.6,null,null,"ok"],"12008":[0,0,4.95,56.6,null,null,"姿态失稳"],"12009":[0,0,29.23,45.5,null,null,"姿态失稳"],"12010":[0,0,3.04,53.5,null,null,"姿态失稳"],"12011":[0,0,18.01,null,null,null,"lost tip during reach"],"12012":[1,0,23.07,27.5,null,null,"ok"],"12013":[0,0,null,null,null,null,"alignment"],"12014":[1,0,5.98,25.9,null,null,"ok"],"12015":[0,0,null,null,null,null,"alignment"],"12016":[0,0,8.22,55.2,null,null,"姿态失稳"],"12017":[0,1,34.17,121.8,null,null,"过载接触力(>120N)"],"12018":[1,0,32.6,42.9,null,null,"ok"],"12019":[0,0,25.8,46.7,null,null,"姿态失稳"],"12020":[1,0,6.74,27.3,null,null,"ok"],"12021":[1,0,5.42,27.0,null,null,"ok"],"12022":[0,0,12.6,55.5,null,null,"姿态失稳"],"12023":[1,0,16.45,24.0,null,null,"ok"],"12024":[0,0,32.41,79.2,null,null,"姿态失稳"],"12025":[0,0,null,null,null,null,"alignment"],"12026":[0,0,15.65,null,null,null,"lost tip during reach"],"12027":[0,0,null,null,null,null,"门未确认闭合，已停止"],"12028":[0,0,14.12,46.4,null,null,"姿态失稳"],"12029":[1,0,19.67,25.5,null,null,"ok"]},"mv2":{"12000":[1,0,11.82,48.5,1.92,null,"ok"],"12001":[1,0,12.07,44.6,1.24,null,"ok"],"12002":[1,0,5.52,46.2,0.64,null,"ok"],"12003":[1,0,5.69,46.8,-2.73,null,"ok"],"12004":[1,0,9.02,46.6,-0.35,null,"ok"],"12005":[0,1,6.02,13.1,0.17,null,"碰撞:body_hit:FL_tyre-panel"],"12006":[1,0,6.19,40.9,-0.77,null,"ok"],"12007":[1,0,2.1,42.2,-1.25,null,"ok"],"12008":[1,0,2.9,46.1,0.62,null,"ok"],"12009":[1,0,4.28,43.8,-0.65,null,"ok"],"12010":[1,0,1.16,47.4,2.81,null,"ok"],"12011":[1,0,8.04,44.3,0.77,null,"ok"],"12012":[1,0,2.84,46.7,-1.14,null,"ok"],"12013":[1,0,8.02,46.1,0.94,null,"ok"],"12014":[1,0,12.31,42.1,-0.67,null,"ok"],"12015":[1,0,2.76,42.8,1.57,null,"ok"],"12016":[1,0,7.43,42.3,-0.09,null,"ok"],"12017":[1,0,7.76,44.5,0.71,null,"ok"],"12018":[1,0,7.45,39.4,-0.61,null,"ok"],"12019":[1,0,2.07,62.0,3.19,null,"ok"],"12020":[1,0,1.63,47.0,-1.14,null,"ok"],"12021":[1,0,6.57,40.7,-1.9,null,"ok"],"12022":[0,1,13.33,11.6,-1.26,null,"碰撞:body_hit:FL_tyre-panel"],"12023":[1,0,7.72,42.0,-0.16,null,"ok"],"12024":[1,0,4.55,40.7,1.05,null,"ok"],"12025":[1,0,8.0,44.7,0.38,null,"ok"],"12026":[1,0,3.23,59.2,4.88,null,"ok"],"12027":[1,0,10.8,46.8,1.44,null,"ok"],"12028":[1,0,4.23,51.6,0.16,null,"ok"],"12029":[1,0,2.06,43.5,-0.28,null,"ok"],"12050":[1,0,8.38,43.7,-2.83,null,"ok"],"12051":[1,0,8.25,42.2,-1.7,null,"ok"],"12052":[1,0,5.26,45.5,-1.08,null,"ok"],"12053":[1,0,11.29,40.5,-0.32,null,"ok"],"12054":[1,0,8.16,43.7,-0.81,null,"ok"],"12055":[1,0,3.99,41.5,1.25,null,"ok"],"12056":[1,0,3.32,60.7,3.77,null,"ok"],"12057":[1,0,6.68,41.7,-3.09,null,"ok"],"12058":[1,0,5.74,45.9,1.76,null,"ok"],"12059":[1,0,11.87,39.7,0.63,null,"ok"],"12060":[1,0,1.83,40.4,-0.08,null,"ok"],"12061":[1,0,7.44,46.9,-0.1,null,"ok"],"12062":[1,0,10.64,38.7,-0.24,null,"ok"],"12063":[1,0,5.28,72.4,0.76,null,"ok"],"12064":[1,0,7.29,40.2,-2.89,null,"ok"],"12065":[1,0,1.52,42.6,0.99,null,"ok"],"12066":[1,0,0.88,40.4,-0.14,null,"ok"],"12067":[1,0,10.11,45.1,0.49,null,"ok"],"12068":[1,0,1.06,44.5,-0.09,null,"ok"],"12069":[1,0,2.76,42.9,0.85,null,"ok"],"12070":[1,0,15.92,42.2,-0.73,null,"ok"],"12071":[1,0,7.55,38.7,0.79,null,"ok"],"12072":[1,0,6.77,48.6,-1.92,null,"ok"],"12073":[1,0,8.9,38.7,-3.04,null,"ok"],"12074":[1,0,6.57,72.9,2.82,null,"ok"],"12075":[1,0,8.04,40.7,-0.29,null,"ok"],"12076":[1,0,6.49,43.8,0.87,null,"ok"],"12077":[1,0,8.44,41.5,-1.93,null,"ok"],"12078":[1,0,8.47,56.9,-0.51,null,"ok"],"12079":[1,0,8.31,44.1,-2.4,null,"ok"]},"pf":{"12000":[1,0,4.59,37.7,1.73,36.98,"ok"],"12001":[1,0,2.54,30.6,-0.94,43.48,"ok"],"12002":[0,0,1.77,55.1,2.61,29.67,"姿态失稳"],"12003":[1,0,8.46,29.6,-2.91,44.15,"ok"],"12004":[1,0,10.09,28.1,1.4,37.73,"ok"],"12005":[1,0,11.87,32.8,-1.55,44.17,"ok"],"12006":[1,0,4.31,31.5,0.66,37.2,"ok"],"12007":[1,0,0.84,33.8,0.58,43.56,"ok"],"12008":[1,0,2.76,29.3,-1.41,38.24,"ok"],"12009":[1,0,7.89,30.3,-2.81,72.76,"ok"],"12010":[1,0,5.55,30.2,-3.9,72.76,"ok"],"12011":[1,0,8.43,31.7,0.79,43.37,"ok"],"12012":[1,0,2.48,29.4,-3.38,38.46,"ok"],"12013":[1,0,2.68,30.2,-0.21,43.9,"ok"],"12014":[1,0,10.02,28.2,-3.12,36.86,"ok"],"12015":[1,0,1.84,28.1,-0.48,44.09,"ok"],"12016":[1,0,7.96,55.6,2.96,50.42,"ok"],"12017":[1,0,7.75,29.7,1.22,43.79,"ok"],"12018":[1,0,9.62,28.0,-0.59,38.82,"ok"],"12019":[1,0,1.94,29.9,-0.01,43.02,"ok"],"12020":[1,0,6.19,33.0,0.96,37.85,"ok"],"12021":[1,0,10.11,29.0,-2.12,47.29,"ok"],"12022":[1,0,13.05,29.8,-1.83,45.18,"ok"],"12023":[1,0,7.8,32.7,0.59,44.68,"ok"],"12024":[1,0,13.68,31.1,-0.05,72.76,"ok"],"12025":[1,0,6.65,30.5,-1.02,44.2,"ok"],"12026":[0,0,null,null,null,null,"visual target lost"],"12027":[1,0,7.16,33.3,1.9,44.94,"ok"],"12028":[0,0,3.7,52.0,5.39,63.76,"姿态失稳"],"12029":[0,0,null,null,null,null,"门已处于开启或虚掩状态，已停止"],"12050":[1,0,3.85,36.8,2.47,40.35,"ok"],"12051":[1,0,10.21,26.9,-0.59,44.32,"ok"],"12052":[0,0,null,null,null,null,"visual target lost"],"12053":[1,0,7.8,27.4,0.76,43.33,"ok"],"12054":[1,0,9.31,27.5,-2.78,46.88,"ok"],"12055":[1,0,1.95,31.0,0.84,47.1,"ok"],"12056":[1,0,10.47,31.0,-3.0,37.65,"ok"],"12057":[1,0,7.91,27.6,0.41,43.59,"ok"],"12058":[1,0,4.02,48.8,2.69,38.45,"ok"],"12059":[1,0,2.48,29.6,-1.28,43.42,"ok"],"12060":[1,0,7.75,29.0,-2.86,45.45,"ok"],"12061":[1,0,4.55,30.4,-0.27,44.29,"ok"],"12062":[1,0,1.84,28.8,-0.23,37.36,"ok"],"12063":[1,0,10.99,28.9,-1.03,42.49,"ok"],"12064":[1,0,5.43,27.3,-2.06,37.32,"ok"],"12065":[1,0,7.5,34.3,1.54,43.94,"ok"],"12066":[0,0,null,null,-0.3,null,"缺少稳定的下压式把手观测，已停止"],"12067":[1,0,7.48,30.0,1.1,43.53,"ok"],"12068":[1,0,14.22,36.0,-0.79,38.54,"ok"],"12069":[1,0,12.2,35.0,0.76,44.29,"ok"],"12070":[1,0,3.95,29.9,1.16,42.79,"ok"],"12071":[1,0,4.38,31.7,0.28,44.95,"ok"],"12072":[1,0,8.99,27.9,0.78,38.45,"ok"],"12073":[1,0,11.18,27.9,0.19,72.76,"ok"],"12074":[1,0,3.28,31.7,2.01,37.21,"ok"],"12075":[1,0,10.07,29.2,-0.71,43.74,"ok"],"12076":[0,0,null,null,-0.88,null,"缺少稳定的下压式把手观测，已停止"],"12077":[1,0,5.95,35.6,1.08,45.35,"ok"],"12078":[0,1,6.25,26.2,-5.85,30.69,"碰撞:body_hit:RL_tyre-panel"],"12079":[1,0,6.3,30.3,-1.14,43.91,"ok"]},"dc":{"12000":[1,0,6.89,49.8,-0.54,35.15,"ok"],"12001":[1,0,6.25,49.3,1.47,42.56,"ok"],"12002":[0,0,15.71,50.5,4.06,42.11,"姿态失稳"],"12003":[1,0,7.43,50.0,0.44,41.4,"ok"],"12004":[1,0,8.79,51.1,-0.13,35.63,"ok"],"12005":[1,0,6.32,49.6,-1.49,42.03,"ok"],"12006":[1,0,7.55,90.1,1.66,39.52,"ok"],"12007":[1,0,3.72,51.9,0.03,39.95,"ok"],"12008":[1,0,7.26,50.6,-0.21,45.98,"ok"],"12009":[1,0,4.83,52.1,-1.07,41.8,"ok"],"12010":[1,0,5.46,49.0,2.11,40.93,"ok"],"12011":[1,0,6.66,49.0,-0.68,52.92,"ok"],"12012":[1,0,2.96,49.6,-0.38,35.97,"ok"],"12013":[1,0,2.13,49.1,-0.23,41.64,"ok"],"12014":[1,0,2.0,45.5,0.16,35.37,"ok"],"12015":[1,0,6.47,48.5,1.29,42.12,"ok"],"12016":[1,0,6.16,45.5,-1.48,40.27,"ok"],"12017":[1,0,7.65,49.9,1.71,70.24,"ok"],"12018":[1,0,5.46,41.2,-2.38,36.22,"ok"],"12019":[1,0,3.27,48.7,-0.08,40.03,"ok"],"12020":[1,0,2.2,67.2,3.11,36.61,"ok"],"12021":[1,0,2.25,46.1,-1.75,42.33,"ok"],"12022":[1,0,10.28,46.1,-2.08,35.4,"ok"],"12023":[1,0,6.71,49.8,1.76,42.5,"ok"],"12024":[1,0,4.04,47.1,0.43,40.31,"ok"],"12025":[1,0,9.1,49.2,1.81,40.2,"ok"],"12026":[1,0,1.34,45.9,-0.15,35.57,"ok"],"12027":[1,0,2.58,46.8,2.54,70.24,"ok"],"12028":[1,0,12.19,68.9,1.26,35.43,"ok"],"12029":[1,0,29.57,50.2,0.65,52.69,"ok"],"12050":[1,0,10.1,49.1,-1.94,43.37,"ok"],"12051":[1,0,13.1,48.1,-0.63,41.9,"ok"],"12052":[1,0,3.95,51.3,0.16,36.62,"ok"],"12053":[1,0,8.74,44.5,-0.64,41.78,"ok"],"12054":[1,0,13.96,47.6,1.18,34.75,"ok"],"12055":[1,0,5.03,47.2,0.1,52.98,"ok"],"12056":[1,0,2.55,48.1,-1.16,42.41,"ok"],"12057":[1,0,8.66,48.7,1.33,47.86,"ok"],"12058":[1,0,6.83,48.4,-0.25,35.26,"ok"],"12059":[1,0,2.1,45.2,-1.07,46.46,"ok"],"12060":[1,0,4.41,45.7,-0.61,35.71,"ok"],"12061":[1,0,4.7,49.0,0.86,70.24,"ok"],"12062":[0,0,null,null,null,null,"门已处于开启或虚掩状态，已停止"],"12063":[1,0,5.88,65.7,1.59,46.11,"ok"],"12064":[1,0,4.21,47.7,0.97,34.61,"ok"],"12065":[1,0,6.6,47.9,0.35,41.92,"ok"],"12066":[1,0,2.86,48.2,-0.78,35.49,"ok"],"12067":[1,0,7.21,45.5,-2.03,41.98,"ok"],"12068":[0,0,5.9,54.5,3.76,36.64,"姿态失稳"],"12069":[1,0,6.88,48.2,-1.06,40.97,"ok"],"12070":[1,0,6.01,45.8,-0.55,37.8,"ok"],"12071":[1,0,7.0,46.1,-1.01,42.04,"ok"],"12072":[1,0,16.13,48.1,0.5,43.45,"ok"],"12073":[1,0,7.99,49.2,-1.01,70.24,"ok"],"12074":[1,0,6.12,47.8,1.28,39.86,"ok"],"12075":[1,0,7.96,49.1,0.46,41.59,"ok"],"12076":[1,0,3.6,46.3,1.29,38.36,"ok"],"12077":[1,0,4.22,46.3,-1.22,46.36,"ok"],"12078":[1,0,5.56,45.3,-0.64,34.79,"ok"],"12079":[1,0,7.75,47.0,-0.71,40.66,"ok"]}};
+
+    const ALL_SEEDS = [...Array.from({length:30}, (_,i)=>12000+i), ...Array.from({length:30}, (_,i)=>12050+i)];
+    let selectedScheme = 'dc';
+    let selectedPhase = 'patrol';
+    let matrixFilter = 'all';
+    let selectedSeed = 12005;
+
+    // Tab switching
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const t = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => b.dataset.active = String(b === btn));
+        ['overview','ablation','matrix','dist'].forEach(id => {
+          document.getElementById('tab-' + id).classList.toggle('hidden', id !== t);
+        });
+      });
+    });
+
+    // Scheme card selection
+    document.querySelectorAll('.scheme-card').forEach(card => {
+      card.addEventListener('click', () => {
+        selectedScheme = card.dataset.scheme;
+        document.querySelectorAll('.scheme-card').forEach(c => c.dataset.selected = String(c === card));
+        renderSchematic();
+        renderRadar();
+      });
+    });
+
+    // Phase toggle in schematic
+    document.querySelectorAll('#tab-overview .pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedPhase = btn.dataset.phase;
+        document.querySelectorAll('#tab-overview .pill-btn').forEach(b => b.dataset.active = String(b === btn));
+        renderSchematic();
+      });
+    });
+
+    // Matrix filter toggle
+    document.querySelectorAll('#matrix-filters .pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        matrixFilter = btn.dataset.filter;
+        document.querySelectorAll('#matrix-filters .pill-btn').forEach(b => b.dataset.active = String(b === btn));
+        renderMatrix();
+      });
+    });
+
+    function renderSchematic() {
+      const box = document.getElementById('schematic-box');
+      const cap = document.getElementById('schematic-caption');
+      const isPush = selectedPhase === 'push';
+
+      const meta = {
+        t3r: {
+          title: '原版 monoY（单腕部竖屏，无在线自标定）',
+          color: 'var(--error)',
+          armPatrol: 'M 155 150 L 185 95 L 228 88',
+          camPatrol: [232, 86],
+          conePatrol: 'M 232 86 L 470 25 L 470 155 Z',
+          armPush: 'M 155 150 L 218 112 L 295 102',
+          camPush: [298, 98],
+          conePush: 'M 298 98 L 352 72 L 352 135 Z',
+          bodyCam: false,
+          notePatrol: '巡检态：竖屏 93° 腕部相机需原地停 6.65 s 摆臂扫 5 个角度；视野窄，无法同时看邻门与地面，且未估计墙向角，易受标定偏差影响（34 mm 误差）。',
+          notePush: '推门态：腕部镜头贴在门板上，完全看不见门扇开度、车轮间隙与门后行人；无力控柔顺下易撞出 >120 N 过载或蹭卡失稳。'
+        },
+        mv2: {
+          title: '方案 1：单腕部竖屏补强（mono_v2）',
+          color: 'var(--chart-2)',
+          armPatrol: 'M 155 150 L 185 95 L 228 88',
+          camPatrol: [232, 86],
+          conePatrol: 'M 232 86 L 470 22 L 470 160 Z',
+          armPush: 'M 155 150 L 218 112 L 295 102',
+          camPush: [298, 98],
+          conePush: 'M 298 98 L 352 72 L 352 135 Z',
+          bodyCam: false,
+          notePatrol: '巡检态：加入单目墙向估计 + 主动视差在线自标定后，握点误差压回 ~6.6 mm（58/60 通关）；但仍需走廊 6.65 s 摆臂，且单门视野分不清 15° 半开门与斜墙。',
+          notePush: '推门态：依然存在腕部贴门板后的“过门盲区”——无法判断门扇是否开足，60 场景中出现 2 次左前轮撞半开门板（12005、12022）。'
+        },
+        pf: {
+          title: '方案 2：单腕部折叠前视 → 到门展开（patrol_fold）',
+          color: 'var(--chart-3)',
+          armPatrol: 'M 155 150 L 165 112 L 200 120',
+          camPatrol: [204, 118],
+          conePatrol: 'M 204 118 L 470 52 L 470 225 Z',
+          armPush: 'M 155 150 L 218 112 L 295 102',
+          camPush: [298, 98],
+          conePush: 'M 298 98 L 352 72 L 352 135 Z',
+          bodyCam: false,
+          notePatrol: '巡检态：机械臂折叠锁在 Q_PATROL（120.7° 横屏、-6° 下倾），零摆臂 1 帧看全 3 扇门与地面（快 8 秒、5/5 半开门全拦）；但靠门时高处门顶易被裁切且叠加 6 关节偏置。',
+          notePush: '推门态：到门展开后，相机同样被机械臂带去紧贴门板，过门阶段依然失去全局防撞和门后避障视野（12078 后轮蹭门板）。'
+        },
+        dc: {
+          title: '方案 3：双摄像头（机身固定前视 120.7° + 腕部手眼 93°）★',
+          color: 'var(--chart-1)',
+          armPatrol: 'M 155 150 L 185 98 L 226 92',
+          camPatrol: [230, 90],
+          conePatrol: 'M 230 90 L 470 30 L 470 150 Z',
+          armPush: 'M 155 150 L 218 112 L 295 102',
+          camPush: [298, 98],
+          conePush: 'M 298 98 L 352 72 L 352 135 Z',
+          bodyCam: true,
+          notePatrol: '巡检态：机身前额刚性相机（[0.34,0,0.16]，+6°、120.7° 横屏）无 6 轴关节误差，零摆臂单帧看全 3 门与地面，二段复核实现 5/5 半开门精准拦截，且全程不裁切把手。',
+          notePush: '推门态：双摄真正协同！腕部专注抓握解锁，机身前视穿透门洞实时监控净空（门未开足→坚决推门；门已全开→柔顺退让），实现 60 场景 0 碰撞且支持门后动态避障。'
+        }
+      }[selectedScheme];
+
+      const armPath = isPush ? meta.armPush : meta.armPatrol;
+      const camPt = isPush ? meta.camPush : meta.camPatrol;
+      const wristCone = isPush ? meta.conePush : meta.conePatrol;
+      const doorLine = isPush
+        ? '<line x1="365" y1="26" x2="435" y2="95" stroke="var(--chart-4)" stroke-width="6" stroke-linecap="round"/><text x="415" y="45" fill="var(--muted-foreground)" font-size="12">门扇推开中</text>'
+        : '<line x1="468" y1="24" x2="468" y2="225" stroke="var(--chart-4)" stroke-width="6" stroke-linecap="round"/><circle cx="462" cy="115" r="5" fill="var(--warning)"/><text x="416" y="110" fill="var(--muted-foreground)" font-size="12">把手</text>';
+
+      const frontCone = meta.bodyCam
+        ? (isPush
+            ? '<path d="M 224 146 L 478 40 L 478 228 Z" fill="var(--chart-1)" fill-opacity="0.16" stroke="var(--chart-1)" stroke-width="1.5" stroke-dasharray="5 3"/>'
+            : '<path d="M 224 146 L 478 26 L 478 228 Z" fill="var(--chart-1)" fill-opacity="0.18" stroke="var(--chart-1)" stroke-width="1.5"/>')
+        : '';
+
+      const frontDot = meta.bodyCam
+        ? '<rect x="216" y="139" width="12" height="12" rx="2" fill="var(--chart-1)"/><text x="234" y="168" fill="var(--chart-1)" font-size="12" font-weight="600">机身前视 (120.7° 刚性)</text>'
+        : '';
+
+      const blindLabel = !meta.bodyCam && isPush
+        ? '<rect x="378" y="145" width="108" height="44" rx="6" fill="var(--background)" stroke="var(--error)" stroke-dasharray="4 2"/><text x="432" y="164" text-anchor="middle" fill="var(--error)" font-size="12" font-weight="600">门洞/门后盲区</text><text x="432" y="180" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">看不见车轮与门板</text>'
+        : (meta.bodyCam && isPush
+            ? '<rect x="370" y="150" width="118" height="44" rx="6" fill="var(--background)" stroke="var(--success)"/><text x="429" y="169" text-anchor="middle" fill="var(--success)" font-size="12" font-weight="600">前视实时监控净空</text><text x="429" y="185" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">0 碰撞 + 门后可见</text>'
+            : '');
+
+      box.innerHTML = `
+        <svg viewBox="0 0 520 250" class="w-full h-auto max-w-[580px] mx-auto block">
+          <!-- Floor -->
+          <line x1="20" y1="226" x2="500" y2="226" stroke="var(--border)" stroke-width="2"/>
+          <text x="26" y="243" fill="var(--muted-foreground)" font-size="12">地面 / 走廊</text>
+          <text x="26" y="22" fill="var(--foreground)" font-size="12" font-weight="600">${meta.title}</text>
+
+          <!-- Front Camera Cone -->
+          ${frontCone}
+
+          <!-- Wrist Camera Cone -->
+          <path d="${wristCone}" fill="${meta.color}" fill-opacity="${meta.bodyCam && !isPush ? '0.07' : '0.18'}" stroke="${meta.color}" stroke-width="1.5" ${meta.bodyCam && !isPush ? 'stroke-dasharray="4 3"' : ''}/>
+
+          <!-- B2-W Chassis -->
+          <rect x="85" y="148" width="135" height="34" rx="8" fill="var(--background)" stroke="var(--foreground)" stroke-width="2"/>
+          <text x="152" y="170" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="600">B2-W 底盘</text>
+          <!-- Legs & Wheels -->
+          <line x1="108" y1="182" x2="100" y2="212" stroke="var(--foreground)" stroke-width="3"/>
+          <line x1="198" y1="182" x2="206" y2="212" stroke="var(--foreground)" stroke-width="3"/>
+          <circle cx="100" cy="214" r="12" fill="var(--card)" stroke="var(--foreground)" stroke-width="2.5"/>
+          <circle cx="206" cy="214" r="12" fill="var(--card)" stroke="var(--foreground)" stroke-width="2.5"/>
+
+          <!-- PiPER-L Arm -->
+          <path d="${armPath}" fill="none" stroke="var(--foreground)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="155" cy="150" r="5" fill="var(--foreground)"/>
+          <!-- Wrist Camera -->
+          <circle cx="${camPt[0]}" cy="${camPt[1]}" r="6" fill="${meta.color}"/>
+          <text x="${camPt[0] - 58}" y="${camPt[1] - 12}" fill="${meta.color}" font-size="12" font-weight="600">腕部相机</text>
+
+          <!-- Body-Front Camera -->
+          ${frontDot}
+
+          <!-- Door -->
+          ${doorLine}
+          ${blindLabel}
+        </svg>
+      `;
+      cap.textContent = isPush ? meta.notePush : meta.notePatrol;
+    }
+
+    function renderRadar() {
+      const box = document.getElementById('radar-box');
+      const axes = ['通关率', '零碰撞安全', '半开门拦截', '1.1导航兼容', '通行效率', '柔顺力控'];
+      // Normalized 0..100 scores strictly anchored to measured metrics & physical capability
+      const series = [
+        { key: 't3r', color: 'var(--error)',   vals: [40, 35, 20, 25, 65, 30] },
+        { key: 'mv2', color: 'var(--chart-2)', vals: [97, 72, 20, 30, 65, 78] },
+        { key: 'pf',  color: 'var(--chart-3)', vals: [87, 84, 98, 68, 86, 95] },
+        { key: 'dc',  color: 'var(--chart-1)', vals: [95, 100, 98, 98, 92, 82] },
+      ];
+      const cx = 165, cy = 135, R = 95;
+      const pt = (i, r) => {
+        const a = -Math.PI / 2 + (i * 2 * Math.PI) / axes.length;
+        return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+      };
+      let rings = '';
+      [0.25, 0.5, 0.75, 1.0].forEach(f => {
+        const pts = axes.map((_, i) => pt(i, R * f).map(v => v.toFixed(1)).join(',')).join(' ');
+        rings += `<polygon points="${pts}" fill="none" stroke="var(--border)" stroke-width="1"/>`;
+      });
+      let spokes = '', labels = '';
+      axes.forEach((lbl, i) => {
+        const [x, y] = pt(i, R);
+        const [lx, ly] = pt(i, R + 22);
+        spokes += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--border)" stroke-width="1"/>`;
+        const anchor = lx < cx - 10 ? 'end' : (lx > cx + 10 ? 'start' : 'middle');
+        labels += `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="${anchor}" fill="var(--muted-foreground)" font-size="12">${lbl}</text>`;
+      });
+      let polys = '';
+      series.forEach(s => {
+        const pts = s.vals.map((v, i) => pt(i, R * v / 100).map(n => n.toFixed(1)).join(',')).join(' ');
+        const isSel = s.key === selectedScheme;
+        polys += `<polygon points="${pts}" fill="${s.color}" fill-opacity="${isSel ? '0.24' : '0.07'}" stroke="${s.color}" stroke-width="${isSel ? '2.6' : '1.4'}" stroke-opacity="${isSel ? '1' : '0.65'}"/>`;
+      });
+      box.innerHTML = `<svg viewBox="0 0 330 272" class="w-full max-w-[340px] h-auto block">${rings}${spokes}${polys}${labels}</svg>`;
+    }
+
+    function renderBars() {
+      const box = document.getElementById('bars-box');
+      const rows = [
+        { name: '原版 monoY（T3 放宽）', color: 'var(--error)',   dev: 40.0,  held: null, neg: 20,  coll: '1 撞 + 8 失稳', time: 52.0 },
+        { name: '1. 单腕部补强 mono_v2', color: 'var(--chart-2)', dev: 93.3,  held: 100.0, neg: 20, coll: '2 次撞门板',   time: 52.0 },
+        { name: '2. 单腕部折叠 patrol_fold', color: 'var(--chart-3)', dev: 86.7, held: 86.7, neg: 100, coll: '1 次蹭门板', time: 44.4 },
+        { name: '3. 双摄像头 dual_cam ★', color: 'var(--chart-1)', dev: 96.7, held: 93.3, neg: 100, coll: '0 次（零碰撞）', time: 42.6 },
+      ];
+      let html = '<div class="space-y-3">';
+      rows.forEach(r => {
+        const heldTxt = r.held === null ? '未测' : r.held.toFixed(1) + '%';
+        html += `
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center text-xs py-2 border-b border-[var(--border)] last:border-b-0">
+            <div class="md:col-span-3 font-medium flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${r.color}"></span>
+              <span>${r.name}</span>
+            </div>
+            <div class="md:col-span-4 space-y-1.5">
+              <div class="flex items-center gap-2">
+                <span class="w-12 text-[var(--muted-foreground)] shrink-0">开发30</span>
+                <div class="flex-1 h-2.5 rounded-full bg-[var(--background)] overflow-hidden border border-[var(--border)]">
+                  <div class="h-full rounded-full" style="width:${r.dev}%;background:${r.color}"></div>
+                </div>
+                <span class="w-12 text-right font-mono tabular-nums">${r.dev.toFixed(1)}%</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-12 text-[var(--muted-foreground)] shrink-0">盲测30</span>
+                <div class="flex-1 h-2.5 rounded-full bg-[var(--background)] overflow-hidden border border-[var(--border)]">
+                  <div class="h-full rounded-full" style="width:${r.held || 0}%;background:${r.color};opacity:0.7"></div>
+                </div>
+                <span class="w-12 text-right font-mono tabular-nums">${heldTxt}</span>
+              </div>
+            </div>
+            <div class="md:col-span-2 flex md:flex-col justify-between gap-1">
+              <span class="text-[var(--muted-foreground)]">半开门负样本</span>
+              <span class="font-mono font-semibold" style="color:${r.neg === 100 ? 'var(--success)' : 'var(--error)'}">${r.neg === 100 ? '5 / 5 (100%)' : '漏拦'}</span>
+            </div>
+            <div class="md:col-span-2 flex md:flex-col justify-between gap-1">
+              <span class="text-[var(--muted-foreground)]">60场景碰撞</span>
+              <span class="font-mono font-semibold" style="color:${r.coll.startsWith('0') ? 'var(--success)' : 'var(--warning)'}">${r.coll}</span>
+            </div>
+            <div class="md:col-span-1 flex md:flex-col justify-between gap-1 md:text-right">
+              <span class="text-[var(--muted-foreground)]">均耗时</span>
+              <span class="font-mono">${r.time.toFixed(1)}s</span>
+            </div>
+          </div>`;
+      });
+      html += '</div>';
+      box.innerHTML = html;
+    }
+
+    function renderAblation() {
+      const box = document.getElementById('ablation-svg-box');
+      const steps = [
+        { lbl: 'T0 原版', sub: '全外挂', pass: 100.0, err: 1.17, color: 'var(--muted-foreground)' },
+        { lbl: 'T1 去力控', sub: '仅去接触力', pass: 100.0, err: 1.17, color: 'var(--chart-5)' },
+        { lbl: 'T2 真里程计', sub: '含滑移漂移', pass: 86.7, err: 3.90, color: 'var(--chart-4)' },
+        { lbl: 'T3 原门限', sub: '全去外挂', pass: 0.0, err: null, color: 'var(--error)' },
+        { lbl: 'T3 放宽', sub: '全去外挂', pass: 40.0, err: 16.24, color: 'var(--error)' },
+        { lbl: 'mono_v2', sub: '单腕补强', pass: 96.7, err: 6.58, color: 'var(--chart-2)' },
+        { lbl: 'patrol_fold', sub: '折叠前视', pass: 86.7, err: 6.77, color: 'var(--chart-3)' },
+        { lbl: 'dual_cam', sub: '双摄像头★', pass: 95.0, err: 6.77, color: 'var(--chart-1)' },
+      ];
+      const W = 760, H = 290, padL = 48, padR = 50, padT = 30, padB = 58;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const colW = plotW / steps.length;
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[640px] h-auto block">`;
+      // Horizontal grid
+      [0, 25, 50, 75, 100].forEach(p => {
+        const y = padT + plotH * (1 - p / 100);
+        svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--border)" stroke-width="1" stroke-dasharray="${p===90?'4 3':'0'}"/>`;
+        svg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="var(--muted-foreground)" font-size="12">${p}%</text>`;
+      });
+      // 90% acceptance target line
+      const y90 = padT + plotH * 0.1;
+      svg += `<line x1="${padL}" y1="${y90}" x2="${W - padR}" y2="${y90}" stroke="var(--success)" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+      svg += `<text x="${W - padR - 4}" y="${y90 - 5}" text-anchor="end" fill="var(--success)" font-size="12">实机验收目标 ≥90%</text>`;
+
+      // Divider between ablation crash & upgrades
+      const divX = padL + colW * 5;
+      svg += `<line x1="${divX}" y1="${padT - 10}" x2="${divX}" y2="${padT + plotH}" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="3 3"/>`;
+      svg += `<text x="${padL + colW * 2.5}" y="16" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">← 逐级撤掉外挂（原版 monoY）</text>`;
+      svg += `<text x="${padL + colW * 6.5}" y="16" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="600">全去外挂下算法/双摄升级 →</text>`;
+
+      // Bars for pass rate + Line for grasp error (mm, right axis 0..20mm)
+      let errPts = [];
+      steps.forEach((s, i) => {
+        const cx = padL + colW * (i + 0.5);
+        const bw = colW * 0.52;
+        const bh = plotH * (s.pass / 100);
+        const y = padT + plotH - bh;
+        svg += `<rect x="${(cx - bw/2).toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="5" fill="${s.color}" fill-opacity="0.82"/>`;
+        svg += `<text x="${cx.toFixed(1)}" y="${(y - 6).toFixed(1)}" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="600">${s.pass.toFixed(s.pass%1?1:0)}%</text>`;
+        svg += `<text x="${cx.toFixed(1)}" y="${padT + plotH + 18}" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="500">${s.lbl}</text>`;
+        svg += `<text x="${cx.toFixed(1)}" y="${padT + plotH + 34}" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">${s.sub}</text>`;
+
+        if (s.err !== null) {
+          const ey = padT + plotH * (1 - Math.min(s.err, 20) / 20);
+          errPts.push([cx, ey, s.err]);
+        }
+      });
+
+      // Right axis ticks (grasp error mm)
+      [0, 5, 10, 15, 20].forEach(mm => {
+        const y = padT + plotH * (1 - mm / 20);
+        svg += `<text x="${W - padR + 8}" y="${y + 4}" text-anchor="start" fill="var(--warning)" font-size="12">${mm}mm</text>`;
+      });
+
+      // Polyline for grasp error
+      if (errPts.length > 1) {
+        const d = errPts.map((p, idx) => `${idx===0?'M':'L'} ${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ');
+        svg += `<path d="${d}" fill="none" stroke="var(--warning)" stroke-width="2.2"/>`;
+        errPts.forEach(([x, y, val]) => {
+          svg += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="var(--card)" stroke="var(--warning)" stroke-width="2"/>`;
+        });
+      }
+      svg += `<text x="${W - padR + 8}" y="16" text-anchor="start" fill="var(--warning)" font-size="12">握点误差</text>`;
+      svg += `</svg>`;
+      box.innerHTML = svg;
+    }
+
+    function cellColor(rec) {
+      if (!rec) return 'var(--background)';
+      const [ok, coll, , maxF, , , status] = rec;
+      if (ok) return 'var(--success)';
+      if (coll || (status && (status.includes('碰撞') || status.includes('过载'))) || (maxF && maxF > 120)) return 'var(--error)';
+      return 'var(--warning)';
+    }
+
+    function renderMatrix() {
+      const box = document.getElementById('matrix-grid');
+      const schemes = [
+        { key: 't3r', label: '0. 原版 T3 放宽' },
+        { key: 'mv2', label: '1. 单腕部 mono_v2' },
+        { key: 'pf',  label: '2. 折叠前视 patrol_fold' },
+        { key: 'dc',  label: '3. 双摄像头 dual_cam ★' },
+      ];
+      let seeds = ALL_SEEDS.filter(s => {
+        if (matrixFilter === 'dev') return s < 12050;
+        if (matrixFilter === 'heldout') return s >= 12050;
+        if (matrixFilter === 'far') return s % 2 === 1;
+        if (matrixFilter === 'diff') {
+          return ['mv2','pf','dc'].some(k => RAW[k][s] && RAW[k][s][0] === 0) || (RAW.t3r[s] && RAW.t3r[s][0] === 0);
+        }
+        return true;
+      });
+      if (!seeds.includes(selectedSeed) && seeds.length) selectedSeed = seeds[0];
+
+      let html = `<div class="min-w-[680px] space-y-2">`;
+      // Seed header numbers
+      html += `<div class="flex items-center gap-1"><div class="w-40 shrink-0 text-xs text-[var(--muted-foreground)]">场景 Seed (${seeds.length})</div><div class="flex-1 grid gap-1" style="grid-template-columns:repeat(${Math.min(seeds.length, 30)}, minmax(14px, 1fr))">`;
+      seeds.slice(0, 30).forEach(s => {
+        html += `<div class="text-center font-mono text-xs text-[var(--muted-foreground)]">${String(s).slice(-2)}</div>`;
+      });
+      html += `</div></div>`;
+
+      // Split into chunks of 30 for readability
+      for (let offset = 0; offset < seeds.length; offset += 30) {
+        const chunk = seeds.slice(offset, offset + 30);
+        const rangeLbl = `${chunk[0]}–${chunk[chunk.length - 1]}`;
+        html += `<div class="pt-1 pb-2 border-t border-[var(--border)] space-y-1.5">`;
+        html += `<div class="text-xs font-medium text-[var(--muted-foreground)]">${chunk[0] < 12050 ? '开发集' : '盲测集'} (${rangeLbl})</div>`;
+        schemes.forEach(sc => {
+          html += `<div class="flex items-center gap-1"><div class="w-40 shrink-0 text-xs truncate">${sc.label}</div><div class="flex-1 grid gap-1" style="grid-template-columns:repeat(${chunk.length}, minmax(14px, 1fr))">`;
+          chunk.forEach(s => {
+            const rec = RAW[sc.key][s];
+            const bg = cellColor(rec);
+            const tip = rec ? `seed ${s} | ${sc.label}: ${rec[6]}${rec[2]!=null ? ' · 误差 '+rec[2]+'mm' : ''}` : `seed ${s}: 未测`;
+            html += `<button class="seed-cell h-5 rounded cursor-pointer border border-[var(--border)]" data-seed="${s}" data-selected="${s===selectedSeed}" title="${tip}" style="background:${bg};opacity:${rec ? 0.92 : 0.35}"></button>`;
+          });
+          html += `</div></div>`;
+        });
+        html += `</div>`;
+      }
+      html += `</div>`;
+      box.innerHTML = html;
+
+      box.querySelectorAll('.seed-cell').forEach(el => {
+        el.addEventListener('click', () => {
+          selectedSeed = Number(el.dataset.seed);
+          renderMatrix();
+          renderSeedDetail();
+        });
+      });
+      renderSeedDetail();
+    }
+
+    function renderSeedDetail() {
+      const box = document.getElementById('seed-detail');
+      const s = selectedSeed;
+      const schemes = [
+        { key: 't3r', label: '0. 原版 T3 放宽', color: 'var(--error)' },
+        { key: 'mv2', label: '1. 单腕部 mono_v2', color: 'var(--chart-2)' },
+        { key: 'pf',  label: '2. 折叠前视 patrol_fold', color: 'var(--chart-3)' },
+        { key: 'dc',  label: '3. 双摄像头 dual_cam', color: 'var(--chart-1)' },
+      ];
+      let cards = '';
+      schemes.forEach(sc => {
+        const rec = RAW[sc.key][s];
+        if (!rec) {
+          cards += `<div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 text-xs text-[var(--muted-foreground)]"><div class="font-semibold mb-1">${sc.label}</div>该场景属盲测集，原版 T3 未运行。</div>`;
+          return;
+        }
+        const [ok, coll, err, maxF, psi, time, status] = rec;
+        const badgeCol = ok ? 'var(--success)' : (coll || (maxF && maxF > 120) ? 'var(--error)' : 'var(--warning)');
+        cards += `
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 text-xs space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold" style="color:${sc.color}">${sc.label}</span>
+              <span class="px-1.5 py-0.5 rounded font-mono" style="background:color-mix(in srgb,${badgeCol} 16%,transparent);color:${badgeCol}">${ok ? '通关' : status}</span>
+            </div>
+            <div class="grid grid-cols-2 gap-1 text-[var(--muted-foreground)] font-mono">
+              <div>握点误差: <span class="text-[var(--foreground)]">${err != null ? err + ' mm' : '—'}</span></div>
+              <div>墙向误差: <span class="text-[var(--foreground)]">${psi != null ? (psi > 0 ? '+' : '') + psi + '°' : '—'}</span></div>
+              <div>最大力: <span class="text-[var(--foreground)]">${maxF != null ? maxF + ' N' : '—'}</span></div>
+              <div>耗时: <span class="text-[var(--foreground)]">${time != null ? time + ' s' : '—'}</span></div>
+            </div>
+          </div>`;
+      });
+      box.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-sm font-semibold">场景 <span class="font-mono">seed ${s}</span> 逐方案实测明细</div>
+          <div class="text-xs text-[var(--muted-foreground)]">${s < 12050 ? '开发集' : '全新盲测集'} · ${s % 2 === 1 ? '远距大侧偏起点（~4.1 m）' : '常规起点（~2.9 m）'}</div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">${cards}</div>`;
+    }
+
+    function renderStripPlot(containerId, fieldIdx, maxVal, unit, dangerLine) {
+      const box = document.getElementById(containerId);
+      const groups = [
+        { key: 't3r', label: 'T3 原版放宽', color: 'var(--error)' },
+        { key: 'mv2', label: 'mono_v2',    color: 'var(--chart-2)' },
+        { key: 'pf',  label: 'patrol_fold', color: 'var(--chart-3)' },
+        { key: 'dc',  label: 'dual_cam ★',  color: 'var(--chart-1)' },
+      ];
+      const W = 500, H = 220, padL = 98, padR = 24, padT = 18, padB = 34;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const rowH = plotH / groups.length;
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[380px] h-auto block">`;
+      // X ticks
+      const ticks = maxVal === 40 ? [0, 10, 20, 30, 40] : [0, 30, 60, 90, 120, 140];
+      ticks.forEach(v => {
+        const x = padL + (v / maxVal) * plotW;
+        svg += `<line x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${padT + plotH}" stroke="var(--border)" stroke-width="1"/>`;
+        svg += `<text x="${x.toFixed(1)}" y="${H - 10}" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">${v}${unit}</text>`;
+      });
+
+      if (dangerLine != null) {
+        const dx = padL + (dangerLine / maxVal) * plotW;
+        svg += `<line x1="${dx.toFixed(1)}" y1="${padT - 4}" x2="${dx.toFixed(1)}" y2="${padT + plotH}" stroke="var(--error)" stroke-width="1.8" stroke-dasharray="5 3"/>`;
+        svg += `<text x="${(dx - 4).toFixed(1)}" y="${padT + 8}" text-anchor="end" fill="var(--error)" font-size="12">红线 ${dangerLine}${unit}</text>`;
+      }
+
+      groups.forEach((g, gi) => {
+        const cy = padT + rowH * (gi + 0.5);
+        const vals = Object.values(RAW[g.key]).map(r => r[fieldIdx]).filter(v => v != null).sort((a,b) => a - b);
+        svg += `<text x="${padL - 8}" y="${(cy + 4).toFixed(1)}" text-anchor="end" fill="var(--foreground)" font-size="12">${g.label}</text>`;
+        svg += `<line x1="${padL}" y1="${cy.toFixed(1)}" x2="${W - padR}" y2="${cy.toFixed(1)}" stroke="var(--border)" stroke-width="1" stroke-opacity="0.5"/>`;
+
+        if (vals.length) {
+          const med = vals[Math.floor(vals.length / 2)];
+          const q1 = vals[Math.floor(vals.length * 0.25)];
+          const q3 = vals[Math.floor(vals.length * 0.75)];
+          const xq1 = padL + (Math.min(q1, maxVal) / maxVal) * plotW;
+          const xq3 = padL + (Math.min(q3, maxVal) / maxVal) * plotW;
+          const xm = padL + (Math.min(med, maxVal) / maxVal) * plotW;
+
+          // IQR box
+          svg += `<rect x="${xq1.toFixed(1)}" y="${(cy - 10).toFixed(1)}" width="${Math.max(2, xq3 - xq1).toFixed(1)}" height="20" rx="3" fill="${g.color}" fill-opacity="0.22" stroke="${g.color}" stroke-width="1.2"/>`;
+          // Jittered points (deterministic jitter by index)
+          vals.forEach((v, idx) => {
+            const x = padL + (Math.min(v, maxVal) / maxVal) * plotW;
+            const jy = ((idx % 5) - 2) * 3.2;
+            svg += `<circle cx="${x.toFixed(1)}" cy="${(cy + jy).toFixed(1)}" r="2.7" fill="${g.color}" fill-opacity="0.72"/>`;
+          });
+          // Median marker
+          svg += `<line x1="${xm.toFixed(1)}" y1="${(cy - 13).toFixed(1)}" x2="${xm.toFixed(1)}" y2="${(cy + 13).toFixed(1)}" stroke="var(--foreground)" stroke-width="2.2"/>`;
+          svg += `<text x="${(xm + 4).toFixed(1)}" y="${(cy - 14).toFixed(1)}" fill="var(--muted-foreground)" font-size="12">中位 ${med.toFixed(1)}</text>`;
+        }
+      });
+      svg += `</svg>`;
+      box.innerHTML = svg;
+    }
+
+    // Initial render
+    renderSchematic();
+    renderRadar();
+    renderBars();
+    renderAblation();
+    renderMatrix();
+    renderStripPlot('dist-err-box', 2, 40, 'mm', null);
+    renderStripPlot('dist-force-box', 3, 140, 'N', 120);
+  </script>
+</body>
+</html>

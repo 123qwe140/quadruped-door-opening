@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IADC · 视觉识别与自主开门</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{background:#0c1117;color:#f0f5f8;margin:0;font:14px system-ui,"Microsoft YaHei",sans-serif}main{width:min(1190px,96%);margin:clamp(8px,2vh,26px) auto}header,.row,nav,.controls,.flow,footer,.cues{display:flex;align-items:center;gap:8px}header,.row,footer,.cues{justify-content:space-between}header{margin-bottom:13px}h1{font-size:clamp(19px,2.5vw,26px);margin:0}small,footer,#conn,.label{color:#a6bac9;font-size:13px}header small{color:#80dfc8;font-size:11px;letter-spacing:2px;font-weight:700}a{color:#7ce6d1;text-decoration:none;font-size:14px}#conn{margin-left:auto;margin-right:14px}#conn:before{content:"";display:inline-block;border-radius:50%;width:7px;height:7px;background:#f2b761;margin-right:6px}#conn.live:before{background:#5addc2}button{border:1px solid transparent;border-radius:8px;color:#e6eff7;background:#23303d;font:inherit;padding:8px 13px;cursor:pointer;white-space:nowrap}button:hover{background:#33475a}button:disabled{opacity:.5;cursor:default}.primary{background:#77e1c6;color:#0c302c;font-weight:700}.primary:hover{background:#a9efd9}.active{color:#82e2cf;background:#173b3a;border-color:#277a70}section{background:#151d27;border:1px solid #293642;border-radius:15px;overflow:hidden}
+#screen{position:relative;background:#070b10;aspect-ratio:16/9;max-height:60vh;width:100%;display:grid;place-items:center}img,video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}#wait{position:absolute;background:#111a25e0;padding:14px 20px;border-radius:10px;font-size:14px}#angle,#full{position:absolute;top:12px;padding:6px 12px;background:#0e1925de;font-size:12px;border-radius:7px}#angle{left:12px}#angle.low{top:auto;bottom:12px}#full{right:12px}#track{height:3px;background:#293440}#bar{height:100%;width:0;background:#6ee3c6;transition:width .14s linear}.row{padding:11px 15px;flex-wrap:wrap}#note{font-size:17px;font-weight:650;color:#7be6cd}.time{font:14px Consolas,monospace;color:#b3c3d1}.controls{margin-left:auto;gap:6px}nav{margin:11px 0;flex-wrap:wrap}nav button{flex:auto;font-size:14px}nav span{font-size:13px;color:#a8bacb;margin-right:6px}.flow{gap:2px;display:grid;grid-template-columns:repeat(6,1fr);margin:0 0 11px}.flow span{text-align:center;color:#92a4b6;background:#17212a;font-size:13px;padding:8px 2px}.flow span:first-child{border-radius:8px 0 0 8px}.flow span:last-child{border-radius:0 8px 8px 0}.flow .done{color:#77d4c4;background:#173533}.flow .now{color:#112822;background:#80e1c8;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);background:#161f2a;border:1px solid #2b3743;border-radius:12px;padding:12px 0}.cell{padding:0 15px;min-width:0;border-right:1px solid #2b3743}.cell:last-child{border:0}.cell b{font:600 clamp(15px,1.75vw,23px) system-ui,sans-serif;font-variant-numeric:tabular-nums;display:block;line-height:1.65}.cell small{display:block;font-size:12px;color:#9bafbf}.cues{padding:10px 2px;gap:5px;flex-wrap:wrap}#hint{color:#c0d4df;font-size:13px}#lock{color:#ffc178}footer{border-top:1px solid #26323e;padding:10px 0;margin-top:4px;flex-wrap:wrap;font-size:12px}
+@media(max-width:810px){header{margin-bottom:8px}header small,nav span{display:none}main{margin:8px auto}#screen{max-height:48vh}.row{padding:7px 10px}#note{font-size:15px}.row button,nav button{font-size:13px;padding:6px 9px}nav{margin:7px 0;gap:5px}.cell{padding:0 8px}.grid{padding:7px 0}.cell small,.label{font-size:11px}.flow{margin-bottom:7px}.flow span{padding:6px 2px;font-size:12px}.cues{padding:7px 2px}footer{font-size:11px;margin:0;padding:6px 0}.time{font-size:12px}}
+@media(max-width:560px){#conn{font-size:11px;margin-right:0}h1{font-size:16px}a{font-size:12px}.controls{margin:0;width:100%}.controls button{flex:1}.flow span{font-size:11px}nav button{font-size:11px;padding:6px 3px}.grid{grid-template-columns:repeat(3,1fr);row-gap:9px}.cell:nth-child(3){border:none}.cell:nth-child(5){grid-column:span 2}.label{font-size:12px}#screen{max-height:42vh}.time{margin-left:auto}}
+
+.sense{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 14px;background:#10292c;border-top:1px solid #28474a;font-size:13px}
+.sense b{font-weight:600;color:#80ebd0}.sense output{font-variant-numeric:tabular-nums;letter-spacing:.2px}.sense small{margin-left:auto;font-size:12px}
+select{font:inherit;color:#ccdae7;background:#192431;border:1px solid #3b4c5a;border-radius:7px;padding:6px 3px;max-width:135px}
+@media(max-width:810px){.sense{font-size:12px;padding:6px 9px;gap:5px 9px}.sense small{font-size:11px}select{font-size:12px}nav button{padding:6px}#screen{max-height:46vh}.row{gap:5px}.controls{gap:4px}.row button{padding:6px 8px}}
+@media(max-width:590px){.controls{width:100%}.controls button{flex:auto}.sense small{margin:0}.sense{justify-content:space-between}nav button{padding:5px 4px}.row button,select{font-size:12px;padding:6px 4px}}
+</style></head>
+<body><main><header><div><small>IADC　/　MUJOCO　 3.2 – 3.4</small><h1>视觉识别与自主开门</h1></div><span id="conn">正在连接 Spark</span><a href="/">手动操控台 ↗</a></header>
+<section><div id="screen"><video muted autoplay playsinline disablepictureinpicture></video><img hidden alt="推门通行仿真"><div id="wait">正在加载门洞场景…</div><span id="angle">入口全景</span><button id="full">全屏</button></div>
+<div id="track"><div id="bar"></div></div><div class="sense"><b id="result">腕部 RGB</b><output id="xyz">正在采集多视角图像</output><small id="quality"></small></div><div class="row"><span id="note">等待仿真</span><span id="time" class="time">0.00 / 28 s</span><div class="controls"><select id="shape" aria-label="场景"><option value="lever">下压式</option><option value="knob">球形 · 仅识别</option><option value="bar">推杆 · 仅识别</option><option value="none">无把手</option></select><button id="vary" disabled>换位置</button><button id="pause" disabled>暂停</button><button id="speed">0.5× 慢放</button><button id="again" class="primary">重新通行</button></div></div></section>
+<nav><span>相机</span><button data-view="auto" class="active">自动跟随</button><button data-view="5">识别特写</button><button data-view="0">入口全景</button><button data-view="2">把手近景</button><button data-view="3">腕部相机</button><button data-view="4">俯视</button><button data-view="1">门后</button></nav>
+<div class="flow"><span>视觉定位</span><span>夹持</span><span>下压解锁</span><span>协同推门</span><span>撑门通过</span><span>收臂回锁</span></div>
+<div class="grid"><div class="cell"><span class="label">把手下压</span><b id="lever">—</b><small id="leverMax">解锁阈值 25°</small></div><div class="cell"><span class="label">门扇开度</span><b id="leaf">—</b><small id="leafMax">峰值 —</small></div><div class="cell"><span class="label">双指接触力</span><b id="grip">—</b><small id="gripMax">峰值 —</small></div><div class="cell"><span class="label">推门接触力</span><b id="push">—</b><small id="pushMax">峰值 —</small></div><div class="cell"><span class="label">车尾相对门框</span><b id="rear">—</b><small id="support">轮地支撑 —</small></div></div>
+<div class="cues"><span id="hint">机械臂与轮腿底盘协同 · 单扇平开门</span><b id="lock">门锁闭合</b></div>
+<footer><span>DGX Spark · B2-W + PiPER-L · 仿真腕部 RGB · 初始握点为世界坐标</span><span>仿真法向力合计 · 实时值滤波，峰值取原始采样</span></footer></main>
+<script>
+const $=q=>document.querySelector(q),vid=$('video'),img=$('img'),wait=$('#wait'),conn=$('#conn'),pause=$('#pause');
+const names=['入口全景','门后','把手近景','腕部相机','俯视','腕部 RGB · 识别特写'],codec='video/mp4; codecs="avc1.42C01F"';
+let sock,view='auto',paused=false,meta=[],live=false,gen=0,url,still=false,last=null;
+function status(s,ok=false){conn.textContent=s;conn.className=ok?'live':''}
+function send(s){if(sock?.readyState===1)sock.send(s)}
+function show(m){
+ if(!m)return;last=m;wait.hidden=true;paused=m.pause;
+ const success=m.mode==='success',fault=m.mode==='stop';
+ const type=({lever:'下压式',knob:'球形',bar:'推杆式'})[m.kind]|| (fault?'未检出':'搜索中');
+ const state=({closed:'初始闭合',open:'初始开启'})[m.doorState]||'门状态待定';
+ $('#result').textContent=type+' · '+state;
+ const label=m.lockedTarget?'握点':m.kind==='lever'?'估计':'中心估计';
+ $('#xyz').textContent=m.xyz?label+' XYZ  '+m.xyz.map(n=>Math.round(n)).join(' / ')+' mm':fault?'未锁定握点':'采集多视角图像…';
+ $('#quality').textContent=m.frames+' 帧'+(m.rms==null?'':' · '+m.rms.toFixed(2)+' px')+(m.lockedTarget?' · 倾角 '+m.pitch.toFixed(2)+'°':'');
+ $('#quality').title='有效观测帧数、重投影均方根误差和把手轴线相对水平的倾角';
+ $('#vary').disabled=!live||$('#shape').value!=='lever';
+ $('#angle').classList.toggle('low',m.cam===5);$('#angle').textContent=names[m.cam]+(m.cam===5&&m.t>=3.5?' · 保留帧':'')+($('#shape').value==='lever'?' · 场景 '+(m.fixture+1):'');$('#note').textContent=m.note;
+ $('#time').textContent=m.t.toFixed(2)+' / 28 s';$('#bar').style.width=m.t/28*100+'%';
+ if(live)status(fault?'仿真停止':success?'通行完成':paused?'已暂停':'Spark 实时仿真',!fault);
+ pause.disabled=!live||success||fault;pause.textContent=paused?'继续':'暂停';
+ $('#speed').textContent=m.rate===1?'0.5× 慢放':'1× 正常';$('#speed').disabled=success||fault;
+ $('#lever').textContent=Math.max(m.handle,0).toFixed(1)+'°';
+ $('#leaf').textContent=Math.max(m.angle,0).toFixed(1)+'°';
+ $('#push').textContent=m.push.toFixed(1)+' N';$('#grip').textContent=m.grip.toFixed(1)+' N';
+ $('#leverMax').textContent='峰值 '+m.down.toFixed(1)+'°';$('#leafMax').textContent='峰值 '+m.peak.toFixed(1)+'°';
+ $('#pushMax').textContent='峰值 '+m.peakPush.toFixed(1)+' N';$('#gripMax').textContent='峰值 '+m.peakGrip.toFixed(1)+' N';
+ $('#rear').textContent=(m.rear>0?'+':'')+m.rear.toFixed(2)+' m';
+ $('#support').textContent='轮地支撑 '+m.support+' / 4';
+ $('#lock').textContent=m.locked?(m.unlocked?'已回锁':'门锁闭合'):'已解锁';
+ $('#lock').style.color=m.locked&&!success?'#ffc178':'#7beacf';
+ let step=success?6:m.t>=22.08?5:m.t>=19.5?4:m.t>=8.2?3:m.t>=7?2:m.t>=3.8?1:0;
+ document.querySelectorAll('.flow span').forEach((e,i)=>e.className=i===step?'now':i<step?'done':'');
+ $('#hint').textContent=fault?(m.lockedTarget?'仿真保护已触发，可重新通行。':'未执行下压。请选择下压式把手进行开门测试。'):success?'整机已越过门扇回扫区，机械臂收回，门已自动闭合。':m.clear?'已离开门扇回扫区，等待门扇回闭。':m.through?'车尾已越过门框，正在离开门扇回扫区。':m.touching?'夹爪抵住门板，底盘配合机械臂向前移动。':m.grasp?(m.unlocked?'双指夹持已解锁的把手，推开门缝。':'已夹持把手，下压至 25° 触发解锁。'):m.unlocked?'松爪后从把手换到门板上方。':(m.lockedTarget?'已锁定视觉握点，机械臂正在对准。':'绿框标注把手，白色十字标出估计握点。')
+}
+function connect(fallback=false){
+ const g=++gen;
+ if(sock)sock.close();
+ if(url)URL.revokeObjectURL(url);
+ paused=false;meta=[];last=null;live=false;still=fallback||!window.MediaSource||!MediaSource.isTypeSupported(codec);
+ pause.disabled=true;pause.textContent='暂停';wait.hidden=false;wait.textContent='正在载入 Spark 仿真画面…';status('正在连接 Spark');
+ vid.hidden=still;img.hidden=!still;
+ let source,buf,pieces=[],pending=null;
+ const recover=()=>{if(g===gen&&!still)connect(true)};
+ const drain=()=>{if(g!==gen||!buf||buf.updating||!pieces.length)return;try{buf.appendBuffer(pieces.shift())}catch(e){recover()}};
+ if(!still){
+  source=new MediaSource();url=URL.createObjectURL(source);
+  source.onsourceopen=()=>{if(g!==gen)return;try{buf=source.addSourceBuffer(codec);buf.onupdateend=drain;buf.onerror=recover;drain()}catch(e){recover()}};
+  vid.onerror=recover;vid.src=url;vid.muted=true;vid.play().catch(()=>{});
+ }
+ const ws=sock=new WebSocket('ws://'+location.host+'/door'+(still?'/images':'/live')+'?kind='+$('#shape').value);ws.binaryType='arraybuffer';
+ ws.onopen=()=>{if(g!==gen)return;live=true;status('Spark 已连接',true);send(view);wait.textContent='正在启动推门仿真…'};
+ ws.onmessage=e=>{
+  if(g!==gen)return;
+  if(typeof e.data==='string'){
+   if(e.data==='idle'){live=false;status('已休眠 · 点重新通行');return}
+   pending=JSON.parse(e.data);if(!still)meta.push(pending);return;
+  }
+  if(still){if(url)URL.revokeObjectURL(url);img.src=url=URL.createObjectURL(new Blob([e.data],{type:'image/webp'}));show(pending)}
+  else {pieces.push(e.data);drain()}
+ };
+ ws.onclose=()=>{if(g!==gen)return;live=false;pause.disabled=true;status('连接已结束 · 点重新通行');if(!last){wait.hidden=false;wait.textContent='未收到画面，请检查 Tailscale 后点击重新通行。'}};
+}
+setInterval(()=>{if(still||!live)return;
+ if(vid.readyState>=2){
+ let m;while(meta.length&&meta[0].at<=vid.currentTime+.025)m=meta.shift();if(m)show(m);
+ if(vid.paused)vid.play().catch(()=>{});
+ if(vid.buffered.length){let end=vid.buffered.end(vid.buffered.length-1);if(end-vid.currentTime>2.1)vid.currentTime=end-1.2}
+ }},90);
+
+pause.onclick=()=>{send(paused?'play':'pause');pause.disabled=true};
+$('#speed').onclick=()=>send(last?.rate===.5?'normal':'slow');
+function follow(){document.querySelector('[data-view="auto"]').click()}
+$('#shape').onchange=()=>{follow();$('#vary').disabled=true;connect(still)};
+$('#vary').onclick=()=>{follow();send('vary');status('正在更换把手位置',true)};
+$('#again').onclick=()=>{follow();if(!live||!last){connect(still);return}send('restart');status('正在复位',true)};
+window.addEventListener('pageshow',e=>{if(e.persisted)connect()});
+$('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('#screen').requestFullscreen();
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x===b));send(view)});
+window.addEventListener('pagehide',()=>sock?.close());connect();
+</script></body></html>

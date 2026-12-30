@@ -1,0 +1,38 @@
+{
+  "n": 30,
+  "passed": 28,
+  "selected_ok": 30,
+  "locked": 30,
+  "unlocked": 30,
+  "cleared_tail": 28,
+  "collisions": 2,
+  "psi_err_deg": [
+    1.18,
+    0.85,
+    4.88
+  ],
+  "initial_mm": [
+    4.83,
+    4.27,
+    11.35
+  ],
+  "after_mm": [
+    6.25,
+    6.11,
+    13.33
+  ],
+  "max_force_N": [
+    43.47,
+    44.55,
+    62.0
+  ],
+  "odom_arrive_cm": [
+    11.34,
+    11.63,
+    20.13
+  ],
+  "reasons": {
+    "碰撞:body_hit:FL_tyre-panel": 2
+  },
+  "elapsed_s": 38.9
+}

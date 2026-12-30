@@ -1,0 +1,72 @@
+    def measure(self,raw,O,T,hit):
+        prob,pt,(x,y,w,h),D=hit
+        _,door=masks(upright(raw))
+        # Find both panel edges above and below the YOLO box. The upright panel
+        # is 0.90 m across. Solve the two edge rays for its location.
+        candidates=[]
+        for rise in [.21,.33,-.18,-.32,.43]:
+            j=int(y+.5*h-rise*F/D)
+            a=int(x+w*.5)
+            if not 5<j<954:continue
+            row=door[j]>0
+            if not row[a]:continue
+            L=np.where(~row[:a])[0]
+            R=np.where(~row[a:])[0]
+            if not L.size or not R.size:continue
+            l=L[-1]+1
+            u=R[0]+a
+            if l<2 or u>718 or u-l<40:continue
+            rays=T.T@np.array([[(l-360)/F,(u-360)/F],[(j+.5-480)/F]*2,[1.,1.]])
+            if min(rays[0])<.25:continue
+            q=rays[1]/rays[0]
+            if q[0]-q[1]<.08:continue
+            X=.90/(q[0]-q[1])
+            est=np.array([O[0]+X+.020,O[1]+X*q[0]])
+            if np.linalg.norm(est-(pt[:2]+[.06,.726]))<.28:
+                candidates.append(est)
+        return np.median(candidates,axis=0) if len(candidates)>1 else None
+
+    def update(self,hinge):
+        # Convert the existing door-relative reference to the measured frame.
+        self.frame0.dx,self.frame0.dy=hinge
+        self.frame0.offset[:2]=hinge-[HX,HY]
+
+    def scan(self):
+        r=self.r
+        a=0
+        points=[]
+        self.hinges=[]
+        for angle in [.58,-.58,.20,-.20,0.]:
+            for i in range(1330):
+                r.d.ctrl[r.p.arm[0]]=a+(angle-a)*smooth(i/1140)
+                drive(r,0.,0.)
+            a=angle
+            raw,O,T,R,hits=self.read('blind')
+            if hits:
+                points.append(hits[0][1])
+                hinge=self.measure(raw,O,T,hits[0])
+                if hinge is not None:self.hinges.append(hinge)
+        self.log['scan']=[p.round(4).tolist() for p in points]
+        if len(points)<2:raise ValueError('no reliable YOLO lever')
+        xyz=np.median(points,axis=0)
+        if sum(np.linalg.norm(q-xyz)<.32 for q in points)<2:raise ValueError('depth disagreement')
+        self.frame0=Frame(0)
+        self.update(np.median(self.hinges,axis=0) if self.hinges else xyz[:2]+[.06,.726])
+        self.log['first']=self.frame0.offset.tolist()
+        self.start=self.frame0.offset.copy()
+        self.frozen=False
+    def steer(self,ms):
+        raw,O,T,R,hits=self.read('lost_enroute')
+        delta=self.frame0.offset
+        ok=[q for q in hits if abs(q[1][1]-delta[1])<.4]
+        self.history.append(bool(ok))
+        if len(self.history)>=4 and not any(self.history[-4:]):raise ValueError('visual target lost')
+        if ok:
+            hinge=self.measure(raw,O,T,ok[0])
+            if hinge is not None:
+                self.hinges.append(hinge)
+                if not self.frozen:
+                    self.update(np.median(self.hinges[-3:],axis=0))
+                    if START+delta[0]-self.r.d.qpos[0]<.38:self.frozen=True
+        self.cmd.append((1000*(delta[:2]-self.start[:2])).round(1).tolist())
+        return delta[:2]

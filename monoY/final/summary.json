@@ -1,0 +1,88 @@
+{
+  "total": 100,
+  "passed": 99,
+  "far": 50,
+  "selected": 100,
+  "locked": 99,
+  "faults": [
+    [
+      "normal_12046",
+      "门未确认闭合，已停止"
+    ]
+  ],
+  "frame_mm": [
+    3.1451,
+    3.201,
+    5.0165,
+    7.471
+  ],
+  "metrics": {
+    "initial_mm": [
+      1.1189,
+      1.1474,
+      1.4471,
+      1.6131
+    ],
+    "after_mm": [
+      1.1279,
+      1.1243,
+      1.4897,
+      1.6088
+    ],
+    "peak_deg": [
+      92.8197,
+      92.822,
+      92.8621,
+      92.869
+    ],
+    "down_deg": [
+      29.025,
+      29.011,
+      29.3423,
+      29.387
+    ],
+    "time": [
+      51.9782,
+      49.21,
+      63.811,
+      64.38
+    ],
+    "push_N": [
+      39.0416,
+      38.475,
+      42.16,
+      44.094
+    ]
+  },
+  "servo_updates": [
+    9.4242,
+    9.0,
+    10.0,
+    10.0
+  ],
+  "servo_nonzero": 99,
+  "bias_pairs": 10,
+  "biased_on_mm": [
+    1.1772,
+    1.1871,
+    1.4242,
+    1.436
+  ],
+  "biased_off_mm": [
+    7.5662,
+    7.542,
+    7.6904,
+    7.7163
+  ],
+  "paired_on_pass": 10,
+  "paired_off_pass": 10,
+  "negatives": {
+    "blind": "no reliable YOLO lever",
+    "absent": "no reliable YOLO lever",
+    "lost_enroute": "visual target lost",
+    "loss": "门未确认闭合，已停止",
+    "servo_loss": "servo image missing",
+    "before_grasp": "image dropout at 6300",
+    "during_push": "image dropout at 14500"
+  }
+}

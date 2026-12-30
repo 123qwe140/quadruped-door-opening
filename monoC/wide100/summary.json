@@ -1,0 +1,54 @@
+{
+  "total": 100,
+  "ok": 100,
+  "selected": 100,
+  "seen_all": 98,
+  "locked": 100,
+  "slots": {
+    "1": 32,
+    "0": 37,
+    "-1": 31
+  },
+  "far_ok": 50,
+  "stats_min_mean_p95_max": {
+    "err_mm": [
+      0.437,
+      1.09,
+      1.353,
+      1.563
+    ],
+    "peak_deg": [
+      93.112,
+      93.119,
+      93.126,
+      93.127
+    ],
+    "down_deg": [
+      28.649,
+      28.848,
+      29.001,
+      29.055
+    ],
+    "time": [
+      40.4,
+      52.321,
+      63.76,
+      64.53
+    ],
+    "push_N": [
+      41.296,
+      43.074,
+      44.474,
+      45.148
+    ]
+  },
+  "faults": [],
+  "negatives": {
+    "absent_000": "no unique visual target",
+    "before_grasp_000": "image dropout at 6300",
+    "blind_000": "no unique visual target",
+    "during_push_000": "image dropout at 14500",
+    "loss_000": "门未确认闭合，已停止",
+    "lost_enroute_000": "lost selected lever"
+  }
+}

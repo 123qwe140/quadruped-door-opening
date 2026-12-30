@@ -1,0 +1,85 @@
+{
+  "T3b_relaxed_gate": {
+    "n": 30,
+    "passed": 20,
+    "selected_ok": 30,
+    "locked": 27,
+    "unlocked": 21,
+    "cleared_tail": 20,
+    "collisions": 0,
+    "initial_mm": [
+      17.72,
+      14.08,
+      34.74
+    ],
+    "after_mm": [
+      17.37,
+      13.83,
+      34.37
+    ],
+    "odom_arrive_cm": [
+      8.05,
+      7.62,
+      20.59
+    ],
+    "odom_arrive_deg": [
+      0.55,
+      0.56,
+      1.37
+    ],
+    "odom_end_cm": [
+      11.29,
+      10.08,
+      25.35
+    ],
+    "reasons": {
+      "过载接触力(>120N)": 6,
+      "门未确认闭合，已停止": 3,
+      "姿态失稳": 1
+    },
+    "elapsed_s": 35.4
+  },
+  "T3_full_relaxed": {
+    "n": 30,
+    "passed": 12,
+    "selected_ok": 30,
+    "locked": 24,
+    "unlocked": 19,
+    "cleared_tail": 12,
+    "collisions": 0,
+    "initial_mm": [
+      16.1,
+      15.85,
+      33.63
+    ],
+    "after_mm": [
+      16.24,
+      14.88,
+      34.17
+    ],
+    "odom_arrive_cm": [
+      9.02,
+      8.88,
+      17.79
+    ],
+    "odom_arrive_deg": [
+      0.6,
+      0.6,
+      1.08
+    ],
+    "odom_end_cm": [
+      12.18,
+      12.51,
+      21.63
+    ],
+    "reasons": {
+      "姿态失稳": 8,
+      "alignment": 4,
+      "lost tip during reach": 3,
+      "碰撞:body_hit:FR_tyre-panel": 1,
+      "过载接触力(>120N)": 1,
+      "门未确认闭合，已停止": 1
+    },
+    "elapsed_s": 32.7
+  }
+}

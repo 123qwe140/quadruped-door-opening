@@ -1,0 +1,180 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IADC · 机器狗操控台</title><link rel="icon" href="data:,"><style>
+*{box-sizing:border-box}body{margin:0;background:#0c1117;color:#eaf0f5;font:14px system-ui,"Microsoft YaHei",sans-serif}main{width:min(1400px,96%);margin:18px auto}header,.line,.metrics,.tabs,nav,.joints,.row,.pair,.grp{display:flex;align-items:center;gap:7px}header,.line,.metrics{justify-content:space-between}header{margin-bottom:14px}.brand{color:#72dfc8;font-weight:750;font-size:12px;letter-spacing:2px}h1{font-size:23px;letter-spacing:1px;margin:2px 0}small,.metrics,#conn,#help,footer{font-size:13px;color:#adbdcb}#conn:before{content:"";width:8px;height:8px;background:#ebad56;display:inline-block;border-radius:100%;margin-right:6px}#conn.live:before{background:#6edfc5}#layout{display:grid;grid-template-columns:minmax(0,1fr) 376px;gap:14px;align-items:start}section,aside{border-radius:15px;background:#161e28;border:1px solid #2b3643;overflow:hidden}.screen{position:relative;aspect-ratio:16/9;display:grid;place-items:center;background:#060a0d}video,img{width:100%;height:100%;position:absolute;inset:0;object-fit:contain}#wait{z-index:2;background:#111922df;border-radius:8px;padding:12px;text-align:center;position:absolute}#angle,#full{position:absolute;top:10px;left:10px;padding:6px 10px;font-size:12px;background:#101822d9;border-radius:6px}#full{left:auto;right:10px}.metrics{padding:11px 14px;flex-wrap:wrap;font-variant-numeric:tabular-nums}.metrics b{color:#7de5cc;font-size:15px}button,input,select{font:inherit;color:inherit;min-width:0}button,select{border:1px solid transparent;background:#283644;padding:9px 10px;border-radius:8px;cursor:pointer;white-space:nowrap;touch-action:manipulation;user-select:none}button:hover:not(:disabled){background:#384e62}button:active:not(:disabled),button.active,.pressed{background:#15413e!important;color:#8bf3db;border-color:#397b72}.primary{color:#0d2c25;background:#76e2c7;font-weight:650}.primary:hover:not(:disabled){background:#99efd9}button:disabled,input:disabled{opacity:.4;cursor:default}button.stop{color:#ffb4a3;background:#432d30}nav{flex-wrap:wrap;padding:10px 0}nav button{background:#1b2531;font-size:13px;flex:auto;padding:7px}.row button,.tabs button,.pair button,.grp button{flex:1}.row{flex-wrap:wrap}.row button{padding:10px 7px}#help{border-left:3px solid #60cdbc;background:#15222b;padding:11px 14px;margin:11px 0 0;border-radius:0 8px 8px 0;color:#ccdee8;line-height:1.65}aside{padding:14px}.pane{margin:12px 0}.tabs{background:#0d141b;border-radius:10px;padding:4px}.tabs button{background:transparent;padding:8px;font-weight:600}.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:315px;margin:14px auto}.pad button{font-size:15px;font-weight:600;touch-action:none;min-height:42px}.pad button:first-child{grid-column:2}.pad button:nth-child(2){grid-column:1}.pad button:last-child{grid-column:2}.pair{margin:8px 0}.joints{margin:8px 0;gap:6px}.joints b{width:21px;color:#b6c5d3}.joints button{padding:3px 8px;font-size:17px}.joints input[type=number]{width:62px;text-align:center;background:#0f1720;border:1px solid #394652;border-radius:5px;padding:5px 1px;appearance:textfield;color:#89e3d5}input::-webkit-inner-spin-button{appearance:none}input[type=range]{accent-color:#68d6bf;flex:1;cursor:pointer;width:60px}.joints output{min-width:48px;text-align:right;color:#f4bf83;font-size:13px}.grip{border-top:1px solid #31404e;padding-top:12px}.grip .joints b{display:none}.grp button{font-size:13px;padding:8px 4px}#tip{color:#ffca8d;font-size:13px;margin-top:7px}#tip:empty{display:none}footer{margin:14px 0 0}.pane small{line-height:1.6}#tcp .pair span{min-width:70px;text-align:center}#tcp .pair button{font-size:15px}#tcp .pair{margin:7px 0}#gripRead{color:#f4bf83}
+@media(max-width:980px){#layout{grid-template-columns:minmax(0,1fr);gap:10px}main{max-width:800px;margin:10px auto}.screen{max-height:42vh;width:100%;aspect-ratio:16/9}header{margin-bottom:8px}h1{font-size:19px}.brand{font-size:10px}aside{padding:10px}nav{padding:7px 0;gap:4px}.row button,nav button{padding:7px 5px;font-size:13px}.metrics{padding:8px 10px}#help{margin-top:7px;padding:6px 9px}.pad{margin:8px auto;gap:4px}.pad button{min-height:34px;padding:5px}.pane{margin:8px 0}.grip{padding-top:8px}.joints{margin:5px 0}}
+@media(min-width:560px) and (max-width:980px){aside{display:grid;grid-template-columns:1.1fr 1fr;column-gap:16px;align-items:start}.tabs{grid-column:1;grid-row:1}.pane{grid-column:1;grid-row:2}.grip{grid-column:2;grid-row:1/3;border:0;padding-top:4px}#tip{grid-column:1/-1}.grip .pair{margin-top:16px}.grp{flex-wrap:wrap}}
+@media(max-width:560px){.metrics{font-size:11px;gap:4px}.metrics b{font-size:13px}nav button{font-size:12px;padding:6px 3px}#conn{font-size:11px}.row{gap:4px}.row button{font-size:12px;padding:7px 3px}#help{font-size:12px}footer{font-size:11px}}
+@media(min-width:560px) and (max-width:980px) and (max-height:850px){
+main{margin:5px auto}header{margin-bottom:5px}header>div:first-child{display:flex;align-items:center;gap:12px}h1{margin:0;font-size:17px}.screen{max-height:clamp(190px,calc(100vh - 395px),40vh)}.metrics{padding:5px 10px}nav{padding:5px 0}nav button,.row button{padding:6px 4px}#help{margin-top:5px;padding:5px 8px;font-size:12px;line-height:1.4}#layout{gap:6px}
+aside{padding:8px 10px;align-items:start}.tabs{padding:2px}.tabs button{padding:5px}.pane{margin:5px 0 0}.pane small{font-size:12px;line-height:1.3}.grip .pair{margin:10px 0}.grip small{font-size:12px}.grip .joints{margin:8px 0}.pair button,#tcp .pair button,select{padding:5px;font-size:14px}#tcp .pair{margin:5px 0}footer{display:none}
+main:has(#arm:not([hidden])) .screen{max-height:clamp(185px,calc(100vh - 450px),38vh)}#arm .joints{margin:3px 0;gap:4px}#arm .joints button,#arm .joints input[type=number]{padding:2px 5px}#ready{padding:4px 10px;font-size:12px}#arm select{padding:2px 4px}
+}
+@media(max-width:559px){.screen{max-height:32vh}header>div:first-child{display:flex;gap:7px;align-items:center}.brand{display:none}.pane{margin-top:5px}.pad{margin:6px auto}.pair button,#tcp .pair button{padding:6px}.grip small{font-size:12px}}
+</style></head>
+<body><main><header><div><div class="brand">IADC　/　MUJOCO</div><h1>机器狗 · 抓取操控台</h1></div><div id="conn">正在连接 Spark</div></header><div id="layout"><div>
+<section><div class="screen" id="screen"><video muted autoplay playsinline disablepictureinpicture></video><img alt="仿真实时画面" hidden><div id="wait">正在加载 Spark 仿真…</div><span id="angle">全景</span><button id="full">全屏</button></div>
+<div class="metrics"><b id="note">等待连接</b><span id="time">0.00 s</span><span id="pose">距门 —</span><span id="contact">接触 0 / 2</span></div></section>
+<nav><button data-view="auto" class="active">自动跟随</button><button data-view="0">全景</button><button data-view="4">俯视</button><button data-view="2">把手近景</button><button data-view="3">腕部相机</button><button data-view="1">门后</button></nav>
+<div class="row"><button data-cmd="dock" id="dock" class="primary">自动停靠</button><button data-cmd="restore" id="restore">恢复驻车</button><button data-cmd="home" id="home">回起点</button><button id="pause">暂停</button><button data-cmd="halt" class="stop">停止</button><button data-cmd="restart">自动演示</button></div>
+<div id="help">手动驾驶，或点「自动停靠」到门前练习抓取。停稳后由你控制机械臂和夹爪。</div></div>
+<aside><div class="tabs"><button class="active" data-tab="drive">底盘</button><button data-tab="tcp">末端</button><button data-tab="arm">六轴</button></div>
+<div id="drive" class="pane"><div class="pad"><button data-key="w">W 前进</button><button data-key="a">A 左转</button><button data-cmd="brake">停车</button><button data-key="d">D 右转</button><button data-key="s">S 后退</button></div><small id="driveTip">按住按钮或 WASD 驾驶，松开减速停车。</small></div>
+<div id="tcp" class="pane" hidden><div class="line"><b>末端微调</b><select id="step" aria-label="移动步长"><option value="1">1 mm</option><option value="5">5 mm</option><option value="10" selected>10 mm</option></select></div>
+<div id="directions"></div><small id="travel">世界坐标 · X 正向朝门</small></div>
+<div id="arm" class="pane" hidden><div class="line"><small>目标角度 °　/　反馈 °</small><select id="inc" aria-label="关节步长"><option>0.1</option><option selected>1</option><option>5</option></select></div><div id="axes"></div><button id="ready" data-cmd="ready">收回机械臂</button></div>
+<div class="grip"><div class="line"><b>夹爪开度</b><span id="gripRead">— mm</span></div><div id="jaw"></div>
+<div class="grp"><button data-cmd="set:6:58">张开 58 mm</button><button data-cmd="set:6:8" class="primary">合爪 8 mm</button></div>
+<div class="pair"><button id="pre" data-cmd="pre">预抓姿态</button><button id="insert" data-cmd="insert">靠近 120 mm</button></div>
+<small>青色为目标，橙色为实际反馈。抓偏后可恢复驻车重试。</small></div><div id="tip" role="status"></div></aside></div>
+<footer>DGX Spark　·　B2-W　/　PiPER-L　/　AGX　·　仅仿真</footer></main><script>
+const $=q=>document.querySelector(q),vid=$('video'),img=$('img'),wait=$('#wait'),conn=$('#conn'),pause=$('#pause');
+const names=['全景','门后','把手近景','腕部相机','俯视'],codec='video/mp4; codecs="avc1.42C01F"';
+let sock,view='auto',paused=false,meta=[],live=false,gen=0,url,still=false,last=null;
+function status(s,ok=false){conn.textContent=s;conn.className=ok?'live':''}
+function send(s){if(sock?.readyState===1)sock.send(s)}
+const all=s=>Array.from(document.querySelectorAll(s)),limits=[[-150,150],[0,180],[-170,0],[-127,127],[-89.5,89.5],[-170,170],[0,100]];
+let driven='',ticker,started=0,releaseTimer,tab='drive',previous='',manual=false,dragging=-1;
+function chooseTab(t){
+ tab=t;
+ all('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));
+ all('.pane').forEach(p=>p.hidden=p.id!==t)
+}
+all('[data-tab]').forEach(b=>b.onclick=()=>chooseTab(b.dataset.tab));
+function release(force=true){
+ clearTimeout(releaseTimer);clearInterval(ticker);
+ if(!driven)return;
+ const end=()=>{send('brake');driven='';all('[data-key]').forEach(b=>b.classList.remove('pressed'))};
+ const d=160-(performance.now()-started);
+ if(!force&&d>0)releaseTimer=setTimeout(end,d);else end()
+}
+function drive(key){
+ if(!live||!manual||last.mode!=='free'||key===driven)return;
+ release();driven=key;started=performance.now();
+ $('[data-key="'+key+'"]').classList.add('pressed');send(key);
+ ticker=setInterval(()=>{if(driven&&manual)send(driven);else release()},110)
+}
+all('[data-key]').forEach(b=>{
+ b.onpointerdown=e=>{if(e.button!==0)return;e.preventDefault();b.setPointerCapture(e.pointerId);drive(b.dataset.key)};
+ b.onpointerup=()=>release(false);b.onpointercancel=()=>release();
+ b.oncontextmenu=e=>e.preventDefault();
+ b.onclick=e=>{if(!e.detail&&!driven){drive(b.dataset.key);release(false)}}
+});
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||/INPUT|SELECT/.test(e.target.tagName))return;
+ let k=e.key.toLowerCase();
+ if(['w','a','s','d'].includes(k)){e.preventDefault();if(!e.repeat)drive(k)}
+ if(k==='escape'){release();send('halt')}
+});
+document.addEventListener('keyup',e=>{if(e.key.toLowerCase()===driven)release(false)});
+window.addEventListener('blur',()=>release());document.addEventListener('visibilitychange',()=>{if(document.hidden)release()});
+all('[data-cmd]').forEach(b=>b.onclick=()=>{
+ const c=b.dataset.cmd;release();
+ if(c==='home'&&!live){connect(still);return}
+ if(['dock','home','restart','restore'].includes(c))$('[data-view=auto]').click();
+ if(c==='home')chooseTab('drive');if(c==='restore')chooseTab('tcp');
+ send(c);
+});
+const knobs=limits.map(([lo,hi],i)=>{
+ let root=document.createElement('div');root.className='joints';
+ let label=i===6?'夹爪':'J'+(i+1);
+ root.innerHTML='<b>'+label+'</b><button aria-label="'+label+' 减小">−</button><input type="range" aria-label="'+label+' 滑条"><button aria-label="'+label+' 增大">+</button><input type="number" aria-label="'+label+' 目标"><output></output>';
+ $(i===6?'#jaw':'#axes').append(root);
+ let [r,n]=root.querySelectorAll('input'),out=root.querySelector('output'),until=0;
+ for(let el of [r,n]){el.min=lo;el.max=hi;el.step=0.1}
+ function commit(x){
+   if(!manual||!Number.isFinite(x))return;
+   let s=Math.max(lo,Math.min(hi,x)).toFixed(1);
+   r.value=n.value=s;until=Date.now()+1200;send('set:'+i+':'+s)
+ }
+ r.oninput=()=>{n.value=r.value;dragging=i};
+ r.onchange=()=>{dragging=-1;commit(+r.value)};
+ r.onpointercancel=r.onblur=()=>{dragging=-1};
+ n.onchange=()=>commit(n.valueAsNumber);
+ n.onkeydown=e=>{if(e.key==='Enter')n.blur();if(e.key==='Escape'){n.value=last.goal[i].toFixed(1);n.blur()}};
+ root.querySelectorAll('button').forEach((b,k)=>b.onclick=()=>{until=0;send('add:'+i+':'+((k?1:-1)*(i===6?1:+$('#inc').value)))});
+ return m=>{
+   if(dragging!==i&&document.activeElement!==n&&Date.now()>until){n.value=m.goal[i].toFixed(1);r.value=n.value}
+   out.textContent=m.actual[i].toFixed(1)+(i===6?'':'°')
+ }
+});
+['X','Y','Z'].forEach((axis,i)=>{
+ let div=document.createElement('div');div.className='pair';
+ const sides=[['后退','朝门'],['向右','向左'],['下降','抬升']][i];
+ div.innerHTML='<button>'+sides[0]+' −</button><span>'+axis+' 轴</span><button>'+sides[1]+' ＋</button>';
+ div.querySelectorAll('button').forEach((b,k)=>b.onclick=()=>send('jog:'+i+':'+((k?1:-1)*$('#step').value)));
+ $('#directions').append(div)
+});
+function show(m){
+ if(!m)return;
+ last=m;wait.hidden=true;paused=m.pause;
+ const parked=m.mode==='parked',free=m.mode==='free',fault=m.mode==='stop',demo=m.mode==='hold',available=live&&!paused;
+ manual=available&&(free||parked)&&!m.pending;
+ if(!manual&&driven)release();
+ if(previous!=='parked'&&parked)chooseTab('tcp');
+ previous=m.mode;
+ $('#angle').textContent=names[m.cam];$('#note').textContent=demo?'自动抓取完成':m.note;
+ $('#time').textContent=m.t.toFixed(2)+' s';$('#contact').textContent=m.both?'双指 '+m.both+' ms':'接触 '+m.touch+' / 2';
+ $('#pose').textContent='距门 '+m.dist.toFixed(2)+' m　偏航 '+m.yaw.toFixed(1)+'°';
+ $('#gripRead').textContent='实测 '+m.actual[6].toFixed(2)+' mm';
+ $('#tip').textContent=m.tip;
+ $('#travel').textContent=m.pre?'沿 X 已前进 '+m.travel+' / 120 mm':'世界坐标 · X 正向朝门';
+ $('#driveTip').textContent=parked?'驻车时底盘已锁定。点「回起点」恢复驾驶。':'按住按钮或 WASD 驾驶，松开减速停车。';
+ if(live)status(paused?'已暂停':m.held?'抓取成功':fault?'仿真停止':'Spark 实时仿真',true);
+ pause.disabled=!live||fault||demo;pause.textContent=paused?'继续':'暂停';
+ all('.joints input,.joints button,.grp button,#directions button').forEach(b=>b.disabled=!manual);
+ all('.pad button').forEach(b=>b.disabled=!manual||!free);
+ $('#dock').disabled=!manual||!free;$('#restore').disabled=!m.checkpoint;
+ $('#pre').disabled=!(manual&&parked&&m.ready);
+ $('#insert').disabled=!(manual&&parked&&m.pre&&m.settled&&m.travel===0&&m.actual[6]>=40);
+ $('#ready').disabled=!manual||!free;
+ knobs.forEach(fn=>fn(m));
+ let help='按住 WASD 或方向按钮驾驶。要练习抓取，点「自动停靠」，机器狗会先收臂再对正。';
+ if(m.pending||(!parked&&!free))help='底盘和机械臂由仿真自动控制。停靠模式会在门前交给你，演示模式会自动合爪。';
+ if(parked){
+   help=m.ready?'已停稳。点「预抓姿态」将张开的夹爪移到把手前，或在六轴页逐个调节。':'用末端按钮微调夹爪。切换到把手近景，确认手柄位于两指之间再合爪。';
+   if(m.pre)help=!m.settled?'正在调节姿态，请等到位。':m.travel<120?'沿 X 轴点「朝门 ＋」逐步靠近，默认共 12 次。也可以从预抓位点「靠近 120 mm」。':'观察把手近景，确认手柄位于两指之间，再点「合爪 8 mm」。';
+   if(m.touch===1)help='当前只有一指接触。可张开夹爪微调，或点「恢复驻车」重试。';
+ }
+ if(m.held)help=demo?'自动演示完成。点「回起点」后选择「自动停靠」，自己试试抓取。':'双指已稳定接触把手。可以张开夹爪、切换视角，或点「恢复驻车」再试一次。';
+ if(fault)help=m.checkpoint?'仿真已停止。点「恢复驻车」在门前重试，或回起点重新驾驶。':'仿真已停止。请点「回起点」复位。';
+ if(paused)help='仿真已暂停。点「继续」恢复控制。';
+ $('#help').textContent=help;
+}
+function connect(fallback=false){
+ const g=++gen;
+ if(sock)sock.close();release();manual=false;previous='';
+ if(url)URL.revokeObjectURL(url);
+ paused=false;meta=[];last=null;live=false;still=fallback||!window.MediaSource||!MediaSource.isTypeSupported(codec);
+ pause.disabled=true;pause.textContent='暂停';wait.hidden=false;wait.textContent='正在载入 Spark 仿真画面…';status('正在连接 Spark');
+ vid.hidden=still;img.hidden=!still;
+ let source,buf,pieces=[],pending=null;
+ const recover=()=>{if(g===gen&&!still)connect(true)};
+ const drain=()=>{if(g!==gen||!buf||buf.updating||!pieces.length)return;try{buf.appendBuffer(pieces.shift())}catch(e){recover()}};
+ if(!still){
+  source=new MediaSource();url=URL.createObjectURL(source);
+  source.onsourceopen=()=>{if(g!==gen)return;try{buf=source.addSourceBuffer(codec);buf.onupdateend=drain;buf.onerror=recover;drain()}catch(e){recover()}};
+  vid.onerror=recover;vid.src=url;vid.muted=true;vid.play().catch(()=>{});
+ }
+ const ws=sock=new WebSocket('ws://'+location.host+(still?'/images':'/live'));ws.binaryType='arraybuffer';
+ ws.onopen=()=>{if(g!==gen)return;live=true;status('Spark 已连接',true);send(view);wait.textContent='正在连接手动控制…'};
+ ws.onmessage=e=>{
+  if(g!==gen)return;
+  if(typeof e.data==='string'){
+   if(e.data==='idle'){live=false;status('已休眠 · 点回起点');return}
+   pending=JSON.parse(e.data);if(!still)meta.push(pending);return;
+  }
+  if(still){if(url)URL.revokeObjectURL(url);img.src=url=URL.createObjectURL(new Blob([e.data],{type:'image/webp'}));show(pending)}
+  else {pieces.push(e.data);drain()}
+ };
+ ws.onclose=()=>{if(g!==gen)return;live=false;manual=false;release();pause.disabled=true;status('连接已结束 · 点回起点');$('#help').textContent='连接已结束。点击「回起点」重新连接仿真。';if(!last){wait.hidden=false;wait.textContent='未收到画面，请检查 Tailscale 后点击回起点。'}};
+}
+setInterval(()=>{if(still||!live)return;
+ if(vid.readyState>=2){
+ let m;while(meta.length&&meta[0].at<=vid.currentTime+.025)m=meta.shift();if(m)show(m);
+ if(vid.paused)vid.play().catch(()=>{});
+ if(vid.buffered.length){let end=vid.buffered.end(vid.buffered.length-1);if(end-vid.currentTime>1.35)vid.currentTime=end-.45}
+ }},90);
+pause.onclick=()=>{release();send(paused?'play':'pause');pause.disabled=true};
+$('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('#screen').requestFullscreen();
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x===b));send(view)});
+window.addEventListener('pagehide',()=>sock?.close());connect();
+</script></body></html>

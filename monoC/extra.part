@@ -1,0 +1,26 @@
+def monitor_approach(r,slot,log,case):
+    log['tracking']=[]
+    def watch(ms):
+        if ms%1500:return
+        raw,orig,T=acquire(r)
+        if case=='lost_enroute':raw[:]=0
+        found=observe(raw,orig,T)
+        seen=any(s==slot and k=='lever' for s,k,*_ in found)
+        log['tracking'].append(int(seen))
+        if len(log['tracking'])>=3 and not any(log['tracking'][-3:]):
+            raise ValueError('lost selected lever')
+    r.tracking=watch
+
+def inspect_rgb(r,t,log,case,save):
+    raw=capture(r.source,r.d)
+    if (case=='before_grasp' and t>=6300) or (case=='during_push' and t>=14500):raw[:]=0
+    pic=upright(raw)
+    gold,teal=masks(pic)
+    if save:cv2.imwrite(str(save/('wrist%d.jpg'%t)),pic[:,:,::-1])
+    g=int(np.count_nonzero(gold[640:]))
+    ratio=round(float(np.mean(teal>0)),4)
+    log.setdefault('rgb',{})[str(t)]=[g,ratio]
+    if np.std(pic)<4:raise ValueError('image dropout at '+str(t))
+    if t in (6300,8100) and (g<400 or ratio<.18):raise ValueError('no handle in wrist view')
+    if 14500<=t<=22200 and ratio<.12:raise ValueError('lost panel')
+    if t==28000 and ratio>.22:raise ValueError('exit view blocked')

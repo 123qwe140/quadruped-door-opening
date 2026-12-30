@@ -1,0 +1,64 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IADC · 机器狗抓取实验</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d1116;color:#edf2f5;font:15px system-ui,'Microsoft YaHei',sans-serif}main{width:min(1120px,94vw);margin:clamp(14px,4vh,46px) auto}header,.row,nav,footer,.buttons,.stage{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header,.row,footer{justify-content:space-between}header{margin-bottom:20px}.brand{color:#61dcc1;font-weight:700;letter-spacing:2px;font-size:12px}h1{font-size:clamp(21px,3vw,29px);letter-spacing:1px;margin:5px 0 0}small,footer{font-size:13px;color:#9babbc}#conn{font-size:13px;color:#b9c8d5}#conn:before{display:inline-block;content:"";border-radius:50%;background:#f6b966;width:8px;height:8px;margin-right:8px}#conn.live:before{background:#59d9b9;box-shadow:0 0 12px #59d9b977}
+section{background:#171d25;border-radius:18px;border:1px solid #2b3540;overflow:hidden}.screen{position:relative;width:100%;aspect-ratio:16/9;max-height:61vh;background:#080b0e;display:grid;place-items:center}video,img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0}#wait{z-index:2;position:absolute;max-width:90%;text-align:center;background:#111922df;padding:15px 20px;border-radius:10px;color:#d6e1eb}#angle{position:absolute;top:14px;left:14px;background:#101820d9;padding:6px 11px;border-radius:6px;color:white;font-size:12px}.time{font:16px ui-monospace,Consolas,monospace;color:#c7d3dc;font-variant-numeric:tabular-nums}.row{padding:16px 20px}#note{font-size:17px;color:#67e6c9;font-weight:600}.buttons{gap:8px}button{font:inherit;cursor:pointer;background:#293441;color:#e2eaf1;border:1px solid transparent;padding:9px 17px;border-radius:9px;transition:.13s}button:hover{background:#374b5c}button.active{background:#183e3d;color:#83efda;border-color:#28655d}button.primary{background:#7ee4ca;color:#0e2c29;font-weight:650}button:disabled{opacity:.48;cursor:default}nav{margin:17px 0;gap:7px}nav button{font-size:14px;padding:8px 15px;background:#1b222c}nav small{margin-right:8px}footer{border-top:1px solid #28333c;padding:14px 0 20px}.stage{gap:10px}#progress{height:3px;background:#313e4c}#bar{height:100%;background:#64dfc0;width:0;transition:width .25s linear}
+@media(max-width:700px){main{margin-top:15px}.row{padding:12px}.stage{width:100%;justify-content:space-between;gap:6px}nav{gap:5px}nav small{display:none}nav button,button{padding:8px 10px;font-size:13px}.buttons{width:100%}.buttons button{flex:auto}header{gap:8px}#note,.time{font-size:14px}footer{gap:6px}}
+</style></head><body><main><header><div><div class="brand">IADC　/　MUJOCO</div><h1>机器狗 · 门把手抓取</h1></div><div id="conn">正在连接 Spark</div></header>
+<section><div class="screen" id="screen"><video muted autoplay playsinline disablepictureinpicture></video><img alt="仿真实时画面" hidden><div id="wait">正在载入 Spark 仿真画面…</div><span id="angle">全景</span></div><div id="progress"><div id="bar"></div></div>
+<div class="row"><div class="stage"><span id="note">等待画面</span><span id="time" class="time">0.00 s</span><small id="contact">接触 0 / 2</small></div><div class="buttons"><button id="pause" disabled>暂停</button><button id="again" class="primary">重新抓取</button><button id="full">全屏</button></div></div></section>
+<nav><small>相机视角</small><button data-view="auto" class="active">自动跟随</button><button data-view="0">全景</button><button data-view="4">俯视</button><button data-view="2">把手近景</button><button data-view="3">腕部相机</button><button data-view="1">门后</button></nav>
+<footer><span>B2-W　/　PiPER-L　/　AGX 双指夹爪</span><span>DGX Spark　·　混合扰动　·　种子 42</span></footer></main>
+<script>
+const $=q=>document.querySelector(q),vid=$('video'),img=$('img'),wait=$('#wait'),conn=$('#conn'),pause=$('#pause');
+const names=['全景','门后','把手近景','腕部相机','俯视'],codec='video/mp4; codecs="avc1.42C01F"';
+let sock,view='auto',paused=false,meta=[],live=false,gen=0,url,still=false,last=null;
+function status(s,ok=false){conn.textContent=s;conn.className=ok?'live':''}
+function send(s){if(sock?.readyState===1)sock.send(s)}
+function show(m){
+ if(!m)return;last=m;wait.hidden=true;
+ $('#angle').textContent=names[m.cam];$('#note').textContent=m.mode==='hold'?'双指已夹住把手':m.note;
+ $('#time').textContent=m.t.toFixed(2)+' s';$('#contact').textContent=m.both?'双指接触 '+m.both+' ms':'接触 '+m.touch+' / 2';
+ $('#bar').style.width=Math.min(100,m.t/19.582*100)+'%';
+ if(live)status(paused?'已暂停':m.mode==='hold'?'抓取完成':m.mode==='stop'?'仿真停止':'Spark 实时仿真',true);
+ pause.disabled=!live||['hold','stop'].includes(m.mode);
+}
+function connect(fallback=false){
+ const g=++gen;
+ if(sock)sock.close();
+ if(url)URL.revokeObjectURL(url);
+ paused=false;meta=[];last=null;live=false;still=fallback||!window.MediaSource||!MediaSource.isTypeSupported(codec);
+ pause.disabled=true;pause.textContent='暂停';wait.hidden=false;wait.textContent='正在载入 Spark 仿真画面…';status('正在连接 Spark');
+ vid.hidden=still;img.hidden=!still;
+ let source,buf,pieces=[],pending=null;
+ const recover=()=>{if(g===gen&&!still)connect(true)};
+ const drain=()=>{if(g!==gen||!buf||buf.updating||!pieces.length)return;try{buf.appendBuffer(pieces.shift())}catch(e){recover()}};
+ if(!still){
+  source=new MediaSource();url=URL.createObjectURL(source);
+  source.onsourceopen=()=>{if(g!==gen)return;try{buf=source.addSourceBuffer(codec);buf.onupdateend=drain;buf.onerror=recover;drain()}catch(e){recover()}};
+  vid.onerror=recover;vid.src=url;vid.muted=true;vid.play().catch(()=>{});
+ }
+ const ws=sock=new WebSocket('ws://'+location.host+(still?'/images':'/live'));ws.binaryType='arraybuffer';
+ ws.onopen=()=>{if(g!==gen)return;live=true;status('Spark 已连接',true);send(view);wait.textContent='正在启动自动抓取…'};
+ ws.onmessage=e=>{
+  if(g!==gen)return;
+  if(typeof e.data==='string'){
+   if(e.data==='idle'){live=false;status('已休眠 · 点重新抓取');return}
+   pending=JSON.parse(e.data);if(!still)meta.push(pending);return;
+  }
+  if(still){if(url)URL.revokeObjectURL(url);img.src=url=URL.createObjectURL(new Blob([e.data],{type:'image/webp'}));show(pending)}
+  else {pieces.push(e.data);drain()}
+ };
+ ws.onclose=()=>{if(g!==gen)return;live=false;pause.disabled=true;status('连接已结束 · 点重新抓取');if(!last){wait.hidden=false;wait.textContent='未收到画面，请检查 Tailscale 后点击重新抓取。'}};
+}
+setInterval(()=>{if(still||!live)return;
+ if(vid.readyState>=2){
+ let m;while(meta.length&&meta[0].at<=vid.currentTime+.025)m=meta.shift();if(m)show(m);
+ if(vid.paused&&!paused)vid.play().catch(()=>{});
+ if(!paused&&vid.buffered.length){let end=vid.buffered.end(vid.buffered.length-1);if(end-vid.currentTime>2.8)vid.currentTime=end-1.2}
+ }},90);
+pause.onclick=()=>{paused=!paused;send(paused?'pause':'play');pause.textContent=paused?'继续':'暂停';if(!still){if(paused)vid.pause();else vid.play().catch(()=>{})}status(paused?'已暂停':'Spark 实时仿真',true)};
+$('#again').onclick=()=>{if(!live||!last){connect(still);return}paused=false;pause.textContent='暂停';send('restart');if(!still)vid.play().catch(()=>{});status('正在复位',true)};
+$('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('#screen').requestFullscreen();
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x===b));send(view)});
+window.addEventListener('pagehide',()=>sock?.close());connect();
+</script></body></html>

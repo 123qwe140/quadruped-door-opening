@@ -1,0 +1,22 @@
+<mujoco model="Dongli door bench">
+  <option timestep="0.002"/>
+  <visual><global azimuth="115" elevation="-16"/><headlight ambient=".5 .5 .5"/></visual>
+  <asset>
+    <texture name="tiles" type="2d" builtin="checker" rgb1=".19 .24 .31" rgb2=".24 .30 .37" width="256" height="256"/>
+    <material name="floor" texture="tiles" texrepeat="2 2" texuniform="true"/>
+  </asset>
+  <worldbody>
+    <light pos="0 -2 4" dir="0 .5 -1"/>
+    <geom type="plane" size="0 0 .05" material="floor"/>
+    <geom type="box" pos="-.51 0 1.05" size=".04 .06 1.05"/>
+    <geom type="box" pos=".51 0 1.05" size=".04 .06 1.05"/>
+    <geom type="box" pos="0 0 2.14" size=".55 .06 .04"/>
+    <body name="panel" pos="-.45 0 .015">
+      <joint name="hinge" type="hinge" axis="0 0 1" range="0 95" limited="true" stiffness="12" damping="16"/>
+      <geom type="box" pos=".45 0 1.03" size=".45 .02 1.03" mass="30" rgba=".63 .34 .16 1"/>
+      <geom type="capsule" fromto=".81 -.02 1 .81 -.10 1" size=".023" mass=".2"/>
+      <geom type="capsule" fromto=".81 -.10 1 .67 -.10 1" size=".017" mass=".15"/>
+    </body>
+  </worldbody>
+  <actuator><motor name="push" joint="hinge" ctrllimited="true" ctrlrange="0 20"/></actuator>
+</mujoco>

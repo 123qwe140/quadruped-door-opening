@@ -1,0 +1,63 @@
+{
+  "total": 100,
+  "ok": 98,
+  "selected": 100,
+  "seen_all": 92,
+  "locked": 99,
+  "slots": {
+    "-1": 27,
+    "0": 47,
+    "1": 26
+  },
+  "far_ok": 50,
+  "stats_min_mean_p95_max": {
+    "err_mm": [
+      0.744,
+      1.105,
+      1.423,
+      1.674
+    ],
+    "peak_deg": [
+      93.113,
+      93.119,
+      93.126,
+      93.127
+    ],
+    "down_deg": [
+      28.619,
+      28.827,
+      28.984,
+      29.023
+    ],
+    "time": [
+      40.93,
+      52.297,
+      63.84,
+      65.03
+    ],
+    "push_N": [
+      41.346,
+      42.967,
+      44.237,
+      44.796
+    ]
+  },
+  "faults": [
+    [
+      "normal_1012",
+      "no handle in wrist view"
+    ],
+    [
+      "normal_1096",
+      "门未确认闭合，已停止"
+    ]
+  ],
+  "negatives": {
+    "absent_000": "no unique visual target",
+    "before_grasp_000": "image dropout at 6300",
+    "blind_000": "no unique visual target",
+    "during_push_000": "image dropout at 14500",
+    "loss_000": "门未确认闭合，已停止",
+    "lost_enroute_000": "lost selected lever"
+  }
+}

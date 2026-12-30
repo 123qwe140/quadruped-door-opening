@@ -1,0 +1,17 @@
+{
+  "dog": {
+    "b2w":{"name":"B2-W","note":"宇树  ·  轮足  /  16 轴","xml":"b2w.xml","meshes":"b2w","foot_radius":0.113},
+    "b2":{"name":"B2","note":"宇树  ·  足式  /  12 轴","xml":"b2.xml","meshes":"b2","foot_radius":0.032}
+  },
+  "arm": {
+    "piper_l":{"name":"PiPER-L","note":"松灵  ·  六轴长臂","urdf":"arm.urdf","meshes":"piper","flange":"piper_l.xacro","tool_file":"piper_l.xacro","ready":[0,39.7,-68.2,0.9,25.8,0],"tcp":0.1425},
+    "piper":{"name":"PiPER","note":"松灵  ·  六轴标准版","urdf":"piper.urdf","meshes":"standard","flange":"piper_gripper.xacro","tool_file":"piper_gripper.xacro","ready":[0,39.7,-68.2,0.9,25.8,0],"tcp":0.1425},
+    "nero":{"name":"Nero","note":"松灵  ·  七轴","urdf":"nero.urdf","meshes":"nero","flange":"nero_flange.xacro","tool_file":"nero_gripper.xacro","ready":[0,10,0,-52,0,0,-35],"tcp":0.144,
+      "labels":["底座旋转","肩部俯仰","大臂旋转","肘部弯曲","前臂旋转","手腕俯仰","末端旋转"]}
+  },
+  "tool": {
+    "agx":{"name":"AGX 双指","note":"松灵  ·  平行夹持  /  100 mm","type":"agx","meshes":"piper","factors":[0.5,-0.5]},
+    "mini":{"name":"短指平行夹爪","note":"仿真示例  ·  双指  /  60 mm","type":"parallel","stroke_mm":60,"tcp":0.102,"factors":[0.5,0.5]},
+    "radial":{"name":"三指定心夹爪","note":"仿真示例  ·  三指  /  12–80 mm","type":"radial","min_mm":12,"stroke_mm":80,"tcp":0.129,"factors":[0.5,0.5,0.5]}
+  }
+}

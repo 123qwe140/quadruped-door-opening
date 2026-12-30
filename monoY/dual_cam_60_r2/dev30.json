@@ -1,0 +1,4318 @@
+[
+  {
+    "seed": 12000,
+    "slot": -1,
+    "far": false,
+    "open_deg": 0.0,
+    "case": "normal",
+    "front_ajar": {
+      "psi_diff_deg": 0.99,
+      "recess_R": 0.038,
+      "proj_width": 0.837,
+      "dist": 3.33
+    },
+    "psi_front_deg": -11.02,
+    "nav_ms": 6910,
+    "nav_residual": [
+      0.0079,
+      0.0004,
+      -0.0024
+    ],
+    "odom_arrive_cm": 6.87,
+    "odom_arrive_deg": 0.19,
+    "psi_err_deg": -0.54,
+    "selected": -1,
+    "selected_ok": true,
+    "panel_votes": 9,
+    "cal_deg": [
+      0.28,
+      0.86,
+      -0.9
+    ],
+    "closure_geom": [
+      -0.02,
+      0.692,
+      9
+    ],
+    "kind": "lever",
+    "door": "closed",
+    "obs": 29,
+    "locked": true,
+    "rms": 0.91,
+    "servo": [
+      [
+        3550,
+        -0.06,
+        -1.54,
+        0.0,
+        0.332
+      ],
+      [
+        3650,
+        0.73,
+        -2.02,
+        -0.039,
+        0.534
+      ],
+      [
+        3750,
+        1.29,
+        1.53,
+        -0.259,
+        -0.345
+      ],
+      [
+        3850,
+        0.49,
+        0.55,
+        -0.0,
+        -0.0
+      ],
+      [
+        3950,
+        -0.88,
+        -3.33,
+        0.083,
+        1.091
+      ],
+      [
+        4050,
+        1.15,
+        -2.66,
+        -0.111,
+        0.821
+      ],
+      [
+        4150,
+        -0.85,
+        0.55,
+        0.007,
+        -0.0
+      ],
+      [
+        4250,
+        1.09,
+        4.16,
+        -0.607,
+        -1.231
+      ],
+      [
+        4350,
+        0.87,
+        2.73,
+        -0.438,
+        -0.594
+      ],
+      [
+        4450,
+        -0.16,
+        4.84,
+        -0.605,
+        -1.383
+      ],
+      [
+        4550,
+        4.43,
+        2.21,
+        -1.376,
+        0.0
+      ],
+      [
+        4650,
+        0.99,
+        0.43,
+        -0.0,
+        0.0
+      ]
+    ],
+    "initial_mm": 5.56,
+    "after_mm": 6.89,
+    "servo_n": 12,
+    "sim_time_s": 35.15,
+    "odom_end_cm": 10.89,
+    "odom_end_deg": 1.07,
+    "unlocked": true,
+    "peak_deg": 93.27,
+    "down_deg": 30.02,
+    "relocked": true,
+    "cleared_tail": true,
+    "structural_collision": false,
+    "collision_detail": "",
+    "max_force_N": 49.8,
+    "front_checks_n": 42,
+    "passed": true,
+    "status": "ok"
+  },
+  {
+    "seed": 12001,
+    "slot": 1,
+    "far": true,
+    "open_deg": 0.0,
+    "case": "normal",
+    "front_ajar": {
+      "psi_diff_deg": 7.37,
+      "recess_R": 0.007,
+      "proj_width": 0.949,
+      "dist": 4.59
+    },
+    "psi_front_deg": 0.78,
+    "nav_ms": 14320,
+    "nav_residual": [
+      -0.008,
+      -0.004,
+      -0.0112
+    ],
+    "odom_arrive_cm": 13.29,
+    "odom_arrive_deg": 0.1,
+    "psi_err_deg": 1.47,
+    "selected": 1,
+    "selected_ok": true,
+    "panel_votes": 9,
+    "cal_deg": [
+      0.17,
+      0.28,
+      -0.22
+    ],
+    "closure_geom": [
+      0.02,
+      0.678,
+      9
+    ],
+    "kind": "lever",
+    "door": "closed",
+    "obs": 29,
+    "locked": true,
+    "rms": 0.964,
+    "servo": [
+      [
+        3550,
+        1.61,
+        -4.97,
+        -0.369,
+        1.573
+      ],
+      [
+        3650,
+        1.03,
+        -1.2,
+        -0.116,
+        0.13
+      ],
+      [
+        3750,
+        0.41,
+        -3.8,
+        -0.0,
+        1.143
+      ],
+      [
+        3850,
+        0.19,
+        1.61,
+        -0.0,
+        -0.301
+      ],
+      [
+        3950,
+        -0.42,
+        0.0,
+        0.0,
+        -0.0
+      ],
+      [
+        4050,
+        0.11,
+        -0.3,
+        -0.0,
+        0.0
+      ],
+      [
+        4150,
+        1.25,
+        0.72,
+        -0.218,
+        -0.0
+      ],
+      [
+        4250,
+        3.19,
+        1.41,
+        -1.009,
+        -0.0
+      ],
+      [
+        4350,
+        1.76,
+        0.53,
+        -0.34,
+        0.0
+      ],
+      [
+        4450,
+        4.79,
+        3.92,
+        -1.801,
+        -0.254
+      ]
+    ],
+    "initial_mm": 2.57,
+    "after_mm": 6.25,
+    "servo_n": 10,
+    "sim_time_s": 42.56,
+    "odom_end_cm": 11.44,
+    "odom_end_deg": 0.37,
+    "unlocked": true,
+    "peak_deg": 95.01,
+    "down_deg": 30.4,
+    "relocked": true,
+    "cleared_tail": true,
+    "structural_collision": false,
+    "collision_detail": "",
+    "max_force_N": 49.3,
+    "front_checks_n": 42,
+    "passed": true,
+    "status": "ok"
+  },
+  {
+    "seed": 12002,
+    "slot": 0,
+    "far": false,
+    "open_deg": 0.0,
+    "case": "normal",
+    "front_ajar": {
+      "psi_diff_deg": 0.4,
+      "recess_R": 0.22,
+      "proj_width": 0.83,
+      "dist": 3.62
+    },
+    "psi_front_deg": 0.0,
+    "nav_ms": 20520,
+    "nav_residual": [
+      -0.0026,
+      0.001,
+      -0.012
+    ],
+    "odom_arrive_cm": 21.68,
+    "odom_arrive_deg": 0.94,
+    "psi_err_deg": 4.06,
+    "selected": 0,
+    "selected_ok": true,
+    "panel_votes": 3,
+    "cal_deg": [
+      -0.22,
+      -0.21,
+      -0.63
+    ],
+    "closure_geom": [
+      0.013,
+      0.685,
+      5
+    ],
+    "kind": "lever",
+    "door": "closed",
+    "obs": 29,
+    "locked": true,
+    "rms": 0.913,
+    "servo": [
+      [
+        3550,
+        -0.64,
+        -2.46,
+        0.12,
+        1.392
+      ],
+      [
+        3650,
+        0.07,
+        0.15,
+        -0.0,
+        -0.0
+      ],
+      [
+        3750,
+        1.51,
+        -0.0,
+        -0.781,
+        -0.0
+      ],
+      [
+        3850,
+        -0.26,
+        -0.93,
+        0.0,
+        0.327
+      ],
+      [
+        3950,
+        0.66,
+        -0.34,
+        -0.141,
+        0.0
+      ],
+      [
+        4050,
+        1.51,
+        -0.24,
+        -0.714,
+        0.0
+      ],
+      [
+        4150,
+        0.96,
+        1.2,
+        -0.445,
+        -0.356
+      ],
+      [
+        4250,
+        0.5,
+        0.46,
+        -0.06,
+        -0.0
+      ],
+      [
+        4350,
+        1.08,
+        -1.2,
+        -0.0,
+        0.546
+      ],
+      [
+        4450,
+        0.58,
+        4.27,
+        -1.187,
+        -1.625
+      ],
+      [
+        4550,
+        0.19,
+        2.89,
+        -0.692,
+        -0.843
+      ],
+      [
+        4650,
+        0.71,
+        0.28,
+        -0.0,
+        0.0
+      ],
+      [
+        4750,
+        1.83,
+        4.61,
+        -1.745,
+        -0.365
+      ],
+      [
+        4850,
+        2.33,
+        6.44,
+        -2.319,
+        -0.293
+      ],
+      [
+        4950,
+        -1.54,
+        4.56,
+        -1.043,
+        -0.971
+      ],
+      [
+        5050,
+        1.44,
+        13.79,
+        -3.5,
+        -0.826
+      ]
+    ],
+    "initial_mm": 8.62,
+    "after_mm": 15.71,
+    "servo_n": 16,
+    "sim_time_s": 42.11,
+    "odom_end_cm": 20.06,
+    "odom_end_deg": 1.88,
+    "unlocked": true,
+    "peak_deg": 95.01,
+    "down_deg": 32.83,
+    "relocked": false,
+    "cleared_tail": false,
+    "structural_collision": false,
+    "collision_detail": "",
+    "max_force_N": 50.5,
+    "front_checks_n": 39,
+    "passed": false,
+    "status": "姿态失稳"
+  },
+  {
+    "seed": 12003,
+    "slot": 0,
+    "far": true,
+    "open_deg": 0.0,
+    "case": "normal",
+    "front_ajar": {
+      "psi_diff_deg": 11.37,
+      "recess_R": 0.35,
+      "proj_width": 0.818,
+      "dist": 5.34
+    },
+    "psi_front_deg": 0.0,
+    "front_ajar_recheck": {
+      "wall_psi_deg": -6.95,
+      "psi_diff_deg": 0.72,
+      "proj_width": 0.851,
+      "recess_R": 0.246,
+      "n_neighbors": 2
+    },
+    "nav_ms": 13160,
+    "nav_residual": [
+      -0.0077,
+      0.0008,
+      -0.0119
+    ],
+    "odom_arrive_cm": 18.53,
+    "odom_arrive_deg": 0.28,
+    "psi_err_deg": 0.44,
+    "selected": 0,
+    "selected_ok": true,
+    "panel_votes": 9,
+    "cal_deg": [
+      -0.83,
+      0.61,
+      -1.02
+    ],
+    "closure_geom": [
+      -0.014,
+      0.687,
+      9
+    ],
+    "kind": "lever",
+    "door": "closed",
+    "obs": 29,
+    "locked": true,
+    "rms": 0.817,
+    "servo": [
+      [
+        3550,
+        -2.57,
+        -0.86,
+        0.82,
+        0.058
+      ],
+      [
+        3650,
+        3.15,
+        -2.71,
+        -1.148,
+        0.772
+      ],
+      [
+        3750,
+        -1.04,
+        -2.6,
+        0.11,
+        0.772
+      ],
+      [
+        3850,
+        0.04,
+        -2.61,
+        -0.0,
+        0.757
+      ],
+      [
+        3950,
+        -0.81,
+        -0.87,
+        0.036,
+        0.031
+      ],
+      [
+        4050,
+        0.88,
+        1.49,
+        -0.105,
+        -0.266
+      ],
+      [
+        4150,
+        3.04,
+        0.92,
+        -1.031,
+        -0.0
+      ],
+      [
+        4250,
+        0.29,
+        3.54,
+        -0.191,
+        -1.025
+      ],
+      [
+        4350,
+        0.61,
+        -0.57,
+        -0.0,
+        0.0
+      ],
+      [
+        4450,
+        1.95,
+        4.26,
+        -1.139,
+        -0.835
+      ],
+      [
+        4550,
+        2.12,
+        0.79,
+        -0.415,
+        0.0
+      ],
+      [
+        4650,
+        -1.46,
+        4.73,
+        -0.536,
+        -1.313
+      ]
+    ],
+    "initial_mm": 7.34,
+    "after_mm": 7.43,
+    "servo_n": 12,
+    "sim_time_s": 41.4,
+    "odom_end_cm": 24.77,
+    "odom_end_deg": 0.91,
+    "unlocked": true,
+    "peak_deg": 94.28,
+    "down_deg": 30.22,
+    "relocked": true,
+    "cleared_tail": true,
+    "structural_collision": false,
+    "collision_detail": "",
+    "max_force_N": 50.0,
+    "front_checks_n": 42,
+    "passed": true,
+    "status": "ok"
+  },
+  {
+    "seed": 12004,
+    "slot": -1,
+    "far": false,
+    "open_deg": 0.0,
+    "case": "normal",
+    "psi_front_deg": 4.04,
+    "nav_ms": 7390,
+    "nav_residual": [
+      -0.0079,
+      -0.0044,
+      -0.0117
+    ],
+    "odom_arrive_cm": 8.39,
+    "odom_arrive_deg": 0.03,
+    "psi_err_deg": -0.13,
+    "selected": -1,
+    "selected_ok": true,
+    "panel_votes": 9,
+    "cal_deg": [
+      0.62,
+      0.92,
+      0.31
+    ],
+    "closure_geom": [
+      0.016,
+      0.675,
+      9
+    ],
+    "kind": "lever",
+    "door": "closed",
+    "obs": 29,
+    "locked": true,
+    "rms": 0.922,
+    "servo": [
+      [
+        3550,
+        2.28,
+        2.19,
+        -0.767,
+        -0.674
+      ],
+      [
+        3650,
+        -1.27,
+        -2.8,
+        0.292,
+        0.941
+      ],
+      [
+        3750,
+        0.06,
+        0.9,
+        -0.0,
+        -0.08
+      ],
+      [
+        3850,
+        -0.21,
+        2.11,
+        0.0,
+        -0.625
+      ],
+      [
+        3950,
+        0.44,
+        -3.23,
+        -0.0,
+        1.114
+      ],
+      [
+        4050,
+        0.55,
+        3.46,
+        -0.087,
+        -1.188
+      ],
+      [
+        4150,
+        1.47,
+        -0.47,
+        -0.288,
+        0.0
+      ],
+      [
+        4250,
+        2.03,
+        3.11,
+        -0.922,
+        -0.752
+      ],
+      [
+        4350,
+        2.2,
+        2.03,
+        -0.856,
+        -0.15
+      ],
+      [
+        4450,
+        2.01,
+        4.47,
+        -1.291,
+        -0.898
+      ],
+      [
+        4550,
+        3.16,
+        1.58,
+        -0.931,
+        0.0
+      ],
+      [
+        4650,
+        4.65,
+        3.24,
+        -1.564,
+        0.0
+      ],
+      [
+        4750,
+        1.97,
+        2.32,
+        -0.643,
+        -0.0
+      ],
+      [
+        4850,
+        3.34,
+        3.61,
+        -1.088,
+        0.0
+      ]
+    ],
+    "initial_mm": 6.74,
+    "after_mm": 8.79,
+    "servo_n": 14,
+    "sim_time_s": 35.63,
+    "odom_end_cm": 13.21,
+    "odom_end_deg": 0.31,
+    "unlocked": true,
+    "peak_deg": 92.96,
+    "down_deg": 30.98,
+    "relocked": true,
+    "cleared_tail": true,
+    "structural_collision": false,
+    "collision_detail": "",
+    "max_force_N": 51.1,
+    "front_checks_n": 42,
+    "passed": true,
+    "status": "ok"
+  },
+  {
+    "seed": 12005,
+    "slot": -1,
+    "far": true,
+    "open_deg": 0.0,
+    "case": "normal",
+    "front_ajar": {
+      "psi_diff_deg": 6.4,
+      "recess_R": -0.136,
+      "proj_width": 0.95,
+      "dist": 5.13
+    },
+    "psi_front_deg": 0.0,
+    "nav_ms": 13790,
+    "nav_residual": [
+      -0.0025,
+      -0.0028,
+      -0.0119
+    ],
+    "odom_arrive_cm": 13.21,
+    "odom_arrive_deg": 0.5,
+    "psi_err_deg": -1.49,
+    "selected": -1,
+    "selected_ok": true,
+    "panel_votes": 9,
+    "cal_deg": [
+      0.01,
+      -0.1,
+      0.52
+    ],
+    "closure_geom": [
+      -0.007,
+      0.714,
+      9
+    ],
+    "kind": "lever",
+    "door": "closed",
+    "obs": 29,
+    "locked": true,
+    "rms": 0.821,
+    "servo": [
+      [
+        3550,
+        0.28,
+        1.62,
+        -0.0,
+        -0.328
+      ],
+      [
+        3650,
+        0.89,
+        -4.91,
+        -0.115,
+        1.649
+      ],
+      [
+        3750,
+        1.36,
+        0.58,
+        -0.271,
+        -0.0
+      ],
+      [
+        3850,
+        -1.17,
+        1.12,
+        0.199,
+        -0.118
+      ],
+      [
+        3950,
+        -1.29,
+        0.36,
+        0.237,
+        -0.0
+      ],
+      [
+        4050,
+        0.61,
+        2.72,
+        -0.016,
+        -0.741
+      ],
+      [
+        4150,
+        -0.64,
+        1.07,
+        0.0,
+        -0.119
+      ],
+      [
+        4250,
+        0.86,
+        0.65,
+        -0.075,
+        -0.0
+      ],
+      [
+        4350,
+        0.51,
+        1.4,
+        -0.065,
+        -0.107
+      ],
+      [
+        4450,
+        0.47,
+        1.44,
+        -0.092,
+        -0.073
+      ],
+      [
+        4550,
+        -0.48,
+        2.47,
+        -0.1,
+        -0.496
+      ],
+      [
+        4650,
+        -1.06,
+        4.93,
+        -0.64,
+        -1.198
+      ]
+    ],
+    "initial_mm": 5.64,
+    "after_mm": 6.32,
+    "servo_n": 12,
+    "sim_time_s": 42.03,
+    "odom_end_cm": 16.72,
+    "odom_end_deg": 1.5,
+    "unlocked": true,
+    "peak_deg": 92.73,
+    "down_deg": 31.78,
+    "relocked": true,
+    "cleared_tail": true,
+    "structural_collision": false,
+    "collision_detail": "",
+    "max_force_N": 49.6,
+    "front_checks_n": 42,
+    "passed": true,
+    "status": "ok"
+  },
+  {
+    "seed": 12006,
+    "slot": 0,
+    "far": false,
+    "open_deg": 0.0,
+    "case": "normal",
+    "front_ajar": {
+      "psi_diff_deg": 6.41,
+      "recess_R": 0.286,
+      "proj_width": 0.831,
+      "dist": 3.45
+    },
+    "psi_front_deg": 0.49,
+    "nav_ms": 11280,
+    "nav_residual": [
+      -0.0079,
+      -0.0108,
+      0.0112
+    ],
+    "odom_arrive_cm": 9.56,
+    "odom_arrive_deg": 0.22,
+    "psi_err_deg": 1.66,
+    "selected": 0,
+    "selected_ok": true,
+    "panel_votes": 8,
+    "cal_deg": [
+      0.32,
+      -0.18,
+      1.23
+    ],
+    "closure_geom": [
+      -0.004,
+      0.698,
+      8
+    ],
+    "kind": "lever",
+    "door": "closed",
+    "obs": 29,
+    "locked": true,
+    "rms": 0.852,
+    "servo": [
+      [
+        3550,
+        -0.17,
+        -1.92,
+        0.0,
+        0.707
+      ],
+      [
+        3650,
+        0.25,
+        3.7,
+        -0.0,
+        -1.686
+      ],
+      [
+        3750,
+        1.54,
+        -3.05,
+        -0.627,
+        1.333
+      ],
+      [
+        3850,
+        -1.6,
+        0.44,
+        0.599,
+        -0.0
+      ],
+      [
+        3950,
+        -0.54,
+        0.03,
+        0.0,
+        -0.0
+      ],
+      [
+        4050,
+        0.89,
+        0.99,
+        -0.208,
+        -0.152
+      ],
+      [
+        4150,
+        -0.37,
+        2.06,
+        0.0,
+        -0.753
+      ],
+      [
+        4250,
+        -0.44,
+        0.18,
+        0.0,
+        -0.0
+      ],
+      [
+        4350,
+        -1.51,
+        2.82,
+        0.0,
+        -1.191
+      ],
+      [
+        4450,
+        0.9,
+        1.62,
+        -0.429,
+        -0.152
+      ],
+      [
+        4550,
+        0.02,
+        -0.05,
+        0.0,
+        0.0
+      ],
+      [
+        4650,
+        -1.25,
+        4.08,
+        -0.586,
+        -1.283
+      ]
+    ],
+    "initial_mm": 7.07,
+    "after_mm": 7.55,
+    "servo_n": 12,
+    "sim_time_s": 39.52,
+    "odom_end_cm": 9.36,
+    "odom_end_deg": 0.73,
+    "unlocked": true,
+    "peak_deg": 95.04,
+    "down_deg": 31.46,
+    "relocked": true,
+    "cleared_tail": true,
+    "structural_collision": false,
+    "collision_detail": "",
+    "max_force_N": 90.1,
+    "front_checks_n": 42,
+    "passed": true,
+    "status": "ok"
+  },
+  {
+    "seed": 12007,
+    "slot": -1,
+    "far": true,
+    "open_deg": 0.0,
+    "case": "normal",
+    "front_ajar": {
+      "psi_diff_deg": 9.48,
+      "recess_R": -0.025,
+      "proj_width": 0.932,
+      "dist": 4.75
+    },
+    "psi_front_deg": 0.0,
+    "nav_ms": 11710,
+    "nav_residual": [
+      0.0075,
+      0.0026,
+      -0.0039
+    ],
+    "odom_arrive_cm": 17.97,
+    "odom_arrive_deg": 0.23,
+    "psi_err_deg": 0.03,
+    "selected": -1,
+    "selected_ok": true,
+    "panel_votes": 9,
+    "cal_deg": [
+      0.23,
+      0.15,
+      0.46
+    ],
+    "closure_geom": [
+      -0.016,
+      0.694,
+      9
+    ],
+    "kind": "lever",
+    "door": "closed",
+    "obs": 29,
+    "locked": true,
+    "rms": 0.806,
+    "servo": [
+      [
+        3550,
+        -0.3,
+        -1.47,
+        0.0,
+        0.315
+      ],
+      [
+        3650,
+        0.68,
+        0.0,
+        -0.0,
+        -0.0
+      ],
+      [
+        3750,
+        0.92,
+        -0.08,
+        -0.119,
+        0.0
+      ],
+      [
+        3850,
+        0.8,
+        -0.82,
+        -0.069,
+        0.03
+      ],
+      [
+        3950,
+        0.39,
+        -0.5,
+        -0.0,
+        0.0
+      ],
+      [
+        4050,
+        0.63,
+        2.97,
+        -0.063,
+        -0.927
+      ],
+      [
+        4150,
+        0.36,
+        -1.6,
+        -0.0,
+        0.353
+      ],
+      [
+        4250,
+        1.6,
+        -2.22,
+        -0.062,
+        0.68
+      ],
+      [
+        4350,
+        4.08,
+        0.97,
+        -1.341,
+        0.0
+      ],
+      [
+        4450,
+        -0.15,
+        3.52,
+        -0.344,
+        -0.897
+      ],
+      [
+        4550,
+        0.76,
+        1.28,
+        -0.171,
+        -0.0
+      ]
+    ],
+    "initial_mm": 3.35,
+    "after_mm": 3.72,
+    "servo_n": 11,
+    "sim_time_s": 39.95,
+    "odom_end_cm": 22.41,
+    "odom_end_deg": 0.82,
+    "unlocked": true,
+    "peak_deg": 93.46,
+    "down_deg": 29.81,
+    "relocked": true,
+    "cleared_tail": true,
+    "structural_collision": false,
+    "collision_detail": "",
+    "max_force_N": 51.9,
+    "front_checks_n": 42,
+    "passed": true,
+    "status": "ok"
+  },
+  {
+    "seed": 12008,
+    "slot": 0,
+    "far": false,
+    "open_deg": 0.0,
+    "case": "normal",
+    "front_ajar": {
+      "psi_diff_deg": 0.0,
+      "recess_R": 0.0,
+      "proj_width": 0.829,
+      "dist": 3.27
+    },
+    "psi_front_deg": 0.0,
+    "nav_ms": 17740,
+    "nav_residual": [
+      -0.0036,
+      0.0039,
+      -0.012
+    ],
+    "odom_arrive_cm": 20.67,
+    "odom_arrive_deg": 0.83,
+    "psi_err_deg": -0.21,
+    "selected": 0,
+    "selected_ok": true,
+    "panel_votes": 9,
+    "cal_deg": [
+      -0.1,
+      -0.34,
+      -0.85
+    ],
+    "closure_geom": [
+      -0.015,
+      0.704,
+      9
+    ],
+    "kind": "lever",
+    "door": "closed",
+    "obs": 29,
+    "locked": true,
+    "rms": 1.113,
+    "servo": [
+      [
+        3550,
+        0.22,
+        0.95,
+        -0.0,
+        -0.205
+      ],
+      [
+        3650,
+        0.67,
+        -1.19,
+        -0.077,
+        0.331
+      ],
+      [
+        3750,
+        0.08,
+        -1.38,
+        -0.0,
+        0.452
+      ],
+      [
+        3850,
+        0.12,
+        -0.86,
+        -0.0,
+        0.149
+      ],
+      [
+        3950,
+        0.49,
+        -0.04,
+        -0.0,
+        0.0
+      ],
+      [
+        4050,
+        0.77,
+        -1.67,
+        -0.027,
+        0.603
+      ],
+      [
+        4150,
+        -0.91,
+        2.03,
+        0.0,
+        -0.809
+      ],
+      [
+        4250,
+        -0.63,
+        1.09,
+        0.0,
+        -0.284
+      ],
+      [
+        4350,
+        -0.3,
+        -1.72,
+        0.157,
+        0.408
+      ],
+      [
+        4450,
+        1.25,
+        1.64,
+        -0.561,
+        -0.09
+      ],
+      [
+        4550,
+        -0.82,
+        -0.97,
+        0.209,
+        0.0
+      ],
+      [
+        4650,
+        0.46,
+        -1.18,
+        0.0,
+        0.158
+      ],
+      [
+        4750,
+        -1.55,
+        2.46,
+        -0.13,
+        -0.756
+      ],
+      [
+        4850,
+        -0.4,
+        1.28,
+        -0.008,
+        -0.055
+      ],
+      [
+        4950,
+        1.15,
+        3.09,
+        -0.71,
+        -0.0
+      ],
+      [
+        5050,
+        2.25,
+        12.77,
+        -3.496,
+        -0.447
+      ]
+    ],
+    "initial_mm": 6.73,
+    "after_mm": 7.26,
+    "servo_n": 16,
+    "sim_time_s": 45.98,
+    "odom_end_cm": 25.41,
+    "odom_end_deg": 2.24,
+    "unlocked": true,
+    "peak_deg": 93.98,
+    "down_deg": 31.07,
+    "relocked": true,
+    "cleared_tail": true,
+    "structural_collision": false,
+    "collision_detail": "",
+    "max_force_N": 50.6,
+    "front_checks_n": 42,
+    "passed": true,
+    "status": "ok"
+  },
+  {
+    "seed": 12009,
+    "slot": -1,
+    "far": true,
+    "open_deg": 0.0,
+    "case": "normal",
+    "front_ajar": {
+      "psi_diff_deg": 3.26,
+      "recess_R": 0.051,
+      "proj_width": 0.897,
+      "dist": 5.19
+    },
+    "psi_front_deg": 0.0,
+    "nav_ms": 13560,
+    "nav_residual": [
+      0.008,
+      0.0007,
+      -0.0032
+    ],
+    "odom_arrive_cm": 18.35,
+    "odom_arrive_deg": 0.47,
+    "psi_err_deg": -1.07,
+    "selected": -1,
+    "selected_ok": true,
+    "panel_votes": 9,
+    "cal_deg": [
+      -0.94,
+      -0.69,
+      0.2
+    ],
+    "closure_geom": [
+      -0.042,
+      0.712,
+      9
+    ],
+    "kind": "lever",
+    "door": "closed",
+    "obs": 29,
+    "locked": true,
+    "rms": 0.926,
+    "servo": [
+      [
+        3550,
+        -0.87,
+        0.69,
+        0.099,
+        -0.0
+      ],
+      [
+        3650,
+        0.57,
+        2.23,
+        -0.0,
+        -0.683
+      ],
+      [
+        3750,
+        -0.04,
+        -4.15,
+        -0.0,
+        1.537
+      ],
+      [
+        3850,
+        0.93,
+        0.81,
+        -0.118,
+        -0.04
+      ],
+      [
+        3950,
+        0.15,
+        -1.81,
+        -0.0,
+        0.479
+      ],
+      [
+        4050,
+        -0.33,
+        3.83,
+        0.0,
+        -1.367
+      ],
+      [
+        4150,
+        -1.89,
+        -1.23,
+        0.62,
+        0.08
+      ],
+      [
+        4250,
+        1.19,
+        0.0,
+        -0.173,
+        0.0
+      ],
+      [
+        4350,
+        1.64,
+        -1.82,
+        -0.0,
+        0.583
+      ],
+      [
+        4450,
+        -0.64,
+        2.19,
+        -0.0,
+        -0.553
+      ],
+      [
+        4550,
+        0.61,
+        1.29,
+        -0.152,
+        -0.0
+      ],
+      [
+        4650,
+        0.89,
+        2.4,
+        -0.494,
+        -0.132
+      ],
+      [
+        4750,
+        -0.54,
+        1.36,
+        -0.0,
+        -0.128
+      ]
+    ],
+    "initial_mm": 4.42,
+    "after_mm": 4.83,
+    "servo_n": 13,
+    "sim_time_s": 41.8,
+    "odom_end_cm": 23.56,
+    "odom_end_deg": 1.3,
+    "unlocked": true,
+    "peak_deg": 92.33,
+    "down_deg": 32.06,
+    "relocked": true,
+    "cleared_tail": true,
+    "structural_collision": false,
+    "collision_detail": "",
+    "max_force_N": 52.1,
+    "front_checks_n": 42,
+    "passed": true,
+    "status": "ok"
+  },
+  {
+    "seed": 12010,
+    "slot": -1,
+    "far": false,
+    "open_deg": 0.0,
+    "case": "normal",
+    "front_ajar": {
+      "psi_diff_deg": 1.7,
+      "recess_R": 0.426,
+      "proj_width": 0.783,
+      "dist": 3.34
+    },
+    "psi_front_deg": -6.0,
+    "nav_ms": 12690,
+    "nav_residual": [
+      0.008,
+      -0.0062,
+      -0.002
+    ],
+    "odom_arrive_cm": 6.56,
+    "odom_arrive_deg": 0.59,
+    "psi_err_deg": 2.11,
+    "selected": -1,
+    "selected_ok": true,
+    "panel_votes": 7,
+    "cal_deg": [
+      -0.03,
+      -0.13,
+      0.76
+    ],
+    "closure_geom": [
+      -0.012,
+      0.692,
+      7
+    ],
+    "kind": "lever",
+    "door": "closed",
+    "obs": 29,
+    "locked": true,
+    "rms": 0.963,
+    "servo": [
+      [
+        3550,
+        0.98,
+        -1.91,
+        -0.169,
+        0.551
+      ],
+      [
+        3650,
+        -0.36,
+        0.17,
+        0.0,
+        -0.0
+      ],
+      [
+        3750,
+        1.26,
+        -2.17,
+        -0.313,
+        0.674
+      ],
+      [
+        3850,
+        -1.11,
+        0.26,
+        0.229,
+        -0.0
+      ],
+      [
+        3950,
+        1.17,
+        1.15,
+        -0.261,
+        -0.19
+      ],
+      [
+        4050,
+        0.49,
+        -0.03,
+        -0.0,
+        0.0
+      ],
+      [
+        4150,
+        1.39,
+        -0.45,
+        -0.278,
+        0.0
+      ],
+      [
+        4250,
+        -2.23,
+        0.67,
+        0.549,
+        -0.173
+      ],
+      [
+        4350,
+        0.93,
+        2.95,
+        -0.553,
+        -0.701
+      ],
+      [
+        4450,
+        -0.8,
+        3.65,
+        -0.19,
+        -1.127
+      ],
+      [
+        4550,
+        1.53,
+        3.86,
+        -1.06,
+        -0.595
+      ],
+      [
+        4650,
+        3.07,
+        4.29,
+        -1.504,
+        -0.143
+      ],
+      [
+        4750,
+        1.58,
+        -5.63,
+        0.981,
+        1.433
+      ],
+      [
+        4850,
+        -2.02,
+        6.97,
+        -1.354,
+        -1.6
+      ]
+    ],
+    "initial_mm": 4.07,
+    "after_mm": 5.46,
+    "servo_n": 14,
+    "sim_time_s": 40.93,
+    "odom_end_cm": 12.87,
+    "odom_end_deg": 1.95,
+    "unlocked": true,
+    "peak_deg": 94.91,
+    "down_deg": 30.88,
+    "relocked": true,
+    "cleared_tail": true,
+    "structural_collision": false,
+    "collision_detail": "",
+    "max_force_N": 49.0,
+    "front_checks_n": 42,
+    "passed": true,
+    "status": "ok"
+  },
+  {
+    "seed": 12011,
+    "slot": 0,
+    "far": true,
+    "open_deg": 0.0,
+    "case": "normal",
+    "front_ajar": {
+      "psi_diff_deg": 5.66,
+      "recess_R": 0.407,
+      "proj_width": 0.811,
+      "dist": 4.66
+    },
+    "psi_front_deg": 0.0,
+    "nav_ms": 24680,
+    "nav_residual": [
+      0.0079,
+      0.0058,
+      -0.0036
+    ],
+    "odom_arrive_cm": 9.53,
+    "odom_arrive_deg": 0.8,
+    "psi_err_deg": -0.68,
+    "selected": 0,
+    "selected_ok": true,
+    "panel_votes": 9,
+    "cal_deg": [
+      0.33,
+      0.38,
+      -0.87
+    ],
+    "closure_geom": [
+      -0.008,
+      0.698,
+      9
+    ],
+    "kind": "lever",
+    "door": "closed",
+    "obs": 28,
+    "locked": true,
+    "rms": 0.904,
+    "servo": [
+      [
+        3550,
+        -2.9,
+        0.44,
+        0.795,
+        -0.0
+      ],
+      [
+        3650,
+        0.04,
+        0.92,
+        -0.0,
+        -0.0
+      ],
+      [
+        3750,
+        -0.48,
+        -0.66,
+        0.0,
+        0.0
+      ],
+      [
+        3850,
+        2.97,
+        1.02,
+        -0.808,
+        -0.044
+      ],
+      [
+        3950,
+        0.82,
+        2.2,
+        -0.0,
+        -0.436
+      ],
+      [
+        4050,
+        2.27,
+        -0.58,
+        -0.524,
+        0.0
+      ],
+      [
+        4150,
+        2.92,
+        -1.86,
+        -0.647,
+        0.417
+      ],
+      [
+        4250,
+        1.33,
+        2.05,
+        -0.336,
+        -0.267
+      ],
+      [
+        4350,
+        2.68,
+        1.65,
+        -0.754,
+        -0.0
+      ],
+      [
+        4450,
+        0.97,
+        3.98,
+        -0.645,
+        -0.77
+      ],
+      [
+        4550,
+        1.65,
+        3.3,
+        -0.733,
+        -0.348
+      ]
+    ],
+    "initial_mm": 6.49,
+    "after_mm": 6.66,
+    "servo_n": 11,
+    "sim_time_s": 52.92,
+    "odom_end_cm": 10.87,
+    "odom_end_deg": 1.72,
+    "unlocked": true,
+    "peak_deg": 93.03,
+    "down_deg": 30.5,
+    "relocked": true,
+    "cleared_tail": true,
+    "structural_collision": false,
+    "collision_detail": "",
+    "max_force_N": 49.0,
+    "front_checks_n": 42,
+    "passed": true,
+    "status": "ok"
+  },
+  {
+    "seed": 12012,
+    "slot": -1,
+    "far": false,
+    "open_deg": 0.0,
+    "case": "normal",
+    "front_ajar": {
+      "psi_diff_deg": 6.79,
+      "recess_R": 0.04,
+      "proj_width": 0.876,
+      "dist": 3.57
+    },
+    "psi_front_deg": -1.06,
+    "nav_ms": 7730,
+    "nav_residual": [
+      -0.008,
+      0.0016,
+      -0.0093
+    ],
+    "odom_arrive_cm": 3.55,
+    "odom_arrive_deg": 0.32,
+    "psi_err_deg": -0.38,
+    "selected": -1,
+    "selected_ok": true,
+    "panel_votes": 9,
+    "cal_deg": [
+      0.94,
+      -0.76,
+      -0.2
+    ],
+    "closure_geom": [
+      0.003,
+      0.704,
+      9
+    ],
+    "kind": "lever",
+    "door": "closed",
+    "obs": 29,
+    "locked": true,
+    "rms": 0.681,
+    "servo": [
+      [
+        3550,
+        0.12,
+        -0.66,
+        -0.0,
+        0.0
+      ],
+      [
+        3650,
+        -1.39,
+        -1.46,
+        0.27,
+        0.262
+      ],
+      [
+        3750,
+        -0.32,
+        -0.03,
+        0.0,
+        0.0
+      ],
+      [
+        3850,
+        0.03,
+        -2.54,
+        -0.0,
+        0.671
+      ],
+      [
+        3950,
+        -1.6,
+        0.92,
+        0.357,
+        -0.034
+      ],
+      [
+        4050,
+        -0.06,
+        -2.29,
+        0.0,
+        0.553
+      ],
+      [
+        4150,
+        2.17,
+        2.02,
+        -0.686,
+        -0.332
+      ],
+      [
+        4250,
+        -0.61,
+        3.63,
+        -0.0,
+        -1.042
+      ],
+      [
+        4350,
+        0.68,
+        -0.62,
+        -0.0,
+        0.0
+      ],
+      [
+        4450,
+        1.95,
+        -1.83,
+        -0.0,
+        0.533
+      ]
+    ],
+    "initial_mm": 2.99,
+    "after_mm": 2.96,
+    "servo_n": 10,
+    "sim_time_s": 35.97,
+    "odom_end_cm": 10.55,
+    "odom_end_deg": 1.45,
+    "unlocked": true,
+    "peak_deg": 92.65,
+    "down_deg": 29.52,
+    "relocked": true,
+    "cleared_tail": true,
+    "structural_collision": false,
+    "collision_detail": "",
+    "max_force_N": 49.6,
+    "front_checks_n": 42,
+    "passed": true,
+    "status": "ok"
+  },
+  {
+    "seed": 12013,
+    "slot": -1,
+    "far": true,
+    "open_deg": 0.0,
+    "case": "normal",
+    "front_ajar": {
+      "psi_diff_deg": 4.16,
+      "recess_R": 0.325,
+      "proj_width": 0.836,
+      "dist": 5.35
+    },
+    "psi_front_deg": 0.0,
+    "nav_ms": 13400,
+    "nav_residual": [
+      0.0078,
+      0.0034,
+      -0.0078
+    ],
+    "odom_arrive_cm": 16.31,
+    "odom_arrive_deg": 0.31,
+    "psi_err_deg": -0.23,
+    "selected": -1,
+    "selected_ok": true,
+    "panel_votes": 9,
+    "cal_deg": [
+      -0.63,
+      0.07,
+      0.32
+    ],
+    "closure_geom": [
+      -0.032,
+      0.715,
+      9
+    ],
+    "kind": "lever",
+    "door": "closed",
+    "obs": 29,
+    "locked": true,
+    "rms": 1.015,
+    "servo": [
+      [
+        3550,
+        2.61,
+        -0.82,
+        -0.865,
+        0.0
+      ],
+      [
+        3650,
+        -1.41,
+        -1.89,
+        0.286,
+        0.458
+      ],
+      [
+        3750,
+        -1.05,
+        -0.05,
+        0.149,
+        0.0
+      ],
+      [
+        3850,
+        -0.26,
+        -0.23,
+        0.0,
+        0.0
+      ],
+      [
+        3950,
+        0.7,
+        0.43,
+        -0.0,
+        -0.0
+      ],
+      [
+        4050,
+        -1.66,
+        1.73,
+        0.355,
+        -0.394
+      ],
+      [
+        4150,
+        -0.27,
+        0.29,
+        0.0,
+        -0.0
+      ],
+      [
+        4250,
+        0.14,
+        0.6,
+        -0.0,
+        -0.0
+      ],
+      [
+        4350,
+        1.61,
+        2.3,
+        -0.592,
+        -0.31
+      ],
+      [
+        4450,
+        -2.11,
+        2.95,
+        0.0,
+        -0.942
+      ],
+      [
+        4550,
+        -4.59,
+        4.53,
+        0.0,
+        -1.837
+      ]
+    ],
+    "initial_mm": 1.19,
+    "after_mm": 2.13,
+    "servo_n": 11,
+    "sim_time_s": 41.64,
+    "odom_end_cm": 21.07,
+    "odom_end_deg": 0.96,
+    "unlocked": true,
+    "peak_deg": 93.2,
+    "down_deg": 30.46,
+    "relocked": true,
+    "cleared_tail": true,
+    "structural_collision": false,
+    "collision_detail": "",
+    "max_force_N": 49.1,
+    "front_checks_n": 42,
+    "passed": true,
+    "status": "ok"
+  },
+  {
+    "seed": 12014,
+    "slot": -1,
+    "far": false,
+    "open_deg": 0.0,
+    "case": "normal",
+    "front_ajar": {
+      "psi_diff_deg": 1.78,
+      "recess_R": 0.088,
+      "proj_width": 0.873,
+      "dist": 3.3
+    },
+    "psi_front_deg": 5.22,
+    "nav_ms": 7130,
+    "nav_residual": [
+      -0.0079,
+      -0.0042,
+      0.0109
+    ],
+    "odom_arrive_cm": 2.5,
+    "odom_arrive_deg": 0.11,
+    "psi_err_deg": 0.16,
+    "selected": -1,
+    "selected_ok": true,
+    "panel_votes": 9,
+    "cal_deg": [
+      -0.22,
+      -0.24,
+      -0.65
+    ],
+    "closure_geom": [
+      0.005,
+      0.716,
+      9
+    ],
+    "kind": "lever",
+    "door": "closed",
+    "obs": 26,
+    "locked": true,
+    "rms": 0.715,
+    "servo": [
+      [
+        3550,
+        -0.53,
+        -0.31,
+        0.0,
+        0.0
+      ],
+      [
+        3650,
+        1.42,
+        -1.97,
+        -0.315,
+        0.431
+      ],
+      [
+        3750,
+        1.33,
+        -0.73,
+        -0.259,
+        0.0
+      ],
+      [
+        3850,
+        -2.19,
+        1.66,
+        0.638,
+        -0.315
+      ],
+      [
+        3950,
+        -0.37,
+        0.38,
+        0.0,
+        -0.0
+      ],
+      [
+        4050,
+        0.71,
+        -2.34,
+        -0.0,
+        0.57
+      ],
+      [
+        4150,
+        -1.01,
+        -0.14,
+        0.088,
+        0.0
+      ],
+      [
+        4250,
+        0.51,
+        2.31,
+        -0.109,
+        -0.461
+      ],
+      [
+        4350,
+        -1.73,
+        2.61,
+        0.0,
+        -0.748
+      ],
+      [
+        4450,
+        0.4,
+        3.0,
+        -0.354,
+        -0.582
+      ],
+      [
+        4550,
+        -1.0,
+        1.57,
+        -0.0,
+        -0.3
+      ]
+    ],
+    "initial_mm": 1.25,
+    "after_mm": 2.0,
+    "servo_n": 11,
+    "sim_time_s": 35.37,
+    "odom_end_cm": 2.69,
+    "odom_end_deg": 0.67,
+    "unlocked": true,
+    "peak_deg": 92.37,
+    "down_deg": 30.37,
+    "relocked": true,
+    "cleared_tail": true,
+    "structural_collision": false,
+    "collision_detail": "",
+    "max_force_N": 45.5,
+    "front_checks_n": 42,
+    "passed": true,
+    "status": "ok"
+  },
+  {
+    "seed": 12015,
+    "slot": 1,
+    "far": true,
+    "open_deg": 0.0,
+    "case": "normal",
+    "front_ajar": {
+      "psi_diff_deg": 0.0,
+      "recess_R": 0.0,
+      "proj_width": 0.961,
+      "dist": 3.82
+    },
+    "psi_front_deg": 0.0,
+    "nav_ms": 13880,
+    "nav_residual": [
+      0.0077,
+      0.0005,
+      -0.0035
+    ],
+    "odom_arrive_cm": 19.53,
+    "odom_arrive_deg": 0.18,
+    "psi_err_deg": 1.29,
+    "selected": 1,
+    "selected_ok": true,
+    "panel_votes": 9,
+    "cal_deg": [
+      -0.05,
+      -0.53,
+      0.79
+    ],
+    "closure_geom": [
+      0.024,
+      0.726,
+      9
+    ],
+    "kind": "lever",
+    "door": "closed",
+    "obs": 29,
+    "locked": true,
+    "rms": 0.864,
+    "servo": [
+      [
+        3550,
+        -0.7,
+        -0.11,
+        0.0,
+        0.0
+      ],
+      [
+        3650,
+        -0.63,
+        -1.61,
+        0.0,
+        0.374
+      ],
+      [
+        3750,
+        -0.4,
+        -2.9,
+        0.0,
+        0.939
+      ],
+      [
+        3850,
+        -0.14,
+        0.51,
+        0.0,
+        -0.0
+      ],
+      [
+        3950,
+        0.89,
+        0.85,
+        -0.091,
+        -0.028
+      ],
+      [
+        4050,
+        -1.06,
+        1.78,
+        0.092,
+        -0.468
+      ],
+      [
+        4150,
+        2.66,
+        0.65,
+        -0.895,
+        -0.0
+      ],
+      [
+        4250,
+        0.52,
+        1.72,
+        -0.097,
+        -0.311
+      ],
+      [
+        4350,
+        2.29,
+        1.6,
+        -0.806,
+        -0.0
+      ],
+      [
+        4450,
+        1.08,
+        2.82,
+        -0.627,
+        -0.48
+      ],
+      [
+        4550,
+        -0.2,
+        3.73,
+        -0.53,
+        -0.892
+      ],
+      [
+        4650,
+        2.41,
+        3.93,
+        -1.225,
+        -0.203
+      ]
+    ],
+    "initial_mm": 5.35,
+    "after_mm": 6.47,
+    "servo_n": 12,
+    "sim_time_s": 42.12,
+    "odom_end_cm": 20.35,
+    "odom_end_deg": 0.65,
+    "unlocked": true,
+    "peak_deg": 93.11,
+    "down_deg": 30.06,
+    "relocked": true,
+    "cleared_tail": true,
+    "structural_collision": false,
+    "collision_detail": "",
+    "max_force_N": 48.5,
+    "front_checks_n": 42,
+    "passed": true,
+    "status": "ok"
+  },
+  {
+    "seed": 12016,
+    "slot": 1,
+    "far": false,
+    "open_deg": 0.0,
+    "case": "normal",
+    "psi_front_deg": 0.0,
+    "nav_ms": 12030,
+    "nav_residual": [
+      -0.0079,
+      -0.0042,
+      0.0112
+    ],
+    "odom_arrive_cm": 10.43,
+    "odom_arrive_deg": 0.27,
+    "psi_err_deg": -1.48,
+    "selected": 1,
+    "selected_ok": true,
+    "panel_votes": 9,
+    "cal_deg": [
+      -0.05,
+      -0.42,
+      0.29
+    ],
+    "closure_geom": [
+      -0.023,
+      0.728,
+      9
+    ],
+    "kind": "lever",
+    "door": "closed",
+    "obs": 27,
+    "locked": true,
+    "rms": 1.008,
+    "servo": [
+      [
+        3550,
+        -1.37,
+        2.86,
+        0.463,
+        -1.04
+      ],
+      [
+        3650,
+        1.09,
+        -1.13,
+        -0.271,
+        0.212
+      ],
+      [
+        3750,
+        -0.36,
+        -0.56,
+        0.0,
+        0.0
+      ],
+      [
+        3850,
+        1.94,
+        0.89,
+        -0.649,
+        -0.096
+      ],
+      [
+        3950,
+        -0.95,
+        -2.04,
+        0.134,
+        0.631
+      ],
+      [
+        4050,
+        0.21,
+        -2.62,
+        -0.0,
+        0.898
+      ],
+      [
+        4150,
+        -1.37,
+        1.27,
+        0.267,
+        -0.336
+      ],
+      [
+        4250,
+        -1.03,
+        1.19,
+        0.008,
+        -0.288
+      ],
+      [
+        4350,
+        -0.12,
+        3.42,
+        -0.216,
+        -1.079
+      ],
+      [
+        4450,
+        -0.45,
+        1.44,
+        -0.0,
+        -0.284
+      ],
+      [
+        4550,
+        -0.38,
+        5.25,
+        -0.903,
+        -1.526
+      ]
+    ],
+    "initial_mm": 4.88,
+    "after_mm": 6.16,
+    "servo_n": 11,
+    "sim_time_s": 40.27,
+    "odom_end_cm": 12.95,
+    "odom_end_deg": 0.89,
+    "unlocked": true,
+    "peak_deg": 91.94,
+    "down_deg": 29.99,
+    "relocked": true,
+    "cleared_tail": true,
+    "structural_collision": false,
+    "collision_detail": "",
+    "max_force_N": 45.5,
+    "front_checks_n": 42,
+    "passed": true,
+    "status": "ok"
+  },
+  {
+    "seed": 12017,
+    "slot": 0,
+    "far": true,
+    "open_deg": 0.0,
+    "case": "normal",
+    "front_ajar": {
+      "psi_diff_deg": 1.71,
+      "recess_R": 0.473,
+      "proj_width": 0.794,
+      "dist": 4.14
+    },
+    "psi_front_deg": -1.83,
+    "nav_ms": 41999,
+    "nav_residual": [
+      0.0001,
+      0.0131,
+      -0.0014
+    ],
+    "odom_arrive_cm": 12.78,
+    "odom_arrive_deg": 1.47,
+    "psi_err_deg": 1.71,
+    "selected": 0,
+    "selected_ok": true,
+    "panel_votes": 9,
+    "cal_deg": [
+      1.02,
+      0.73,
+      1.08
+    ],
+    "closure_geom": [
+      0.006,
+      0.699,
+      9
+    ],
+    "kind": "lever",
+    "door": "closed",
+    "obs": 29,
+    "locked": true,
+    "rms": 0.848,
+    "servo": [
+      [
+        3550,
+        -0.19,
+        -2.49,
+        0.0,
+        0.794
+      ],
+      [
+        3650,
+        -0.36,
+        -3.21,
+        0.0,
+        1.127
+      ],
+      [
+        3750,
+        -0.73,
+        -2.4,
+        0.0,
+        0.764
+      ],
+      [
+        3850,
+        -1.36,
+        1.5,
+        0.358,
+        -0.354
+      ],
+      [
+        3950,
+        1.59,
+        2.49,
+        -0.448,
+        -0.784
+      ],
+      [
+        4050,
+        0.75,
+        1.03,
+        -0.061,
+        -0.106
+      ],
+      [
+        4150,
+        2.09,
+        2.13,
+        -0.798,
+        -0.47
+      ],
+      [
+        4250,
+        -0.08,
+        5.29,
+        -0.287,
+        -1.885
+      ],
+      [
+        4350,
+        1.33,
+        3.2,
+        -0.75,
+        -0.755
+      ],
+      [
+        4450,
+        3.14,
+        0.83,
+        -0.928,
+        0.0
+      ],
+      [
+        4550,
+        3.39,
+        2.14,
+        -1.164,
+        -0.0
+      ]
+    ],
+    "initial_mm": 6.84,
+    "after_mm": 7.65,
+    "servo_n": 11,
+    "sim_time_s": 70.24,
+    "odom_end_cm": 16.17,
+    "odom_end_deg": 2.45,
+    "unlocked": true,
+    "peak_deg": 95.02,
+    "down_deg": 30.48,
+    "relocked": true,
+    "cleared_tail": true,
+    "structural_collision": false,
+    "collision_detail": "",
+    "max_force_N": 49.9,
+    "front_checks_n": 42,
+    "passed": true,
+    "status": "ok"
+  },
+  {
+    "seed": 12018,
+    "slot": 0,
+    "far": false,
+    "open_deg": 0.0,
+    "case": "normal",
+    "front_ajar": {
+      "psi_diff_deg": 3.23,
+      "recess_R": 0.274,
+      "proj_width": 0.827,
+      "dist": 3.64
+    },
+    "psi_front_deg": 0.0,
+    "nav_ms": 7980,
+    "nav_residual": [
+      0.0076,
+      0.003,
+      0.002
+    ],
+    "odom_arrive_cm": 4.53,
+    "odom_arrive_deg": 0.37,
+    "psi_err_deg": -2.38,
+    "selected": 0,
+    "selected_ok": true,
+    "panel_votes": 9,
+    "cal_deg": [
+      1.08,
+      0.17,
+      0.82
+    ],
+    "closure_geom": [
+      -0.007,
+      0.714,
+      9
+    ],
+    "kind": "lever",
+    "door": "closed",
+    "obs": 29,
+    "locked": true,
+    "rms": 0.989,
+    "servo": [
+      [
+        3550,
+        -0.5,
+        1.12,
+        0.0,
+        -0.098
+      ],
+      [
+        3650,
+        0.7,
+        -0.74,
+        -0.0,
+        0.0
+      ],
+      [
+        3750,
+        -0.82,
+        2.52,
+        0.056,
+        -0.641
+      ],
+      [
+        3850,
+        -0.61,
+        -1.15,
+        0.0,
+        0.114
+      ],
+      [
+        3950,
+        0.24,
+        0.0,
+        -0.0,
+        0.0
+      ],
+      [
+        4050,
+        1.21,
+        -0.44,
+        -0.16,
+        0.0
+      ],
+      [
+        4150,
+        1.16,
+        1.2,
+        -0.208,
+        -0.06
+      ],
+      [
+        4250,
+        2.28,
+        3.87,
+        -0.939,
+        -0.892
+      ],
+      [
+        4350,
+        1.34,
+        -0.33,
+        -0.079,
+        0.0
+      ],
+      [
+        4450,
+        4.74,
+        -0.59,
+        -0.971,
+        0.524
+      ],
+      [
+        4550,
+        4.91,
+        0.35,
+        -0.968,
+        0.408
+      ]
+    ],
+    "initial_mm": 0.89,
+    "after_mm": 5.46,
+    "servo_n": 11,
+    "sim_time_s": 36.22,
+    "odom_end_cm": 6.19,
+    "odom_end_deg": 1.58,
+    "unlocked": true,
+    "peak_deg": 89.11,
+    "down_deg": 31.74,
+    "relocked": true,
+    "cleared_tail": true,
+    "structural_collision": false,
+    "collision_detail": "",
+    "max_force_N": 41.2,
+    "front_checks_n": 42,
+    "passed": true,
+    "status": "ok"
+  },
+  {
+    "seed": 12019,
+    "slot": 0,
+    "far": true,
+    "open_deg": 0.0,
+    "case": "normal",
+    "front_ajar": {
+      "psi_diff_deg": 1.13,
+      "recess_R": 0.182,
+      "proj_width": 0.853,
+      "dist": 4.51
+    },
+    "psi_front_deg": -7.51,
+    "nav_ms": 11790,
+    "nav_residual": [
+      0.0077,
+      -0.0044,
+      0.0107
+    ],
+    "odom_arrive_cm": 15.83,
+    "odom_arrive_deg": 0.39,
+    "psi_err_deg": -0.08,
+    "selected": 0,
+    "selected_ok": true,
+    "panel_votes": 9,
+    "cal_deg": [
+      0.85,
+      -0.93,
+      1.25
+    ],
+    "closure_geom": [
+      -0.013,
+      0.737,
+      9
+    ],
+    "kind": "lever",
+    "door": "closed",
+    "obs": 29,
+    "locked": true,
+    "rms": 0.956,
+    "servo": [
+      [
+        3550,
+        -0.74,
+        -0.22,
+        0.02,
+        0.0
+      ],
+      [
+        3650,
+        0.23,
+        -1.93,
+        -0.0,
+        0.525
+      ],
+      [
+        3750,
+        -2.36,
+        2.04,
+        0.841,
+        -0.586
+      ],
+      [
+        3850,
+        1.68,
+        0.13,
+        -0.471,
+        -0.0
+      ],
+      [
+        3950,
+        0.73,
+        -1.38,
+        -0.022,
+        0.288
+      ],
+      [
+        4050,
+        -1.83,
+        -0.07,
+        0.526,
+        -0.0
+      ],
+      [
+        4150,
+        -0.55,
+        -0.29,
+        0.0,
+        0.0
+      ],
+      [
+        4250,
+        2.36,
+        -0.04,
+        -0.68,
+        0.0
+      ],
+      [
+        4350,
+        0.64,
+        2.28,
+        -0.305,
+        -0.46
+      ],
+      [
+        4450,
+        0.43,
+        -1.75,
+        0.0,
+        0.365
+      ],
+      [
+        4550,
+        -3.5,
+        3.64,
+        0.0,
+        -1.552
+      ]
+    ],
+    "initial_mm": 1.96,
+    "after_mm": 3.27,
+    "servo_n": 11,
+    "sim_time_s": 40.03,
+    "odom_end_cm": 21.62,
+    "odom_end_deg": 1.31,
+    "unlocked": true,
+    "peak_deg": 93.77,
+    "down_deg": 30.22,
+    "relocked": true,
+    "cleared_tail": true,
+    "structural_collision": false,
+    "collision_detail": "",
+    "max_force_N": 48.7,
+    "front_checks_n": 42,
+    "passed": true,
+    "status": "ok"
+  },
+  {
+    "seed": 12020,
+    "slot": 0,
+    "far": false,
+    "open_deg": 0.0,
+    "case": "normal",
+    "front_ajar": {
+      "psi_diff_deg": 2.02,
+      "recess_R": 0.295,
+      "proj_width": 0.822,
+      "dist": 3.35
+    },
+    "psi_front_deg": 1.06,
+    "nav_ms": 8370,
+    "nav_residual": [
+      -0.0079,
+      0.0044,
+      -0.0113
+    ],
+    "odom_arrive_cm": 3.04,
+    "odom_arrive_deg": 0.17,
+    "psi_err_deg": 3.11,
+    "selected": 0,
+    "selected_ok": true,
+    "panel_votes": 7,
+    "cal_deg": [
+      0.31,
+      -0.71,
+      -0.7
+    ],
+    "closure_geom": [
+      -0.001,
+      0.707,
+      7
+    ],
+    "kind": "lever",
+    "door": "closed",
+    "obs": 29,
+    "locked": true,
+    "rms": 0.851,
+    "servo": [
+      [
+        3550,
+        -0.2,
+        -3.58,
+        0.0,
+        1.116
+      ],
+      [
+        3650,
+        -0.84,
+        -2.55,
+        0.037,
+        0.713
+      ],
+      [
+        3750,
+        0.45,
+        -0.13,
+        -0.0,
+        0.0
+      ],
+      [
+        3850,
+        0.61,
+        -1.51,
+        -0.0,
+        0.277
+      ],
+      [
+        3950,
+        -0.46,
+        -3.38,
+        0.0,
+        1.024
+      ],
+      [
+        4050,
+        0.73,
+        2.07,
+        -0.067,
+        -0.474
+      ],
+      [
+        4150,
+        0.72,
+        0.26,
+        -0.0,
+        -0.0
+      ],
+      [
+        4250,
+        2.76,
+        -0.21,
+        -0.691,
+        0.0
+      ],
+      [
+        4350,
+        1.28,
+        1.26,
+        -0.302,
+        -0.0
+      ],
+      [
+        4450,
+        -2.25,
+        2.35,
+        0.0,
+        -0.748
+      ]
+    ],
+    "initial_mm": 1.39,
+    "after_mm": 2.2,
+    "servo_n": 10,
+    "sim_time_s": 36.61,
+    "odom_end_cm": 5.92,
+    "odom_end_deg": 0.68,
+    "unlocked": true,
+    "peak_deg": 95.01,
+    "down_deg": 29.78,
+    "relocked": true,
+    "cleared_tail": true,
+    "structural_collision": false,
+    "collision_detail": "",
+    "max_force_N": 67.2,
+    "front_checks_n": 42,
+    "passed": true,
+    "status": "ok"
+  },
+  {
+    "seed": 12021,
+    "slot": -1,
+    "far": true,
+    "open_deg": 0.0,
+    "case": "normal",
+    "front_ajar": {
+      "psi_diff_deg": 7.45,
+      "recess_R": -0.089,
+      "proj_width": 0.937,
+      "dist": 4.97
+    },
+    "psi_front_deg": 0.0,
+    "nav_ms": 14090,
+    "nav_residual": [
+      -0.0015,
+      0.0022,
+      -0.012
+    ],
+    "odom_arrive_cm": 10.6,
+    "odom_arrive_deg": 0.43,
+    "psi_err_deg": -1.75,
+    "selected": -1,
+    "selected_ok": true,
+    "panel_votes": 9,
+    "cal_deg": [
+      -0.07,
+      0.57,
+      -0.81
+    ],
+    "closure_geom": [
+      -0.012,
+      0.71,
+      9
+    ],
+    "kind": "lever",
+    "door": "closed",
+    "obs": 29,
+    "locked": true,
+    "rms": 0.926,
+    "servo": [
+      [
+        3550,
+        0.54,
+        -1.52,
+        -0.0,
+        0.277
+      ],
+      [
+        3650,
+        2.31,
+        -1.17,
+        -0.704,
+        0.124
+      ],
+      [
+        3750,
+        -1.34,
+        -2.16,
+        0.243,
+        0.561
+      ],
+      [
+        3850,
+        0.76,
+        0.67,
+        -0.004,
+        -0.0
+      ],
+      [
+        3950,
+        -0.19,
+        1.39,
+        0.0,
+        -0.234
+      ],
+      [
+        4050,
+        -0.78,
+        1.0,
+        0.0,
+        -0.086
+      ],
+      [
+        4150,
+        -1.2,
+        2.36,
+        0.005,
+        -0.649
+      ],
+      [
+        4250,
+        0.37,
+        -1.72,
+        0.0,
+        0.344
+      ],
+      [
+        4350,
+        -0.84,
+        2.77,
+        -0.0,
+        -0.756
+      ],
+      [
+        4450,
+        0.29,
+        -0.38,
+        -0.0,
+        0.0
+      ],
+      [
+        4550,
+        -0.25,
+        0.48,
+        -0.0,
+        -0.0
+      ],
+      [
+        4650,
+        -0.34,
+        2.64,
+        -0.24,
+        -0.456
+      ]
+    ],
+    "initial_mm": 1.51,
+    "after_mm": 2.25,
+    "servo_n": 12,
+    "sim_time_s": 42.33,
+    "odom_end_cm": 12.52,
+    "odom_end_deg": 1.16,
+    "unlocked": true,
+    "peak_deg": 90.32,
+    "down_deg": 30.69,
+    "relocked": true,
+    "cleared_tail": true,
+    "structural_collision": false,
+    "collision_detail": "",
+    "max_force_N": 46.1,
+    "front_checks_n": 42,
+    "passed": true,
+    "status": "ok"
+  },
+  {
+    "seed": 12022,
+    "slot": 0,
+    "far": false,
+    "open_deg": 0.0,
+    "case": "normal",
+    "front_ajar": {
+      "psi_diff_deg": 3.19,
+      "recess_R": 0.218,
+      "proj_width": 0.846,
+      "dist": 3.35
+    },
+    "psi_front_deg": -4.38,
+    "nav_ms": 7160,
+    "nav_residual": [
+      0.008,
+      -0.0094,
+      -0.0086
+    ],
+    "odom_arrive_cm": 7.49,
+    "odom_arrive_deg": 0.26,
+    "psi_err_deg": -2.08,
+    "selected": 0,
+    "selected_ok": true,
+    "panel_votes": 9,
+    "cal_deg": [
+      -0.6,
+      -0.1,
+      0.18
+    ],
+    "closure_geom": [
+      -0.03,
+      0.703,
+      9
+    ],
+    "kind": "lever",
+    "door": "closed",
+    "obs": 29,
+    "locked": true,
+    "rms": 0.849,
+    "servo": [
+      [
+        3550,
+        -0.08,
+        2.27,
+        0.0,
+        -0.604
+      ],
+      [
+        3650,
+        -0.26,
+        0.09,
+        0.0,
+        -0.0
+      ],
+      [
+        3750,
+        1.31,
+        -1.39,
+        -0.26,
+        0.246
+      ],
+      [
+        3850,
+        2.52,
+        1.38,
+        -0.799,
+        -0.236
+      ],
+      [
+        3950,
+        -2.0,
+        1.72,
+        0.532,
+        -0.398
+      ],
+      [
+        4050,
+        1.58,
+        1.28,
+        -0.404,
+        -0.137
+      ],
+      [
+        4150,
+        0.03,
+        1.38,
+        -0.0,
+        -0.212
+      ],
+      [
+        4250,
+        0.23,
+        -0.41,
+        -0.0,
+        0.0
+      ],
+      [
+        4350,
+        -4.02,
+        6.63,
+        0.0,
+        -2.601
+      ],
+      [
+        4450,
+        -1.21,
+        0.98,
+        0.0,
+        -0.197
+      ],
+      [
+        4550,
+        -1.3,
+        5.32,
+        -0.584,
+        -1.538
+      ],
+      [
+        4650,
+        -4.43,
+        3.58,
+        0.0,
+        -1.645
+      ],
+      [
+        4750,
+        -2.34,
+        1.94,
+        -0.0,
+        -0.708
+      ]
+    ],
+    "initial_mm": 8.08,
+    "after_mm": 10.28,
+    "servo_n": 13,
+    "sim_time_s": 35.4,
+    "odom_end_cm": 11.71,
+    "odom_end_deg": 1.13,
+    "unlocked": true,
+    "peak_deg": 91.33,
+    "down_deg": 33.83,
+    "relocked": true,
+    "cleared_tail": true,
+    "structural_collision": false,
+    "collision_detail": "",
+    "max_force_N": 46.1,
+    "front_checks_n": 42,
+    "passed": true,
+    "status": "ok"
+  },
+  {
+    "seed": 12023,
+    "slot": 1,
+    "far": true,
+    "open_deg": 0.0,
+    "case": "normal",
+    "front_ajar": {
+      "psi_diff_deg": 5.53,
+      "recess_R": 0.334,
+      "proj_width": 0.807,
+      "dist": 4.2
+    },
+    "psi_front_deg": 4.28,
+    "nav_ms": 14260,
+    "nav_residual": [
+      -0.0078,
+      -0.0044,
+      -0.0105
+    ],
+    "odom_arrive_cm": 16.87,
+    "odom_arrive_deg": 0.23,
+    "psi_err_deg": 1.76,
+    "selected": 1,
+    "selected_ok": true,
+    "panel_votes": 9,
+    "cal_deg": [
+      -0.44,
+      1.09,
+      0.94
+    ],
+    "closure_geom": [
+      0.005,
+      0.68,
+      9
+    ],
+    "kind": "lever",
+    "door": "closed",
+    "obs": 29,
+    "locked": true,
+    "rms": 0.744,
+    "servo": [
+      [
+        3550,
+        0.49,
+        -4.09,
+        -0.0,
+        1.323
+      ],
+      [
+        3650,
+        -1.31,
+        -0.92,
+        0.251,
+        0.056
+      ],
+      [
+        3750,
+        0.64,
+        -1.33,
+        -0.0,
+        0.209
+      ],
+      [
+        3850,
+        -0.64,
+        -1.73,
+        0.0,
+        0.378
+      ],
+      [
+        3950,
+        1.79,
+        2.57,
+        -0.481,
+        -0.704
+      ],
+      [
+        4050,
+        -0.66,
+        -1.39,
+        0.007,
+        0.208
+      ],
+      [
+        4150,
+        0.57,
+        0.33,
+        -0.0,
+        -0.0
+      ],
+      [
+        4250,
+        -3.94,
+        4.1,
+        0.714,
+        -1.559
+      ],
+      [
+        4350,
+        -1.17,
+        5.4,
+        -0.124,
+        -1.743
+      ],
+      [
+        4450,
+        -0.39,
+        2.84,
+        -0.113,
+        -0.676
+      ],
+      [
+        4550,
+        -0.78,
+        1.68,
+        -0.0,
+        -0.327
+      ],
+      [
+        4650,
+        -5.12,
+        2.1,
+        0.221,
+        -1.379
+      ],
+      [
+        4750,
+        -3.62,
+        0.16,
+        0.218,
+        -0.61
+      ]
+    ],
+    "initial_mm": 3.02,
+    "after_mm": 6.71,
+    "servo_n": 13,
+    "sim_time_s": 42.5,
+    "odom_end_cm": 19.87,
+    "odom_end_deg": 0.68,
+    "unlocked": true,
+    "peak_deg": 94.91,
+    "down_deg": 32.34,
+    "relocked": true,
+    "cleared_tail": true,
+    "structural_collision": false,
+    "collision_detail": "",
+    "max_force_N": 49.8,
+    "front_checks_n": 42,
+    "passed": true,
+    "status": "ok"
+  },
+  {
+    "seed": 12024,
+    "slot": 1,
+    "far": false,
+    "open_deg": 0.0,
+    "case": "normal",
+    "psi_front_deg": 0.0,
+    "nav_ms": 12070,
+    "nav_residual": [
+      0.0077,
+      0.0046,
+      -0.0047
+    ],
+    "odom_arrive_cm": 6.07,
+    "odom_arrive_deg": 0.52,
+    "psi_err_deg": 0.43,
+    "selected": 1,
+    "selected_ok": true,
+    "panel_votes": 9,
+    "cal_deg": [
+      -1.18,
+      0.6,
+      0.32
+    ],
+    "closure_geom": [
+      0.054,
+      0.684,
+      9
+    ],
+    "kind": "lever",
+    "door": "closed",
+    "obs": 29,
+    "locked": true,
+    "rms": 0.625,
+    "servo": [
+      [
+        3550,
+        0.45,
+        -1.37,
+        -0.0,
+        0.213
+      ],
+      [
+        3650,
+        -2.09,
+        -2.77,
+        0.54,
+        0.79
+      ],
+      [
+        3750,
+        0.92,
+        -1.04,
+        -0.082,
+        0.08
+      ],
+      [
+        3850,
+        -1.01,
+        0.33,
+        0.108,
+        -0.0
+      ],
+      [
+        3950,
+        1.95,
+        0.63,
+        -0.506,
+        -0.0
+      ],
+      [
+        4050,
+        0.95,
+        -0.44,
+        -0.055,
+        0.0
+      ],
+      [
+        4150,
+        0.75,
+        1.57,
+        -0.086,
+        -0.24
+      ],
+      [
+        4250,
+        0.76,
+        -0.43,
+        -0.0,
+        0.0
+      ],
+      [
+        4350,
+        0.43,
+        2.37,
+        -0.187,
+        -0.455
+      ],
+      [
+        4450,
+        1.63,
+        2.01,
+        -0.563,
+        -0.079
+      ],
+      [
+        4550,
+        0.55,
+        3.77,
+        -0.669,
+        -0.703
+      ],
+      [
+        4650,
+        1.83,
+        0.32,
+        -0.129,
+        0.0
+      ]
+    ],
+    "initial_mm": 3.3,
+    "after_mm": 4.04,
+    "servo_n": 12,
+    "sim_time_s": 40.31,
+    "odom_end_cm": 9.74,
+    "odom_end_deg": 1.7,
+    "unlocked": true,
+    "peak_deg": 94.46,
+    "down_deg": 30.25,
+    "relocked": true,
+    "cleared_tail": true,
+    "structural_collision": false,
+    "collision_detail": "",
+    "max_force_N": 47.1,
+    "front_checks_n": 42,
+    "passed": true,
+    "status": "ok"
+  },
+  {
+    "seed": 12025,
+    "slot": -1,
+    "far": true,
+    "open_deg": 0.0,
+    "case": "normal",
+    "front_ajar": {
+      "psi_diff_deg": 3.97,
+      "recess_R": 0.22,
+      "proj_width": 0.845,
+      "dist": 5.33
+    },
+    "psi_front_deg": 0.0,
+    "nav_ms": 11960,
+    "nav_residual": [
+      0.008,
+      -0.0011,
+      -0.0115
+    ],
+    "odom_arrive_cm": 11.35,
+    "odom_arrive_deg": 0.44,
+    "psi_err_deg": 1.81,
+    "selected": -1,
+    "selected_ok": true,
+    "panel_votes": 9,
+    "cal_deg": [
+      0.16,
+      0.22,
+      -1.0
+    ],
+    "closure_geom": [
+      0.019,
+      0.691,
+      9
+    ],
+    "kind": "lever",
+    "door": "closed",
+    "obs": 29,
+    "locked": true,
+    "rms": 0.779,
+    "servo": [
+      [
+        3550,
+        0.22,
+        -2.21,
+        -0.0,
+        0.599
+      ],
+      [
+        3650,
+        1.13,
+        -3.35,
+        -0.241,
+        1.077
+      ],
+      [
+        3750,
+        -0.25,
+        -0.67,
+        0.0,
+        0.0
+      ],
+      [
+        3850,
+        -1.06,
+        0.98,
+        0.177,
+        -0.076
+      ],
+      [
+        3950,
+        0.88,
+        -0.99,
+        -0.077,
+        0.085
+      ],
+      [
+        4050,
+        -0.04,
+        -2.46,
+        0.0,
+        0.688
+      ],
+      [
+        4150,
+        3.28,
+        0.41,
+        -1.116,
+        -0.0
+      ],
+      [
+        4250,
+        1.58,
+        -2.31,
+        -0.044,
+        0.691
+      ],
+      [
+        4350,
+        4.45,
+        -0.16,
+        -1.26,
+        0.228
+      ],
+      [
+        4450,
+        3.77,
+        1.07,
+        -1.074,
+        0.0
+      ],
+      [
+        4550,
+        2.98,
+        -0.06,
+        -0.442,
+        0.224
+      ]
+    ],
+    "initial_mm": 5.62,
+    "after_mm": 9.1,
+    "servo_n": 11,
+    "sim_time_s": 40.2,
+    "odom_end_cm": 13.65,
+    "odom_end_deg": 1.43,
+    "unlocked": true,
+    "peak_deg": 95.02,
+    "down_deg": 28.78,
+    "relocked": true,
+    "cleared_tail": true,
+    "structural_collision": false,
+    "collision_detail": "",
+    "max_force_N": 49.2,
+    "front_checks_n": 42,
+    "passed": true,
+    "status": "ok"
+  },
+  {
+    "seed": 12026,
+    "slot": 0,
+    "far": false,
+    "open_deg": 0.0,
+    "case": "normal",
+    "front_ajar": {
+      "psi_diff_deg": 0.05,
+      "recess_R": 0.277,
+      "proj_width": 0.824,
+      "dist": 3.41
+    },
+    "psi_front_deg": 0.0,
+    "nav_ms": 7330,
+    "nav_residual": [
+      -0.008,
+      -0.0037,
+      0.0109
+    ],
+    "odom_arrive_cm": 2.68,
+    "odom_arrive_deg": 0.1,
+    "psi_err_deg": -0.15,
+    "selected": 0,
+    "selected_ok": true,
+    "panel_votes": 9,
+    "cal_deg": [
+      0.56,
+      -0.37,
+      0.52
+    ],
+    "closure_geom": [
+      -0.004,
+      0.729,
+      9
+    ],
+    "kind": "lever",
+    "door": "closed",
+    "obs": 26,
+    "locked": true,
+    "rms": 0.803,
+    "servo": [
+      [
+        3550,
+        0.62,
+        -1.14,
+        -0.0,
+        0.104
+      ],
+      [
+        3650,
+        1.92,
+        -3.13,
+        -0.55,
+        0.87
+      ],
+      [
+        3750,
+        0.49,
+        -0.81,
+        -0.0,
+        0.0
+      ],
+      [
+        3850,
+        1.79,
+        1.46,
+        -0.409,
+        -0.223
+      ],
+      [
+        3950,
+        -3.23,
+        -2.62,
+        1.017,
+        0.625
+      ],
+      [
+        4050,
+        0.65,
+        2.85,
+        -0.0,
+        -0.722
+      ],
+      [
+        4150,
+        -0.73,
+        -0.2,
+        0.0,
+        0.0
+      ],
+      [
+        4250,
+        -0.84,
+        0.83,
+        0.0,
+        -0.028
+      ],
+      [
+        4350,
+        2.15,
+        0.7,
+        -0.518,
+        -0.0
+      ],
+      [
+        4450,
+        0.27,
+        0.62,
+        -0.0,
+        -0.0
+      ],
+      [
+        4550,
+        -0.91,
+        2.61,
+        -0.013,
+        -0.592
+      ]
+    ],
+    "initial_mm": 1.42,
+    "after_mm": 1.34,
+    "servo_n": 11,
+    "sim_time_s": 35.57,
+    "odom_end_cm": 4.87,
+    "odom_end_deg": 0.37,
+    "unlocked": true,
+    "peak_deg": 91.99,
+    "down_deg": 30.02,
+    "relocked": true,
+    "cleared_tail": true,
+    "structural_collision": false,
+    "collision_detail": "",
+    "max_force_N": 45.9,
+    "front_checks_n": 42,
+    "passed": true,
+    "status": "ok"
+  },
+  {
+    "seed": 12027,
+    "slot": 1,
+    "far": true,
+    "open_deg": 0.0,
+    "case": "normal",
+    "front_ajar": {
+      "psi_diff_deg": 6.74,
+      "recess_R": 0.163,
+      "proj_width": 0.875,
+      "dist": 4.29
+    },
+    "psi_front_deg": 3.55,
+    "nav_ms": 41999,
+    "nav_residual": [
+      -0.0,
+      -0.0203,
+      -0.0015
+    ],
+    "odom_arrive_cm": 18.32,
+    "odom_arrive_deg": 1.4,
+    "psi_err_deg": 2.54,
+    "selected": 1,
+    "selected_ok": true,
+    "panel_votes": 9,
+    "cal_deg": [
+      -0.52,
+      0.25,
+      -0.52
+    ],
+    "closure_geom": [
+      -0.002,
+      0.706,
+      9
+    ],
+    "kind": "lever",
+    "door": "closed",
+    "obs": 25,
+    "locked": true,
+    "rms": 0.86,
+    "servo": [
+      [
+        3550,
+        0.64,
+        -4.07,
+        -0.053,
+        1.218
+      ],
+      [
+        3650,
+        -3.04,
+        -1.91,
+        0.892,
+        0.429
+      ],
+      [
+        3750,
+        2.04,
+        0.46,
+        -0.517,
+        -0.0
+      ],
+      [
+        3850,
+        1.64,
+        1.43,
+        -0.319,
+        -0.235
+      ],
+      [
+        3950,
+        2.46,
+        0.05,
+        -0.702,
+        -0.0
+      ],
+      [
+        4050,
+        2.05,
+        1.86,
+        -0.555,
+        -0.345
+      ],
+      [
+        4150,
+        0.14,
+        -1.62,
+        0.0,
+        0.285
+      ],
+      [
+        4250,
+        0.03,
+        1.6,
+        -0.0,
+        -0.258
+      ],
+      [
+        4350,
+        2.73,
+        -0.05,
+        -0.646,
+        0.0
+      ],
+      [
+        4450,
+        3.47,
+        1.94,
+        -1.14,
+        -0.0
+      ]
+    ],
+    "initial_mm": 2.5,
+    "after_mm": 2.58,
+    "servo_n": 10,
+    "sim_time_s": 70.24,
+    "odom_end_cm": 23.27,
+    "odom_end_deg": 2.27,
+    "unlocked": true,
+    "peak_deg": 95.03,
+    "down_deg": 29.89,
+    "relocked": true,
+    "cleared_tail": true,
+    "structural_collision": false,
+    "collision_detail": "",
+    "max_force_N": 46.8,
+    "front_checks_n": 42,
+    "passed": true,
+    "status": "ok"
+  },
+  {
+    "seed": 12028,
+    "slot": 0,
+    "far": false,
+    "open_deg": 0.0,
+    "case": "normal",
+    "front_ajar": {
+      "psi_diff_deg": 1.85,
+      "recess_R": 0.146,
+      "proj_width": 0.837,
+      "dist": 3.68
+    },
+    "psi_front_deg": -4.83,
+    "nav_ms": 7190,
+    "nav_residual": [
+      0.008,
+      -0.0013,
+      -0.0098
+    ],
+    "odom_arrive_cm": 2.36,
+    "odom_arrive_deg": 0.33,
+    "psi_err_deg": 1.26,
+    "selected": 0,
+    "selected_ok": true,
+    "panel_votes": 9,
+    "cal_deg": [
+      -0.69,
+      -1.05,
+      1.12
+    ],
+    "closure_geom": [
+      -0.001,
+      0.711,
+      9
+    ],
+    "kind": "lever",
+    "door": "closed",
+    "obs": 29,
+    "locked": true,
+    "rms": 0.928,
+    "servo": [
+      [
+        3550,
+        0.31,
+        -2.39,
+        -0.0,
+        0.777
+      ],
+      [
+        3650,
+        -0.24,
+        -2.83,
+        0.0,
+        0.989
+      ],
+      [
+        3750,
+        -0.99,
+        -1.78,
+        0.167,
+        0.508
+      ],
+      [
+        3850,
+        -0.29,
+        -0.25,
+        0.0,
+        0.0
+      ],
+      [
+        3950,
+        0.84,
+        1.63,
+        -0.113,
+        -0.425
+      ],
+      [
+        4050,
+        0.94,
+        -1.1,
+        -0.08,
+        0.192
+      ],
+      [
+        4150,
+        1.13,
+        -0.9,
+        -0.118,
+        0.129
+      ],
+      [
+        4250,
+        -0.96,
+        -0.01,
+        0.083,
+        -0.0
+      ],
+      [
+        4350,
+        1.36,
+        -0.01,
+        -0.188,
+        0.0
+      ],
+      [
+        4450,
+        4.42,
+        1.48,
+        -1.456,
+        0.0
+      ],
+      [
+        4550,
+        -0.77,
+        1.12,
+        -0.0,
+        -0.182
+      ],
+      [
+        4650,
+        2.83,
+        1.0,
+        -0.561,
+        0.049
+      ]
+    ],
+    "initial_mm": 10.68,
+    "after_mm": 12.19,
+    "servo_n": 12,
+    "sim_time_s": 35.43,
+    "odom_end_cm": 7.43,
+    "odom_end_deg": 1.47,
+    "unlocked": true,
+    "peak_deg": 95.04,
+    "down_deg": 28.71,
+    "relocked": true,
+    "cleared_tail": true,
+    "structural_collision": false,
+    "collision_detail": "",
+    "max_force_N": 68.9,
+    "front_checks_n": 42,
+    "passed": true,
+    "status": "ok"
+  },
+  {
+    "seed": 12029,
+    "slot": 0,
+    "far": true,
+    "open_deg": 0.0,
+    "case": "normal",
+    "front_ajar": {
+      "psi_diff_deg": 2.28,
+      "recess_R": 0.21,
+      "proj_width": 0.843,
+      "dist": 4.32
+    },
+    "psi_front_deg": -2.58,
+    "nav_ms": 24450,
+    "nav_residual": [
+      0.0074,
+      0.0033,
+      -0.0111
+    ],
+    "odom_arrive_cm": 29.89,
+    "odom_arrive_deg": 0.15,
+    "psi_err_deg": 0.65,
+    "selected": 0,
+    "selected_ok": true,
+    "panel_votes": 2,
+    "cal_deg": [
+      0.25,
+      0.82,
+      -0.27
+    ],
+    "closure_geom": [
+      0.0,
+      0.68,
+      9
+    ],
+    "kind": "lever",
+    "door": "closed",
+    "obs": 29,
+    "locked": true,
+    "rms": 0.703,
+    "servo": [
+      [
+        3550,
+        -0.12,
+        -2.98,
+        0.0,
+        1.868
+      ],
+      [
+        3650,
+        -0.31,
+        -0.87,
+        0.0,
+        0.315
+      ],
+      [
+        3750,
+        1.16,
+        -1.2,
+        -0.577,
+        0.544
+      ],
+      [
+        3850,
+        -0.44,
+        2.11,
+        0.024,
+        -1.231
+      ],
+      [
+        3950,
+        0.38,
+        1.06,
+        -0.0,
+        -0.446
+      ],
+      [
+        4050,
+        0.65,
+        -3.64,
+        -0.0,
+        2.292
+      ],
+      [
+        4150,
+        1.55,
+        -0.24,
+        -0.735,
+        0.0
+      ],
+      [
+        4250,
+        0.37,
+        1.7,
+        -0.237,
+        -0.698
+      ],
+      [
+        4350,
+        3.29,
+        0.44,
+        -1.69,
+        0.131
+      ],
+      [
+        4450,
+        0.82,
+        4.67,
+        -1.527,
+        -1.863
+      ],
+      [
+        4550,
+        0.82,
+        0.47,
+        -0.17,
+        0.0
+      ],
+      [
+        4650,
+        2.39,
+        2.61,
+        -1.412,
+        -0.0
+      ],
+      [
+        4750,
+        5.81,
+        2.53,
+        -2.023,
+        0.984
+      ],
+      [
+        4850,
+        1.87,
+        5.57,
+        -2.039,
+        -0.27
+      ],
+      [
+        4950,
+        2.76,
+        5.02,
+        -1.738,
+        0.0
+      ],
+      [
+        5050,
+        0.68,
+        16.08,
+        -3.5,
+        -1.356
+      ]
+    ],
+    "initial_mm": 21.14,
+    "after_mm": 29.57,
+    "servo_n": 16,
+    "sim_time_s": 52.69,
+    "odom_end_cm": 30.19,
+    "odom_end_deg": 0.27,
+    "unlocked": true,
+    "peak_deg": 92.97,
+    "down_deg": 31.96,
+    "relocked": true,
+    "cleared_tail": true,
+    "structural_collision": false,
+    "collision_detail": "",
+    "max_force_N": 50.2,
+    "front_checks_n": 42,
+    "passed": true,
+    "status": "ok"
+  }
+]

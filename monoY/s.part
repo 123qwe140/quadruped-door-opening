@@ -1,0 +1,54 @@
+    def near(self):
+        r=self.r
+        raw,O,T,R,hits=self.read('loss')
+        # The YOLO box picks the ROI. Refine its shank edges at native resolution.
+        good=[q for q in hits if abs(q[1][1]-self.slot*PITCH)<.19]
+        pic=upright(raw)
+        gold,_=masks(pic)
+        if good:
+            x,y,w,h=good[0][2]
+            gold[y:y+h,x:x+w]=0
+        pic[gold>0]=0
+        raw=cv2.rotate(pic,cv2.ROTATE_90_COUNTERCLOCKWISE)
+        v=r.vision
+        v.read(raw,O-self.frame0.offset,R,93.,r.p.count<=1000)
+        if r.p.count==1000:
+            self.early=v.state
+            self.extra=[]
+        if 1125<=r.p.count<=2125 and self.early=='unknown':
+            from wrist_vision import infer
+            self.extra.append(infer(raw)[2])
+            if r.p.count==2125 and min(v.doors)>.5 and min(self.extra)>.9:v.state='closed'
+        r.next_shot+=125
+
+    def correct(self):
+        r=self.r
+        raw,O,T,R=self.frame('servo_loss')
+        if np.std(raw)<4:raise ValueError('servo image missing')
+        pic=upright(raw)
+        gold,_=masks(pic)
+        pos=r.vision.position
+        end=pos+self.frame0.offset+[0.,.048,0.]
+        def project(pt):
+            u,v,z=T@(pt-O)
+            rr=.009
+            dz=z*z-rr*rr
+            return np.array([360+F*(u*z-rr*np.sqrt(dz+u*u))/dz,480+F*v/z])
+        if (T@(end-O))[2]<.09:return
+        q=project(end)
+        if not (24<q[0]<675 and 25<q[1]<925):return
+        n,_,rects,_=cv2.connectedComponentsWithStats(gold,8)
+        for x,y,w,h,size in rects[1:].tolist():
+            if abs(x-q[0])>23 or w<60 or y>q[1]+20 or y+h<q[1]-20:continue
+            a=x+round(.009*F/(T@(end-O))[2])
+            if a+6>=720:continue
+            cols=gold[y:y+h,a+2:a+6]>0
+            if not cols.any(axis=0).all():continue
+            center=y+np.median((cols.argmax(0)+h-cols[::-1].argmax(0))*.5)
+            e=np.array([x,center])-q
+            J=np.column_stack([(project(end+delta)-q)*10000 for delta in np.eye(3)[1:]*.0001])
+            if np.linalg.cond(J)>6 or np.max(abs(e))>25:continue
+            shift=np.clip(.52*np.linalg.solve(J,e),-.0025,.0025)
+            pos[1:]+=shift
+            self.log['servo'].append([r.p.count,*e.round(2).tolist(),*(shift*1000).round(3).tolist()])
+            return

@@ -1,0 +1,46 @@
+# Python / Virtualenv / Caches
+.venv/
+.uv-cache/
+.cache/
+.local/
+.config/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Archives & Regenerable Synthetic Training Data / Vendor Packages
+IADC-MuJoCo-1.0.zip
+monoY/home/
+monoY/tiles/
+monoY/vendor/
+monoY/data/
+
+# Superseded Intermediate Checkpoints (keep active bay3.onnx / bay3.pt / metric.npz / wrist32.onnx)
+monoY/bay.onnx
+monoY/bay_yolov8n.pt
+monoY/bay2.onnx
+monoY/bay2.pt
+
+# Intermediate Dev Scratch Runs (keep final baselines & clean 60-scene benchmark outputs)
+monoY/no_cheat_sanity/
+monoY/mono_v2_30/
+monoY/mono_v2_30_r2/
+monoY/mono_v2_30_r3/
+monoY/mono_v2_30_r4/
+monoY/mono_v2_30_r5/
+monoY/patrol_fold_60/
+monoY/dual_cam_60/
+monoY/pilot/
+monoY/pilot2/
+monoY/shiftpilot/
+monoY/mapless/
+monoY/reference/
+
+# Logs, Temp, Secrets & OS Files
+*.log
+*.env
+.env*
+.DS_Store
+Thumbs.db
